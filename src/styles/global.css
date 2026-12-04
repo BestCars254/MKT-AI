@@ -1216,6 +1216,17 @@ a.cell:hover .cell__arrow {
   letter-spacing: -0.04em;
   color: #cbd0de;
 }
+.why__card--lead {
+  background: var(--grad-deep);
+  border-color: transparent;
+  border-top-color: var(--bright-violet);
+  color: #fff;
+  --muted: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 26px 60px -24px rgba(38, 32, 155, 0.75);
+}
+.why__card--lead .why__no {
+  color: rgba(255, 255, 255, 0.42);
+}
 .why__card p {
   color: var(--muted);
   font-size: 0.9375rem;

@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
 import Arrow from '../../components/Arrow.astro';
+import Val from '../../components/Val.astro';
 import { services, media } from '../../data/site.js';
 ---
 <Base title="サービス" description="企画・台本、撮影、編集、投稿・運用代行、分析・改善、広告運用。SNSに必要な作業を、ひとつのチームでまとめて引き受けます。">
@@ -61,6 +62,25 @@ import { services, media } from '../../data/site.js';
         ))}
       </div>
       <p class="reveal" style="margin-top:36px"><a class="link" href="/plans/">プランの内容を見る<Arrow /></a></p>
+    </div>
+  </section>
+
+  <!-- スピード -->
+  <section class="sec sec--dark" aria-labelledby="speed-h">
+    <div class="wrap split split--even">
+      <div class="reveal">
+        <p class="eyebrow">SPEED</p>
+        <h2 class="h-xl" id="speed-h">いちばんの強みは、<br />スピードです<span class="dot">。</span></h2>
+        <div class="body body--lg muted" style="margin-top:28px">
+          <p>企画・撮影・編集・投稿を同じチームで進めるので、制作が止まりません。撮影は1日でまとめて行い、毎月12〜20本の動画を仕上げます。</p>
+        </div>
+      </div>
+      <dl class="dl reveal" style="--d:.12s">
+        <div><dt>リール動画</dt><dd>月12〜20本 <small>（プランによります）</small></dd></div>
+        <div><dt>撮影</dt><dd>月1〜2日 <small>（1日でまとめて撮影します）</small></dd></div>
+        <div><dt>撮影から納品まで</dt><dd><Val k="deliveryDays" /></dd></div>
+        <div><dt>お申し込みから最初の投稿まで</dt><dd>目安 <Val k="leadTime" /></dd></div>
+      </dl>
     </div>
   </section>
 </Base>

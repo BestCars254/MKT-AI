@@ -18,7 +18,8 @@ export const pending = {
   area: null,           // 例: '浜松を中心に静岡県西部・愛知県東部'
   postalCode: null,     // 例: '431-3125'
   founded: null,        // 例: '2024年4月'
-  leadTime: null,       // 例: '2〜3週間'
+  leadTime: null,       // 例: '2〜3週間'（申し込みから最初の投稿まで）
+  deliveryDays: null,   // 例: '5営業日'（撮影から納品まで。スピードの根拠になる数字）
   replyDays: null,      // 例: '3営業日以内'
   resultMethod: null,   // 例: 'メールでお送りします。'
   renewal: null,        // 例: '1ヶ月ごとの自動更新'
@@ -38,6 +39,7 @@ const labels = {
   postalCode: '郵便番号',
   founded: '年月',
   leadTime: '◯週間',
+  deliveryDays: '◯日',
   replyDays: '◯営業日以内',
   resultMethod: 'メールで送る／オンラインで説明する',
   renewal: '更新の条件',
@@ -81,7 +83,7 @@ export const brand = {
   ceo: 'イワザキ デ ソウザ レオナルド',
   invoiceNo: 'T7080401027784',
   description:
-    '企画から撮影、編集、投稿まで、ひとつのチームで。アスリートから地域のお店まで、SNSで選ばれるための動画をつくります。',
+    '企画から投稿まで、ひとつのチームで速く進めます。アスリートから地域のお店まで、SNSで選ばれるための動画をつくります。',
 };
 
 export const cta = {
@@ -120,7 +122,7 @@ export const services = [
     no: '03',
     id: 's03',
     name: '編集',
-    desc: '撮影した素材を、毎月12〜20本の動画に安定して仕上げます。',
+    desc: '撮影した素材を速く仕上げ、毎月12〜20本を安定してお届けします。',
     tasks: ['カット・字幕・音の調整', '投稿前の仕上がり確認'],
   },
   {

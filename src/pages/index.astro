@@ -10,13 +10,14 @@ import { services, faqs, media, cta } from '../data/site.js';
 const why = [
   {
     no: '01',
-    title: 'テンプレートで、量産しない。',
-    text: '現場に足を運び、その人・そのお店にしかない魅力を企画にします。',
+    lead: true,
+    title: 'いちばんの強みは、スピード。',
+    text: '企画・撮影・編集・投稿を同じチームで進めるので、制作が速く回ります。毎月12〜20本を仕上げ、毎週の投稿を止めません。',
   },
   {
     no: '02',
-    title: '制作は、ひとつのチームで。',
-    text: '企画・撮影・編集を、同じチームが担当します。やり取りの手間を減らし、本数と質を両立します。',
+    title: 'テンプレートで、量産しない。',
+    text: '現場に足を運び、その人・そのお店にしかない魅力を企画にします。',
   },
   {
     no: '03',
@@ -74,7 +75,7 @@ const hasHeroMedia = Boolean(media.heroVideo || media.heroPoster);
         プロの制作と、<br />AIのスピードで<span class="dot">。</span><br />SNSを、伸ばす<span class="dot">。</span>
       </h1>
       <p class="lead reveal" style="--d:.2s">
-        企画から撮影、編集、投稿まで、ひとつのチームで。アスリートから地域のお店まで、SNSで選ばれるための動画をつくります。
+        企画から投稿まで、ひとつのチームで速く進めます。アスリートから地域のお店まで、SNSで選ばれるための動画をつくります。
       </p>
       <div class="btns reveal" style="--d:.3s">
         <a class="btn btn--primary btn--lg" href="/diagnosis/">{cta.main}<Arrow /></a>
@@ -116,7 +117,7 @@ const hasHeroMedia = Boolean(media.heroVideo || media.heroPoster);
       </div>
       <div class="body body--lg reveal" style="--d:.12s">
         <p>SNSが伸びない理由の多くは、センスではなく時間です。ネタを考え、撮って、編集して、毎週投稿する。本業と並行して続けるのは簡単ではありません。</p>
-        <p>MKT &amp; AIは、企画・撮影・編集・投稿・分析をひとつのチームで引き受けます。制作をまとめて任せられるから、本数を落とさずに質を保ち、毎週の投稿を止めません。</p>
+        <p>MKT &amp; AIは、企画・撮影・編集・投稿・分析をひとつのチームで引き受けます。いちばんの強みは、制作のスピードです。本数を落とさずに質を保ち、毎週の投稿を止めません。</p>
       </div>
     </div>
   </section>
@@ -157,7 +158,7 @@ const hasHeroMedia = Boolean(media.heroVideo || media.heroPoster);
       </div>
       <div class="why">
         {why.map((w, i) => (
-          <article class="why__card reveal" style={`--d:${i * 0.1}s`}>
+          <article class:list={['why__card', 'reveal', w.lead && 'why__card--lead']} style={`--d:${i * 0.1}s`}>
             <span class="why__no" aria-hidden="true">{w.no}</span>
             <h3 class="h-md">{w.title}</h3>
             <p>{w.text}</p>

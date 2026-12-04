@@ -2,10 +2,9 @@
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
 import Arrow from '../../components/Arrow.astro';
-import Media from '../../components/Media.astro';
 import { services, media } from '../../data/site.js';
 ---
-<Base title="サービス" description="企画・台本、撮影、AI編集、投稿・運用代行、分析・改善、広告運用。SNSに必要な作業を、ひとつのチームでまとめて引き受けます。">
+<Base title="サービス" description="企画・台本、撮影、編集、投稿・運用代行、分析・改善、広告運用。SNSに必要な作業を、ひとつのチームでまとめて引き受けます。">
   <PageHero
     label="SERVICES"
     title={'企画から分析まで、\nひとつのチームで。'}
@@ -62,22 +61,6 @@ import { services, media } from '../../data/site.js';
         ))}
       </div>
       <p class="reveal" style="margin-top:36px"><a class="link" href="/plans/">プランの内容を見る<Arrow /></a></p>
-    </div>
-  </section>
-
-  <!-- AIの使い方 -->
-  <section class="sec sec--dark" aria-labelledby="ai-h">
-    <div class="wrap split split--even">
-      <div class="reveal">
-        <p class="eyebrow">HOW WE USE AI</p>
-        <h2 class="h-xl" id="ai-h">AIは、人の仕事を<br />速くするために<br />使います<span class="dot">。</span></h2>
-        <div class="body body--lg muted" style="margin-top:28px">
-          <p>企画と撮影は人が担当し、AIは編集の作業を速くするために使います。仕上がりは必ず人が確認してからお渡しします。AIに任せて浮いた時間は、企画と撮影の質を上げることに使っています。</p>
-        </div>
-      </div>
-      <div class="reveal" style="--d:.12s">
-        <Media src={media.aiEditing} alt="AIを使った編集画面" ratio="3/2" no="10" label="AI編集の画面" />
-      </div>
     </div>
   </section>
 </Base>

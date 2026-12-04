@@ -913,7 +913,7 @@ body.is-locked .hdr {
   }
 }
 
-/* 編集タイムラインの帯（企画→撮影→AI編集→投稿→分析） */
+/* 制作の流れを示す帯（企画→撮影→編集→投稿→分析） */
 .tl {
   position: relative;
   border-top: 1px solid var(--line-d);
@@ -924,7 +924,7 @@ body.is-locked .hdr {
 .tl__in {
   position: relative;
   display: grid;
-  grid-template-columns: 1.15fr 1.3fr 0.62fr 1fr 1fr;
+  grid-template-columns: repeat(5, 1fr);
 }
 .tl__seg {
   position: relative;
@@ -952,9 +952,6 @@ body.is-locked .hdr {
   line-height: 1.5;
   white-space: nowrap;
 }
-.tl__seg--ai .tl__name {
-  color: var(--signal);
-}
 .tl__bar {
   display: block;
   height: 6px;
@@ -962,9 +959,6 @@ body.is-locked .hdr {
   margin-right: 6px;
   border-radius: 2px;
   background: rgba(255, 255, 255, 0.16);
-}
-.tl__seg--ai .tl__bar {
-  background: var(--grad);
 }
 .tl__head {
   position: absolute;
@@ -986,7 +980,7 @@ body.is-locked .hdr {
 }
 @media (max-width: 599px) {
   .tl__in {
-    grid-template-columns: 1fr 1.1fr 0.95fr 1fr 1fr;
+    grid-template-columns: repeat(5, 1fr);
   }
   .tl__seg {
     padding-left: 9px;

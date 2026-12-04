@@ -10,13 +10,13 @@ import { services, faqs, media, cta } from '../data/site.js';
 const why = [
   {
     no: '01',
-    title: '企画と撮影は、人がやる。',
-    text: 'テンプレートの量産はしません。現場に足を運び、その人・そのお店にしかない魅力を企画にします。',
+    title: 'テンプレートで、量産しない。',
+    text: '現場に足を運び、その人・そのお店にしかない魅力を企画にします。',
   },
   {
     no: '02',
-    title: '編集は、AIで速く。',
-    text: '編集の時間を短くした分、企画と撮影に時間を使います。だから本数と質を両立できます。',
+    title: '制作は、ひとつのチームで。',
+    text: '企画・撮影・編集を、同じチームが担当します。やり取りの手間を減らし、本数と質を両立します。',
   },
   {
     no: '03',
@@ -34,13 +34,13 @@ const flow = [
   { name: '無料SNS診断', text: 'いまのアカウントを拝見し、伸びしろをお伝えします。' },
   { name: 'ヒアリング・企画', text: '目的と届けたい相手を決め、最初の1ヶ月分の企画をつくります。' },
   { name: '撮影', text: '1日でまとめて撮影します。' },
-  { name: 'AI編集・投稿', text: '編集した動画を確認いただき、投稿します。' },
+  { name: '編集・投稿', text: '編集した動画を確認いただき、投稿します。' },
   { name: '分析・改善', text: '月に1回、数字を振り返って次の企画を決めます。' },
 ];
 const timeline = [
   { no: '01', name: '企画' },
   { no: '02', name: '撮影' },
-  { no: '03', name: 'AI編集', ai: true },
+  { no: '03', name: '編集' },
   { no: '04', name: '投稿' },
   { no: '05', name: '分析' },
 ];
@@ -74,7 +74,7 @@ const hasHeroMedia = Boolean(media.heroVideo || media.heroPoster);
         プロの制作と、<br />AIのスピードで<span class="dot">。</span><br />SNSを、伸ばす<span class="dot">。</span>
       </h1>
       <p class="lead reveal" style="--d:.2s">
-        企画と撮影は、人の手で。編集は、AIで速く。アスリートから地域のお店まで、SNSで選ばれるための動画をつくります。
+        企画から撮影、編集、投稿まで、ひとつのチームで。アスリートから地域のお店まで、SNSで選ばれるための動画をつくります。
       </p>
       <div class="btns reveal" style="--d:.3s">
         <a class="btn btn--primary btn--lg" href="/diagnosis/">{cta.main}<Arrow /></a>
@@ -88,7 +88,7 @@ const hasHeroMedia = Boolean(media.heroVideo || media.heroPoster);
       <div class="wrap">
         <div class="tl__in">
           {timeline.map((t) => (
-            <div class:list={['tl__seg', t.ai && 'tl__seg--ai']}>
+            <div class="tl__seg">
               <span class="tl__no">{t.no}</span>
               <span class="tl__name">{t.name}</span>
               <span class="tl__bar"></span>
@@ -116,7 +116,7 @@ const hasHeroMedia = Boolean(media.heroVideo || media.heroPoster);
       </div>
       <div class="body body--lg reveal" style="--d:.12s">
         <p>SNSが伸びない理由の多くは、センスではなく時間です。ネタを考え、撮って、編集して、毎週投稿する。本業と並行して続けるのは簡単ではありません。</p>
-        <p>MKT &amp; AIは、企画・撮影・編集・投稿・分析をひとつのチームで引き受けます。編集にAIを使うことで、本数を落とさずに質を保ち、毎週の投稿を止めません。</p>
+        <p>MKT &amp; AIは、企画・撮影・編集・投稿・分析をひとつのチームで引き受けます。制作をまとめて任せられるから、本数を落とさずに質を保ち、毎週の投稿を止めません。</p>
       </div>
     </div>
   </section>

@@ -38,9 +38,13 @@ Node.js は 22 以上が必要です。
 
 サイト上で色の付いた【…】と、斜線の入った「素材待ち」の枠が、まだ埋まっていない箇所です。
 
-## 色を変える
+## ロゴと色
 
-`src/styles/global.css` の先頭にある `--signal`（アクセント色）などの変数を変えると、サイト全体に反映されます。
+ロゴ・ファビコン・配色は「MKT & AI Corrected Brand Pack」に合わせています。
+
+- ロゴ：`public/media/logo.svg`（暗い背景用。`01_Horizontal/SVG/bright_white_transparent.svg` の余白だけを詰めたもの）。明るい背景用は `public/media/logo-on-light.svg`
+- ファビコン：`public/favicon.ico`、`public/favicon.svg`、`public/apple-touch-icon.png`
+- 色：`src/styles/global.css` の先頭にある変数（`--navy` `--indigo` `--violet` など、`palette.csv` と同じ値）を変えると、サイト全体に反映されます
 
 ## 公開（Netlify）
 
@@ -52,7 +56,6 @@ Node.js は 22 以上が必要です。
 
 - [ ] `src/data/site.js` の `pending` をすべて埋める（【…】が残っていないか確認）
 - [ ] 写真・動画を入れる（最低限：No.1〜6）
-- [ ] ロゴのSVGを入れる（`media.logo`）
 - [ ] 代表メッセージとプライバシーポリシーを、ご本人・会社として確認する
 - [ ] 選手の名前・写真・コメントの掲載許可を取る
 - [ ] フォームのテスト送信をして、通知が届くか確認する

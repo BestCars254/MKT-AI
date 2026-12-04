@@ -4,26 +4,36 @@
    ========================================================================== */
 
 :root {
-  /* Signal（アクセント色）。仕様書の色が決まったらここを差し替える */
-  --signal: #ff5a1f;
-  --signal-hover: #ff7340;
-  --signal-deep: #c8410c; /* 明るい面で小さな文字に使う濃いめのSignal */
+  /* ブランド色（MKT & AI Corrected Brand Pack の palette.csv に合わせています） */
+  --navy: #052783;
+  --indigo: #26209b;
+  --violet: #6204f1;
+  --bright-blue: #4776f5;
+  --bright-indigo: #7657f6;
+  --bright-violet: #ac75ff;
 
-  /* ダーク面 */
-  --ink-900: #070a11;
-  --ink-800: #0b0f19;
-  --ink-700: #121826;
-  --ink-600: #1b2233;
+  /* Signal（アクセント）。暗い面では明るい紫、明るい面では濃い紫を使う */
+  --signal: var(--bright-violet);
+  --signal-deep: var(--violet);
+  --grad: linear-gradient(100deg, var(--bright-blue) 0%, var(--bright-indigo) 50%, var(--bright-violet) 100%);
+  --grad-deep: linear-gradient(105deg, var(--navy) 0%, var(--indigo) 45%, var(--violet) 100%);
+  --grad-cta: linear-gradient(100deg, var(--indigo) 0%, var(--violet) 55%, var(--bright-indigo) 100%);
+
+  /* ダーク面（基準は Dark #0B1026） */
+  --ink-900: #070a1a;
+  --ink-800: #0b1026;
+  --ink-700: #131a3a;
+  --ink-600: #1c2550;
   --line-d: rgba(255, 255, 255, 0.13);
-  --txt-d: #f4f5f7;
-  --txt-d-2: #a7aebd;
+  --txt-d: #f4f5f9;
+  --txt-d-2: #a9b1cb;
 
-  /* ライト面 */
-  --paper: #f6f5f1;
+  /* ライト面（基準は Light Gray #F1F3F6） */
+  --paper: #f1f3f6;
   --card: #ffffff;
-  --line-l: #dddbd3;
-  --txt-l: #0b0e15;
-  --txt-l-2: #555b69;
+  --line-l: #d6dae3;
+  --txt-l: #0b1026;
+  --txt-l-2: #4d556a;
 
   --font-jp: 'Noto Sans JP Variable', 'Noto Sans JP', 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', Meiryo, sans-serif;
   --font-sans: 'Inter Variable', 'Inter', var(--font-jp);
@@ -124,8 +134,8 @@ body.is-locked .hdr {
 }
 
 ::selection {
-  background: var(--signal);
-  color: var(--ink-900);
+  background: var(--violet);
+  color: #fff;
 }
 :focus-visible {
   outline: 2px solid var(--signal);
@@ -133,7 +143,10 @@ body.is-locked .hdr {
   border-radius: 3px;
 }
 .sec--signal :focus-visible {
-  outline-color: var(--ink-900);
+  outline-color: #fff;
+}
+.sec--light :focus-visible {
+  outline-color: var(--violet);
 }
 
 .skip {
@@ -142,8 +155,8 @@ body.is-locked .hdr {
   top: -80px;
   z-index: 200;
   padding: 10px 16px;
-  background: var(--signal);
-  color: var(--ink-900);
+  background: var(--violet);
+  color: #fff;
   font-weight: 700;
   border-radius: var(--radius-s);
 }
@@ -190,12 +203,12 @@ body.is-locked .hdr {
   --surface: var(--card);
 }
 .sec--signal {
-  background: var(--signal);
-  color: var(--ink-900);
-  --line: rgba(7, 10, 17, 0.22);
-  --muted: rgba(7, 10, 17, 0.86);
-  --accent: var(--ink-900);
-  --surface: rgba(255, 255, 255, 0.16);
+  background: var(--grad-deep);
+  color: #fff;
+  --line: rgba(255, 255, 255, 0.28);
+  --muted: rgba(255, 255, 255, 0.88);
+  --accent: #fff;
+  --surface: rgba(255, 255, 255, 0.12);
 }
 .sec--tight {
   padding-block: clamp(56px, 7vw, 96px);
@@ -262,7 +275,7 @@ body.is-locked .hdr {
   color: var(--accent, var(--signal));
 }
 .sec--signal .dot {
-  color: #fff;
+  color: #cdbcff;
 }
 .lead {
   font-size: clamp(1rem, 1.6vw, 1.1875rem);
@@ -297,15 +310,15 @@ body.is-locked .hdr {
 
 /* 未確定の情報（【…】）。公開前に消えることを前提にした印 */
 .todo {
-  background: rgba(255, 90, 31, 0.16);
-  box-shadow: inset 0 -1px 0 var(--signal);
+  background: rgba(118, 87, 246, 0.2);
+  box-shadow: inset 0 -1px 0 var(--bright-indigo);
   border-radius: 2px;
   font-weight: 500;
   word-break: normal;
 }
 .sec--signal .todo {
-  background: rgba(7, 10, 17, 0.14);
-  box-shadow: inset 0 -1px 0 var(--ink-900);
+  background: rgba(255, 255, 255, 0.16);
+  box-shadow: inset 0 -1px 0 #fff;
 }
 
 /* ---------- section head ---------- */
@@ -364,13 +377,16 @@ body.is-locked .hdr {
   transform: translateY(1px);
 }
 .btn--primary {
-  --bg: var(--signal);
-  --fg: var(--ink-900);
-  --bd: var(--signal);
+  --bg: var(--grad-cta);
+  --fg: #fff;
+  --bd: rgba(255, 255, 255, 0.18);
+  background-origin: border-box;
+  box-shadow: 0 12px 30px -14px rgba(98, 4, 241, 0.9);
+  transition: filter 0.25s, transform 0.25s var(--ease), box-shadow 0.25s;
 }
 .btn--primary:hover {
-  --bg: var(--signal-hover);
-  --bd: var(--signal-hover);
+  filter: brightness(1.14) saturate(1.05);
+  box-shadow: 0 14px 34px -12px rgba(118, 87, 246, 0.95);
 }
 .btn--ghost {
   --bd: var(--line);
@@ -386,6 +402,15 @@ body.is-locked .hdr {
 }
 .btn--ink:hover {
   --bg: #000;
+}
+.sec--signal .btn--ink {
+  --bg: #fff;
+  --fg: var(--ink-800);
+  --bd: #fff;
+}
+.sec--signal .btn--ink:hover {
+  --bg: #ebe6ff;
+  --bd: #ebe6ff;
 }
 .btn--sm {
   min-height: 44px;
@@ -449,7 +474,7 @@ body.is-locked .hdr {
   border-bottom: 1px solid transparent;
 }
 .hdr.is-solid {
-  background: rgba(7, 10, 17, 0.82);
+  background: rgba(7, 10, 26, 0.82);
   -webkit-backdrop-filter: blur(14px) saturate(1.4);
   backdrop-filter: blur(14px) saturate(1.4);
   border-bottom-color: var(--line-d);
@@ -473,8 +498,16 @@ body.is-locked .hdr {
   white-space: nowrap;
 }
 .logo img {
-  height: 28px;
+  height: 30px;
   width: auto;
+}
+@media (min-width: 1024px) {
+  .logo img {
+    height: 34px;
+  }
+}
+.ftr__brand .logo img {
+  height: 40px;
 }
 .logo__amp {
   color: var(--signal);
@@ -527,7 +560,7 @@ body.is-locked .hdr {
   right: 16px;
   bottom: 4px;
   height: 2px;
-  background: var(--signal);
+  background: var(--grad);
 }
 .nav__link svg {
   width: 12px;
@@ -715,15 +748,15 @@ body.is-locked .hdr {
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(7, 10, 17, 0.62) 0%, rgba(7, 10, 17, 0.35) 35%, rgba(7, 10, 17, 0.9) 100%),
-    linear-gradient(90deg, rgba(7, 10, 17, 0.72), rgba(7, 10, 17, 0) 70%);
+  background: linear-gradient(180deg, rgba(7, 10, 26, 0.62) 0%, rgba(7, 10, 26, 0.35) 35%, rgba(7, 10, 26, 0.9) 100%),
+    linear-gradient(90deg, rgba(7, 10, 26, 0.72), rgba(7, 10, 26, 0) 70%);
 }
 /* 動画が届くまでの背景 */
 .backdrop {
   position: absolute;
   inset: 0;
   overflow: hidden;
-  background: radial-gradient(120% 80% at 85% 18%, #17203a 0%, rgba(7, 10, 17, 0) 60%), var(--ink-900);
+  background: radial-gradient(120% 80% at 85% 18%, #151c52 0%, rgba(7, 10, 26, 0) 60%), var(--ink-900);
 }
 .backdrop::before {
   content: '';
@@ -743,7 +776,7 @@ body.is-locked .hdr {
   right: -8%;
   top: -12%;
   border-radius: 50%;
-  background: radial-gradient(closest-side, rgba(255, 90, 31, 0.34), rgba(255, 90, 31, 0) 70%);
+  background: radial-gradient(closest-side, rgba(118, 87, 246, 0.46), rgba(118, 87, 246, 0) 70%);
   filter: blur(20px);
   animation: drift 16s ease-in-out infinite alternate;
 }
@@ -752,7 +785,7 @@ body.is-locked .hdr {
   left: -18%;
   top: auto;
   bottom: -30%;
-  background: radial-gradient(closest-side, rgba(60, 96, 255, 0.22), rgba(60, 96, 255, 0) 70%);
+  background: radial-gradient(closest-side, rgba(71, 118, 245, 0.26), rgba(71, 118, 245, 0) 70%);
   animation-duration: 22s;
   animation-direction: alternate-reverse;
 }
@@ -805,7 +838,7 @@ body.is-locked .hdr {
   content: '';
   position: absolute;
   inset: 0;
-  background: var(--signal);
+  background: var(--grad);
   transform-origin: left;
   animation: progress 6s linear infinite;
 }
@@ -884,7 +917,7 @@ body.is-locked .hdr {
 .tl {
   position: relative;
   border-top: 1px solid var(--line-d);
-  background: rgba(7, 10, 17, 0.5);
+  background: rgba(7, 10, 26, 0.5);
   -webkit-backdrop-filter: blur(8px);
   backdrop-filter: blur(8px);
 }
@@ -931,7 +964,7 @@ body.is-locked .hdr {
   background: rgba(255, 255, 255, 0.16);
 }
 .tl__seg--ai .tl__bar {
-  background: var(--signal);
+  background: var(--grad);
 }
 .tl__head {
   position: absolute;
@@ -1155,9 +1188,9 @@ a.cell:hover .cell__arrow {
   color: var(--accent);
 }
 .tag--solid {
-  background: var(--signal);
-  border-color: var(--signal);
-  color: var(--ink-900);
+  background: var(--violet);
+  border-color: var(--violet);
+  color: #fff;
 }
 
 /* WHY cards */
@@ -1174,7 +1207,7 @@ a.cell:hover .cell__arrow {
 .why__card {
   background: var(--surface);
   border: 1px solid var(--line);
-  border-top: 3px solid var(--signal);
+  border-top: 3px solid var(--violet);
   border-radius: 0 0 var(--radius) var(--radius);
   padding: clamp(26px, 3vw, 38px);
   display: flex;
@@ -1187,7 +1220,7 @@ a.cell:hover .cell__arrow {
   font-size: clamp(2.5rem, 4vw, 3.5rem);
   line-height: 1;
   letter-spacing: -0.04em;
-  color: #d3d0c6;
+  color: #cbd0de;
 }
 .why__card p {
   color: var(--muted);
@@ -1258,12 +1291,12 @@ a.row:hover {
   border-radius: var(--radius);
   overflow: hidden;
   color: var(--txt-d-2);
-  background: repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.035) 0 1px, transparent 1px 14px), linear-gradient(160deg, #1a2234, #0e131f);
+  background: repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.035) 0 1px, transparent 1px 14px), linear-gradient(160deg, #1a2350, #0e1330);
   border: 1px dashed rgba(255, 255, 255, 0.22);
 }
 .sec--light .ph {
   color: var(--txt-l-2);
-  background: repeating-linear-gradient(135deg, rgba(11, 14, 21, 0.05) 0 1px, transparent 1px 14px), linear-gradient(160deg, #eceae3, #e2dfd6);
+  background: repeating-linear-gradient(135deg, rgba(11, 14, 21, 0.05) 0 1px, transparent 1px 14px), linear-gradient(160deg, #e8ebf1, #dbe0ea);
   border-color: rgba(11, 14, 21, 0.24);
 }
 .ph__no {
@@ -1608,11 +1641,11 @@ a.work:hover {
   color: inherit;
 }
 .close--signal .eyebrow {
-  color: var(--ink-900);
+  color: rgba(255, 255, 255, 0.9);
 }
 .close--dark {
   border-top: 1px solid var(--line-d);
-  background: radial-gradient(70% 120% at 100% 0%, rgba(255, 90, 31, 0.16), transparent 60%), var(--ink-800);
+  background: radial-gradient(70% 120% at 100% 0%, rgba(118, 87, 246, 0.26), transparent 60%), var(--ink-800);
 }
 
 /* ---------- footer ---------- */
@@ -1749,8 +1782,8 @@ a.work:hover {
   color: #fff;
 }
 .bar a.bar__main {
-  background: var(--signal);
-  color: var(--ink-900);
+  background: var(--grad-cta);
+  color: #fff;
 }
 .bar svg {
   width: 16px;
@@ -1789,8 +1822,8 @@ a.work:hover {
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(90deg, rgba(7, 10, 17, 0.92) 0%, rgba(7, 10, 17, 0.6) 55%, rgba(7, 10, 17, 0.35) 100%),
-    linear-gradient(0deg, rgba(7, 10, 17, 0.8), rgba(7, 10, 17, 0) 55%);
+  background: linear-gradient(90deg, rgba(7, 10, 26, 0.92) 0%, rgba(7, 10, 26, 0.6) 55%, rgba(7, 10, 26, 0.35) 100%),
+    linear-gradient(0deg, rgba(7, 10, 26, 0.8), rgba(7, 10, 26, 0) 55%);
 }
 .phero .eyebrow {
   margin-bottom: 22px;
@@ -1851,7 +1884,7 @@ a.work:hover {
   font-size: clamp(3rem, 6vw, 5rem);
   line-height: 0.9;
   letter-spacing: -0.05em;
-  color: #d3d0c6;
+  color: #cbd0de;
   transition: color 0.4s;
 }
 .svc:target .svc__no {
@@ -1984,8 +2017,8 @@ a.work:hover {
   font-weight: 700;
 }
 .ba__bar--after {
-  background: var(--signal);
-  color: var(--ink-900);
+  background: var(--grad-cta);
+  color: #fff;
 }
 .js .ba .ba__bar {
   transform: scaleX(0);
@@ -2126,7 +2159,7 @@ a.work:hover {
   top: -1px;
   right: clamp(20px, 3vw, 32px);
   padding: 7px 12px 8px;
-  background: var(--signal);
+  background: var(--grad);
   color: var(--ink-900);
   font-family: var(--font-jp);
   font-size: 0.75rem;
@@ -2236,7 +2269,7 @@ a.work:hover {
   position: relative;
 }
 .ico-yes {
-  background: var(--signal);
+  background: var(--bright-indigo);
 }
 .ico-yes::after {
   content: '';
@@ -2245,8 +2278,8 @@ a.work:hover {
   top: 6.5px;
   width: 8px;
   height: 4.5px;
-  border-left: 2px solid var(--ink-900);
-  border-bottom: 2px solid var(--ink-900);
+  border-left: 2px solid #fff;
+  border-bottom: 2px solid #fff;
   transform: rotate(-45deg);
 }
 .ico-no {
@@ -2483,7 +2516,7 @@ a.work:hover {
   color: #fff;
 }
 .opt-badge {
-  background: #ebe9e2;
+  background: #e4e8ef;
   color: var(--txt-l-2);
 }
 .input,
@@ -2497,8 +2530,8 @@ a.work:hover {
   font-size: 1rem; /* 16px未満にしない（iOSの拡大防止） */
   line-height: 1.6;
   color: var(--txt-l);
-  background: #fbfaf8;
-  border: 1px solid #c9c6bc;
+  background: #fafbfd;
+  border: 1px solid #c2c8d6;
   border-radius: var(--radius-s);
   transition: border-color 0.2s, box-shadow 0.2s, background-color 0.2s;
   -webkit-appearance: none;
@@ -2522,18 +2555,18 @@ a.work:hover {
 .input:hover,
 .select:hover,
 .textarea:hover {
-  border-color: #8f8c82;
+  border-color: #8790a6;
 }
 .input:focus,
 .select:focus,
 .textarea:focus {
   outline: none;
-  border-color: var(--ink-900);
+  border-color: var(--violet);
   background: #fff;
-  box-shadow: 0 0 0 3px rgba(255, 90, 31, 0.28);
+  box-shadow: 0 0 0 3px rgba(118, 87, 246, 0.28);
 }
 .input:disabled {
-  background: #eceae4;
+  background: #e4e8ef;
   color: #9a9da6;
   border-style: dashed;
 }
@@ -2575,7 +2608,7 @@ a.work:hover {
   width: 22px;
   height: 22px;
   margin: 3px 0 0;
-  accent-color: var(--ink-900);
+  accent-color: var(--violet);
   cursor: pointer;
 }
 .check a {

@@ -54,7 +54,7 @@ export const has = (key) => pending[key] != null;
 
 /* ---------- 写真・動画（届いたらパスを入れる） ---------- */
 export const media = {
-  logo: null,            // ロゴSVG                         例: '/media/logo.svg'
+  logo: '/media/logo.svg', // ロゴ（暗い背景用）。明るい背景用は /media/logo-on-light.svg
   heroVideo: null,       // No.1 トップのヒーロー動画 16:9   例: '/media/hero.mp4'
   heroPoster: null,      // No.2 ヒーロー動画の静止画 16:9
   ceoPortrait: null,     // No.3 代表写真 4:5

@@ -1,0 +1,26 @@
+---
+/* フォームの1項目。type: text | email | tel | select | textarea */
+const { name, label, required = false, type = 'text', placeholder, options = [], hint, autocomplete, inputmode, rows = 5 } = Astro.props;
+const id = `f-${name}`;
+const described = [hint && `${id}-hint`, `${id}-err`].filter(Boolean).join(' ');
+const common = { id, name, required, 'data-label': label, 'aria-describedby': described };
+---
+<div class="field">
+  <label class="field__label" for={id}>
+    {label}
+    <span class={required ? 'req' : 'opt-badge'}>{required ? '必須' : '任意'}</span>
+  </label>
+  {type === 'select' ? (
+    <select class="select" {...common}>
+      <option value="">選択してください</option>
+      {options.map((o) => <option value={o}>{o}</option>)}
+    </select>
+  ) : type === 'textarea' ? (
+    <textarea class="textarea" rows={rows} placeholder={placeholder} {...common}></textarea>
+  ) : (
+    <input class="input" type={type} placeholder={placeholder} autocomplete={autocomplete} inputmode={inputmode} {...common} />
+  )}
+  <slot />
+  {hint && <p class="field__hint" id={`${id}-hint`}>{hint}</p>}
+  <p class="field__err" id={`${id}-err`} data-err={name} role="alert"></p>
+</div>

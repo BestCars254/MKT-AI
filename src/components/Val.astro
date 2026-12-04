@@ -1,0 +1,6 @@
+---
+/* 未確定の情報を表示する。値があれば値、なければ【ラベル】に印を付けて出す */
+import { v, has } from '../data/site.js';
+const { k } = Astro.props;
+---
+{has(k) ? v(k) : <span class="todo">{v(k)}</span>}

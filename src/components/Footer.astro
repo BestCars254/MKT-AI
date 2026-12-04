@@ -1,0 +1,60 @@
+---
+import { brand, services, pending, v, has, DRAFT } from '../data/site.js';
+import Logo from './Logo.astro';
+import Tel from './Tel.astro';
+const site = [
+  { label: '事例', href: '/works/' },
+  { label: 'プラン', href: '/plans/' },
+  { label: '会社概要', href: '/company/' },
+  { label: 'よくある質問', href: '/faq/' },
+  { label: 'お問い合わせ', href: '/contact/' },
+];
+---
+<footer class="ftr">
+  <div class="wrap">
+    <div class="ftr__grid">
+      <div class="ftr__brand">
+        <Logo />
+        <p class="ftr__tag">プロの制作と、AIのスピードで。<br />SNSを、伸ばす。</p>
+        <address class="ftr__addr">運営：{brand.operator}<br />{brand.address}</address>
+      </div>
+      <nav class="ftr__col" aria-label="サービス">
+        <h2 class="ftr__h">SERVICES</h2>
+        <ul>
+          {services.map((s) => (
+            <li><a href={`/services/#${s.id}`}><span class="num">{s.no}</span>{s.name}</a></li>
+          ))}
+        </ul>
+      </nav>
+      <nav class="ftr__col" aria-label="サイト内のページ">
+        <h2 class="ftr__h">SITE</h2>
+        <ul>
+          {site.map((s) => <li><a href={s.href}>{s.label}</a></li>)}
+        </ul>
+      </nav>
+      <div class="ftr__col ftr__col--contact">
+        <h2 class="ftr__h">CONTACT</h2>
+        <ul>
+          <li><Tel /></li>
+          <li>
+            {has('email') ? <a href={`mailto:${pending.email}`}>{pending.email}</a> : <span class="todo">{v('email')}</span>}
+          </li>
+          <li>
+            {has('instagram') ? (
+              <a href={`https://www.instagram.com/${pending.instagram}/`} target="_blank" rel="noopener">Instagram @{pending.instagram}</a>
+            ) : (
+              <span>Instagram <span class="todo">{v('instagram')}</span></span>
+            )}
+          </li>
+        </ul>
+      </div>
+    </div>
+    <div class="ftr__bottom">
+      <p>© 2026 {brand.operatorEn}</p>
+      <p>
+        {DRAFT && <span>公開前の確認用（検索エンジンには登録されません）</span>}
+        <a href="/privacy/">プライバシーポリシー</a>
+      </p>
+    </div>
+  </div>
+</footer>

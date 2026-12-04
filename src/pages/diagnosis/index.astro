@@ -1,0 +1,73 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Field from '../../components/Field.astro';
+import Consent from '../../components/Consent.astro';
+import Arrow from '../../components/Arrow.astro';
+import Val from '../../components/Val.astro';
+import { v } from '../../data/site.js';
+const checks = [
+  'いまのアカウントで、反応が取れている投稿とその理由',
+  'すぐに直せる、伸びしろ3つ',
+  '次につくるべき動画の企画案',
+];
+---
+<Base title="無料SNS診断" description="いまのSNSアカウントを拝見して、伸びしろと最初の一手を無料でお伝えします。入力は3分ほど。診断のあとに契約を急かすことはありません。" closing={false} bar={false}>
+  <PageHero
+    label="FREE DIAGNOSIS"
+    title="無料SNS診断"
+    lead={`いまのアカウントを拝見して、伸びしろと最初の一手を${v('replyDays')}にお送りします。入力は3分ほどです。`}
+  />
+
+  <section class="sec sec--light">
+    <div class="wrap formgrid">
+      <div class="split__sticky reveal">
+        <p class="eyebrow" style="margin-bottom:20px">WHAT YOU GET</p>
+        <h2 class="h-lg">診断でわかること</h2>
+        <ol class="checks" style="margin-top:26px">
+          {checks.map((c, i) => (
+            <li><span class="num">{String(i + 1).padStart(2, '0')}</span>{c}</li>
+          ))}
+        </ol>
+        <div class="aside-box">
+          <h3>結果のお伝え方</h3>
+          <p><Val k="resultMethod" /></p>
+        </div>
+      </div>
+
+      <div class="reveal" style="--d:.1s">
+        <form class="form" name="diagnosis" method="POST" action="/diagnosis/" data-netlify="true" netlify-honeypot="bot-field" data-form>
+          <input type="hidden" name="form-name" value="diagnosis" />
+          <p class="hp" aria-hidden="true"><label>この欄は入力しないでください <input name="bot-field" tabindex="-1" autocomplete="off" /></label></p>
+          <p class="form__fail" data-fail role="alert">送信できませんでした。お手数ですが、時間をおいてもう一度お試しください。</p>
+
+          <Field name="name" label="お名前" required placeholder="例：山田 太郎" autocomplete="name" />
+          <Field name="organization" label="会社名・店舗名・活動名" required placeholder="例：○○ジム 浜松店" autocomplete="organization" />
+          <Field name="industry" label="業種" required type="select" options={['アスリート・格闘家', 'トレーナー・コーチ', 'ジム・スタジオ', '飲食店', '小売・サービス業', 'その他']} />
+          <Field name="email" label="メールアドレス" required type="email" placeholder="例：mail@example.jp" autocomplete="email" inputmode="email" />
+          <Field name="tel" label="電話番号" type="tel" placeholder="例：090-1234-5678" autocomplete="tel" inputmode="tel" />
+          <Field name="sns_account" label="SNSアカウント" required placeholder="InstagramのIDまたはURL">
+            <label class="check check--sub">
+              <input type="checkbox" name="no_account" value="まだアカウントがない" data-noaccount />
+              <span>まだアカウントがない</span>
+            </label>
+          </Field>
+          <Field name="goal" label="いちばん増やしたいもの" required type="select" options={['フォロワー', '問い合わせ・来店', '売上', '採用の応募', 'まだ決まっていない']} />
+          <Field name="trouble" label="いま困っていること" type="textarea" placeholder="例：投稿が続かない。何を撮ればいいかわからない。" />
+          <Consent />
+
+          <div class="form__submit">
+            <button class="btn btn--primary btn--lg btn--block" type="submit">無料SNS診断を申し込む<Arrow /></button>
+            <p class="note">診断のあとに契約を急かすことはありません。</p>
+          </div>
+        </form>
+
+        <div class="form form__done" data-done="diagnosis" role="status">
+          <span class="ico-yes" aria-hidden="true"></span>
+          <h2 class="h-lg">お申し込みありがとうございます<span class="dot">。</span></h2>
+          <p><Val k="replyDays" />に、ご入力のメールアドレスへご連絡します。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>

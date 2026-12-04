@@ -1,0 +1,69 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Arrow from '../../components/Arrow.astro';
+import Val from '../../components/Val.astro';
+import { plans, planRows, media } from '../../data/site.js';
+const num = (s) => s.replace(/(\d+)/, '<b>$1</b>');
+---
+<Base title="プラン" description="LIGHT・STANDARD・PREMIUMの3つのプラン。動画制作だけ、投稿まで、売上づくりまで。目的に合わせて選べます。料金は無料SNS診断のあとにお見積りします。">
+  <PageHero
+    label="PLANS"
+    title={'目的に合わせて、\n選べる3つのプラン。'}
+    lead="まずは動画をつくる。投稿まで任せる。売上づくりまで一緒に走る。いま必要なところから始められます。"
+    image={media.pageHero.plans}
+    note="PHOTO No.8 ／ 16:9 ／ 素材待ち"
+  />
+
+  <section class="sec sec--light" aria-label="プランの比較">
+    <div class="wrap">
+      <div class="plans">
+        {plans.map((p, i) => (
+          <article class:list={['plan', 'reveal', p.recommended && 'plan--rec']} style={`--d:${i * 0.08}s`} aria-labelledby={`plan-${p.id}`}>
+            {p.recommended && <span class="plan__badge">おすすめ</span>}
+            <p class="plan__pos">{p.position}</p>
+            <h2 class="plan__name" id={`plan-${p.id}`}>{p.name}</h2>
+            <p class="plan__target">{p.target}</p>
+            <dl>
+              <div class="plan__price"><dt>月額</dt><dd>お見積り</dd></div>
+            </dl>
+            <dl class="plan__vol">
+              <div><dt>リール動画</dt><dd set:html={num(p.reels)} /></div>
+              <div><dt>撮影</dt><dd set:html={num(p.shoot)} /></div>
+            </dl>
+            <ul class="plan__list">
+              {planRows.map((r) => (
+                <li class:list={[!p.includes[r.key] && 'is-off']}>
+                  <span class={p.includes[r.key] ? 'ico-yes' : 'ico-no'} aria-hidden="true"></span>
+                  <span>{r.label}<span class="vh">：{p.includes[r.key] ? '含む' : '含まない'}</span></span>
+                </li>
+              ))}
+            </ul>
+            <a class:list={['btn', 'btn--block', p.recommended ? 'btn--primary' : 'btn--ghost']} href="/diagnosis/">無料SNS診断で相談する<Arrow /></a>
+          </article>
+        ))}
+      </div>
+
+      <ul class="notes reveal">
+        <li>料金は、無料SNS診断のあとにお見積りでご案内します。</li>
+        <li>最低契約期間は3ヶ月です。SNSは続けて初めて数字が動くためです。</li>
+        <li>撮影は <Val k="area" /> への訪問を基本とします。</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec sec--dark sec--tight" aria-labelledby="opt-h">
+    <div class="wrap">
+      <div class="sh reveal">
+        <p class="eyebrow">OPTION</p>
+        <h2 class="h-lg" id="opt-h">オプション</h2>
+      </div>
+      <div class="opt reveal">
+        <h3 class="h-md" style="display:flex;gap:14px;align-items:baseline"><span class="num">06</span>広告運用</h3>
+        <p>伸びた動画に広告をかけ、届く範囲を広げます。</p>
+        <span class="opt__price">お見積り</span>
+      </div>
+      <p class="reveal" style="margin-top:32px"><a class="link" href="/services/">サービスの詳細を見る<Arrow /></a></p>
+    </div>
+  </section>
+</Base>

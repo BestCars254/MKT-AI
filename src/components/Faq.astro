@@ -1,0 +1,19 @@
+---
+import { fmt } from '../data/site.js';
+const { items } = Astro.props;
+---
+<div class="faq">
+  {items.map((f) => (
+    <details class="faq__item">
+      <summary class="faq__q">
+        <span class="faq__mark" aria-hidden="true">Q</span>
+        <span>{f.q}</span>
+        <span class="faq__icon" aria-hidden="true"></span>
+      </summary>
+      <div class="faq__a">
+        <span class="faq__mark" aria-hidden="true">A</span>
+        <p set:html={fmt(f.a)} />
+      </div>
+    </details>
+  ))}
+</div>

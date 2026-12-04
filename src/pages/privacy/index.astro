@@ -1,0 +1,64 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Val from '../../components/Val.astro';
+import Tel from '../../components/Tel.astro';
+import { brand, pending, has, v } from '../../data/site.js';
+---
+<Base title="プライバシーポリシー" description="株式会社マルカト（MKT & AI）の個人情報の取り扱いについて。" closing={false}>
+  <PageHero label="PRIVACY POLICY" title="プライバシーポリシー" />
+  <section class="sec sec--light">
+    <div class="wrap">
+      <div class="prose">
+        <p>{brand.operator}（以下「当社」）は、当社が運営する「{brand.name}」（以下「本サービス」）でお預かりする個人情報を、次の方針に沿って取り扱います。</p>
+
+        <h2>1. 取得する情報</h2>
+        <p>当社は、無料SNS診断のお申し込みフォームとお問い合わせフォームから、次の情報を取得します。</p>
+        <ul>
+          <li>お名前、会社名・店舗名・活動名、業種</li>
+          <li>メールアドレス、電話番号</li>
+          <li>SNSアカウントのIDまたはURL</li>
+          <li>フォームにご入力いただいた相談内容・お問い合わせ内容</li>
+        </ul>
+
+        <h2>2. 利用目的</h2>
+        <p>取得した情報は、次の目的のために利用します。</p>
+        <ul>
+          <li>無料SNS診断の実施と、結果のご連絡</li>
+          <li>お問い合わせへの回答</li>
+          <li>本サービスのご案内、お見積りの提示、契約の手続き</li>
+          <li>本サービスの改善</li>
+        </ul>
+
+        <h2>3. 第三者への提供</h2>
+        <p>当社は、次の場合を除き、ご本人の同意なく個人情報を第三者に提供しません。</p>
+        <ul>
+          <li>法令にもとづく場合</li>
+          <li>人の生命、身体または財産を守るために必要で、ご本人の同意を得ることが難しい場合</li>
+        </ul>
+
+        <h2>4. 業務の委託</h2>
+        <p>当社は、利用目的の範囲内で、フォームの受付やメールの送信などの業務を外部の事業者に委託することがあります。その場合は、委託先を適切に選び、必要な監督を行います。</p>
+
+        <h2>5. 安全管理</h2>
+        <p>当社は、個人情報への不正なアクセス、漏えい、紛失、改ざんを防ぐために、必要かつ適切な対策を行います。</p>
+
+        <h2>6. 開示・訂正・削除</h2>
+        <p>ご本人から、個人情報の開示、訂正、利用の停止、削除のご請求があった場合は、ご本人であることを確認したうえで、法令に沿って速やかに対応します。下記の窓口までご連絡ください。</p>
+
+        <h2>7. この方針の変更</h2>
+        <p>当社は、法令の変更や本サービスの内容に合わせて、この方針を見直すことがあります。変更した場合は、このページでお知らせします。</p>
+
+        <h2>8. お問い合わせ窓口</h2>
+        <p>
+          {brand.operator}<br />
+          〒<Val k="postalCode" />　{brand.address}<br />
+          電話：<Tel /><br />
+          メール：{has('email') ? <a href={`mailto:${pending.email}`}>{pending.email}</a> : <span class="todo">{v('email')}</span>}
+        </p>
+
+        <p style="margin-top:2.4em" class="muted">制定日：<Val k="privacyDate" /><br />{brand.operator}　代表取締役　{brand.ceo}</p>
+      </div>
+    </div>
+  </section>
+</Base>

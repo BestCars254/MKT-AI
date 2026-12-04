@@ -1,0 +1,92 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Media from '../../components/Media.astro';
+import Val from '../../components/Val.astro';
+import Tel from '../../components/Tel.astro';
+import { brand, media, pending, has, v } from '../../data/site.js';
+---
+<Base title="会社概要" description="MKT & AIは、株式会社マルカト（静岡県浜松市）が運営するSNSマーケティング支援のブランドです。名前の由来、代表メッセージ、会社情報を掲載しています。">
+  <PageHero
+    label="COMPANY"
+    title={'地域の「いいもの」を、\nSNSで正しく届ける。'}
+    image={media.pageHero.company}
+    note="PHOTO No.8 ／ 16:9 ／ 素材待ち"
+  />
+
+  <!-- NAME -->
+  <section class="sec sec--dark" aria-labelledby="name-h">
+    <div class="wrap split split--even">
+      <div class="reveal">
+        <p class="eyebrow">NAME</p>
+        <h2 class="h-xl" id="name-h">MKT &amp; AI という<br />名前について<span class="dot">。</span></h2>
+        <div class="body body--lg muted" style="margin-top:28px">
+          <p>MKTは、運営会社の「MarKaTo（マルカト）」と、仕事である「MarKeTing（マーケティング）」の頭文字です。AIは、編集を速くする道具。人の企画力とAIのスピードを組み合わせる、という意味を込めています。</p>
+        </div>
+      </div>
+      <dl class="namemark reveal" style="--d:.12s">
+        <div>
+          <dt>MKT</dt>
+          <dd><b><i>M</i>ar<i>K</i>a<i>T</i>o</b>　運営会社のマルカト<br /><b><i>M</i>ar<i>K</i>e<i>T</i>ing</b>　仕事であるマーケティング</dd>
+        </div>
+        <div>
+          <dt><em>&amp;</em> AI</dt>
+          <dd>編集を速くする道具。人の企画力と、AIのスピードを組み合わせる。</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- MESSAGE -->
+  <section class="sec sec--light" aria-labelledby="msg-h">
+    <div class="wrap msg">
+      <div class="reveal">
+        <Media src={media.ceoPortrait} alt={`${brand.operator} 代表取締役 ${brand.ceo}`} ratio="4/5" no="3" label="代表写真（上半身）" />
+      </div>
+      <div class="reveal" style="--d:.1s">
+        <p class="eyebrow" style="margin-bottom:20px">MESSAGE</p>
+        <h2 class="h-xl" id="msg-h">いいものを持っているのに、知られていない<span class="dot">。</span>それを、終わらせたい<span class="dot">。</span></h2>
+        <div class="body body--lg" style="margin-top:30px">
+          <p>実力のある選手も、腕のあるトレーナーも、地元で愛されるお店も、発信が追いつかずに知られていないことがあります。私たちは、その魅力を現場で見つけ、動画にして届ける仕事をしています。数字に誠実に、一緒に伸ばしていきます。</p>
+        </div>
+        <p class="msg__sign">{brand.operator}　代表取締役<b>{brand.ceo}</b></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 撮影風景 -->
+  <section class="sec sec--light sec--flush-top" aria-label="撮影風景">
+    <div class="wrap">
+      <div class="gallery reveal">
+        {media.companySub.map((src, i) => (
+          <Media src={src} alt={`撮影風景 ${i + 1}`} ratio="3/2" no="9" label={`撮影風景 ${i + 1}`} />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 会社情報 -->
+  <section class="sec sec--dark" aria-labelledby="info-h">
+    <div class="wrap split split--narrow">
+      <div class="reveal">
+        <p class="eyebrow">OUTLINE</p>
+        <h2 class="h-xl" id="info-h">会社情報</h2>
+      </div>
+      <dl class="dl reveal" style="--d:.08s">
+        <div><dt>会社名</dt><dd>{brand.operator}（{brand.operatorEn}）</dd></div>
+        <div><dt>ブランド</dt><dd>{brand.name}</dd></div>
+        <div><dt>代表取締役</dt><dd>{brand.ceo}</dd></div>
+        <div><dt>所在地</dt><dd>〒<Val k="postalCode" />　{brand.address}</dd></div>
+        <div><dt>設立</dt><dd><Val k="founded" /></dd></div>
+        <div><dt>事業内容</dt><dd>SNSマーケティング支援／動画コンテンツの企画・撮影・編集／SNS運用代行／SNS広告の運用</dd></div>
+        <div><dt>適格請求書発行事業者<br />登録番号</dt><dd>{brand.invoiceNo}</dd></div>
+        <div>
+          <dt>連絡先</dt>
+          <dd>
+            <Tel />／{has('email') ? <a href={`mailto:${pending.email}`}>{pending.email}</a> : <span class="todo">{v('email')}</span>}
+          </dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,258 @@
+---
+import Base from '../layouts/Base.astro';
+import Arrow from '../components/Arrow.astro';
+import Media from '../components/Media.astro';
+import Stats from '../components/Stats.astro';
+import Faq from '../components/Faq.astro';
+import Val from '../components/Val.astro';
+import { services, faqs, media, cta } from '../data/site.js';
+
+const why = [
+  {
+    no: '01',
+    title: '企画と撮影は、人がやる。',
+    text: 'テンプレートの量産はしません。現場に足を運び、その人・そのお店にしかない魅力を企画にします。',
+  },
+  {
+    no: '02',
+    title: '編集は、AIで速く。',
+    text: '編集の時間を短くした分、企画と撮影に時間を使います。だから本数と質を両立できます。',
+  },
+  {
+    no: '03',
+    title: '数字で、振り返る。',
+    text: '再生数、保存数、フォロワー、問い合わせ。毎月の数字を一緒に見て、次の一手を決めます。',
+  },
+];
+const forWhom = [
+  { name: 'アスリート・格闘家', text: '競技の実力を、ファンと仕事につなげたい方' },
+  { name: 'トレーナー・コーチ', text: '発信から、指導の申し込みを増やしたい方' },
+  { name: 'ジム・スタジオ', text: '体験や入会の問い合わせを増やしたい施設' },
+  { name: '飲食店・地域のお店', text: '「行ってみたい」と思われる発信をしたいお店' },
+];
+const flow = [
+  { name: '無料SNS診断', text: 'いまのアカウントを拝見し、伸びしろをお伝えします。' },
+  { name: 'ヒアリング・企画', text: '目的と届けたい相手を決め、最初の1ヶ月分の企画をつくります。' },
+  { name: '撮影', text: '1日でまとめて撮影します。' },
+  { name: 'AI編集・投稿', text: '編集した動画を確認いただき、投稿します。' },
+  { name: '分析・改善', text: '月に1回、数字を振り返って次の企画を決めます。' },
+];
+const timeline = [
+  { no: '01', name: '企画' },
+  { no: '02', name: '撮影' },
+  { no: '03', name: 'AI編集', ai: true },
+  { no: '04', name: '投稿' },
+  { no: '05', name: '分析' },
+];
+const hasHeroMedia = Boolean(media.heroVideo || media.heroPoster);
+---
+<Base closing="signal">
+  <!-- 1. ヒーロー -->
+  <section class="hero" aria-labelledby="hero-h">
+    <div class:list={['hero__bg', hasHeroMedia && 'has-media']} aria-hidden="true">
+      {media.heroVideo ? (
+        <video src={media.heroVideo} poster={media.heroPoster ?? undefined} autoplay muted loop playsinline preload="metadata"></video>
+      ) : media.heroPoster ? (
+        <img src={media.heroPoster} alt="" fetchpriority="high" />
+      ) : (
+        <div class="backdrop">
+          <span class="backdrop__glow"></span>
+          <span class="backdrop__glow backdrop__glow--b"></span>
+          <div class="frames">
+            <i style="--i:0"><b></b></i>
+            <i style="--i:1"></i>
+            <i style="--i:2"></i>
+            <i style="--i:3"></i>
+          </div>
+        </div>
+      )}
+    </div>
+
+    <div class="wrap hero__in">
+      <p class="eyebrow reveal">SNS MARKETING × AI</p>
+      <h1 class="h-hero reveal" id="hero-h" style="--d:.08s">
+        プロの制作と、<br />AIのスピードで<span class="dot">。</span><br />SNSを、伸ばす<span class="dot">。</span>
+      </h1>
+      <p class="lead reveal" style="--d:.2s">
+        企画と撮影は、人の手で。編集は、AIで速く。アスリートから地域のお店まで、SNSで選ばれるための動画をつくります。
+      </p>
+      <div class="btns reveal" style="--d:.3s">
+        <a class="btn btn--primary btn--lg" href="/diagnosis/">{cta.main}<Arrow /></a>
+        <a class="btn btn--ghost btn--lg" href="/works/">{cta.works}</a>
+      </div>
+    </div>
+
+    <span class="hero__scroll" aria-hidden="true">Scroll</span>
+
+    <div class="tl" aria-hidden="true">
+      <div class="wrap">
+        <div class="tl__in">
+          {timeline.map((t) => (
+            <div class:list={['tl__seg', t.ai && 'tl__seg--ai']}>
+              <span class="tl__no">{t.no}</span>
+              <span class="tl__name">{t.name}</span>
+              <span class="tl__bar"></span>
+            </div>
+          ))}
+          <span class="tl__head"></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. 数字の帯 -->
+  <section class="sec sec--dark sec--deep sec--tight" aria-label="実績の数字">
+    <div class="wrap">
+      <Stats />
+    </div>
+  </section>
+
+  <!-- 3. ABOUT -->
+  <section class="sec sec--light" aria-labelledby="about-h">
+    <div class="wrap split">
+      <div class="reveal">
+        <p class="eyebrow">ABOUT</p>
+        <h2 class="h-xl" id="about-h">伸びるSNSは、<br />センスより<br />「続く仕組み」で<br />つくれる<span class="dot">。</span></h2>
+      </div>
+      <div class="body body--lg reveal" style="--d:.12s">
+        <p>SNSが伸びない理由の多くは、センスではなく時間です。ネタを考え、撮って、編集して、毎週投稿する。本業と並行して続けるのは簡単ではありません。</p>
+        <p>MKT &amp; AIは、企画・撮影・編集・投稿・分析をひとつのチームで引き受けます。編集にAIを使うことで、本数を落とさずに質を保ち、毎週の投稿を止めません。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. SERVICES -->
+  <section class="sec sec--dark" aria-labelledby="services-h">
+    <div class="wrap">
+      <div class="sh sh--row">
+        <div class="reveal">
+          <p class="eyebrow">SERVICES</p>
+          <h2 class="h-xl" id="services-h" style="margin-top:20px">企画から分析まで、<br />ひとつのチームで<span class="dot">。</span></h2>
+        </div>
+        <a class="link reveal" href="/services/">サービスの詳細を見る<Arrow /></a>
+      </div>
+      <div class="cells cells--3">
+        {services.map((s, i) => (
+          <a class="cell reveal" href={`/services/#${s.id}`} style={`--d:${(i % 3) * 0.08}s`}>
+            <div class="cell__head">
+              <span class="num">{s.no}</span>
+              <Arrow class="cell__arrow" />
+            </div>
+            <h3 class="h-md cell__title">
+              {s.name}
+            </h3>
+            <p>{s.desc}{s.option && '（オプション）'}</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. WHY -->
+  <section class="sec sec--light" aria-labelledby="why-h">
+    <div class="wrap">
+      <div class="sh reveal">
+        <p class="eyebrow">WHY MKT &amp; AI</p>
+        <h2 class="h-xl" id="why-h">選ばれる、3つの理由<span class="dot">。</span></h2>
+      </div>
+      <div class="why">
+        {why.map((w, i) => (
+          <article class="why__card reveal" style={`--d:${i * 0.1}s`}>
+            <span class="why__no" aria-hidden="true">{w.no}</span>
+            <h3 class="h-md">{w.title}</h3>
+            <p>{w.text}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. WORKS -->
+  <section class="sec sec--dark" aria-labelledby="works-h">
+    <div class="wrap">
+      <div class="sh sh--row">
+        <div class="reveal">
+          <p class="eyebrow">WORKS</p>
+          <h2 class="h-xl" id="works-h" style="margin-top:20px">結果は、数字で見せる<span class="dot">。</span></h2>
+        </div>
+        <a class="link reveal" href="/works/">事例一覧へ<Arrow /></a>
+      </div>
+      <a class="work reveal" href="/works/pro-bodybuilder/">
+        <div class="work__media">
+          <Media src={media.caseCard} alt="支援している選手の写真" ratio="4/3" no="4" label="事例カード：選手の写真（トレーニング中かポージング）" />
+        </div>
+        <div class="work__body">
+          <div class="work__meta">
+            <span class="tag tag--accent">Instagram</span>
+            <span class="tag">2026年9月21日〜11月21日</span>
+          </div>
+          <h3 class="h-lg">IFBB PRO<br />ボディビル選手</h3>
+          <dl class="work__nums">
+            <div class="work__num">
+              <dt>フォロワー</dt>
+              <dd><span class="from">2,496</span><span class="arr">→</span>8,000+<small>人</small></dd>
+            </div>
+            <div class="work__num">
+              <dt>全動画の再生回数</dt>
+              <dd>10,000<small>回以上</small></dd>
+            </div>
+          </dl>
+          <span class="link">事例を見る<Arrow /></span>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <!-- 7. FOR -->
+  <section class="sec sec--light" aria-labelledby="for-h">
+    <div class="wrap split split--narrow">
+      <div class="split__sticky reveal">
+        <p class="eyebrow">FOR</p>
+        <h2 class="h-xl" id="for-h">こんな方の<br />SNSを、<br />伸ばして<br />います<span class="dot">。</span></h2>
+      </div>
+      <ul class="rows">
+        {forWhom.map((f, i) => (
+          <li class="row reveal" style={`--d:${i * 0.06}s`}>
+            <span class="num">{String(i + 1).padStart(2, '0')}</span>
+            <h3 class="h-md">{f.name}</h3>
+            <p>{f.text}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- 8. FLOW -->
+  <section class="sec sec--dark" aria-labelledby="flow-h">
+    <div class="wrap">
+      <div class="sh reveal">
+        <p class="eyebrow">FLOW</p>
+        <h2 class="h-xl" id="flow-h">ご相談から、最初の投稿まで<span class="dot">。</span></h2>
+      </div>
+      <ol class="flow">
+        {flow.map((f, i) => (
+          <li class="flow__step reveal" style={`--d:${i * 0.08}s`}>
+            <span class="num">{String(i + 1).padStart(2, '0')}</span>
+            <h3 class="h-sm">{f.name}</h3>
+            <p>{f.text}</p>
+          </li>
+        ))}
+      </ol>
+      <p class="note reveal">お申し込みから最初の投稿まで、目安 <Val k="leadTime" /> です。</p>
+    </div>
+  </section>
+
+  <!-- 9. FAQ -->
+  <section class="sec sec--light" aria-labelledby="faq-h">
+    <div class="wrap split split--narrow">
+      <div class="reveal">
+        <p class="eyebrow">FAQ</p>
+        <h2 class="h-xl" id="faq-h">よくある質問</h2>
+        <p style="margin-top:28px"><a class="link" href="/faq/">よくある質問をすべて見る<Arrow /></a></p>
+      </div>
+      <div class="reveal" style="--d:.1s">
+        <Faq items={faqs.filter((f) => f.top)} />
+      </div>
+    </div>
+  </section>
+</Base>

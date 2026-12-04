@@ -1,0 +1,25 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Faq from '../../components/Faq.astro';
+import { faqs, media } from '../../data/site.js';
+const jsonld = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a },
+  })),
+};
+---
+<Base title="よくある質問" description="料金、AI編集の品質、撮影、契約期間、対応エリアなど、お申し込み前によくいただく質問にお答えします。" jsonld={jsonld}>
+  <PageHero label="FAQ" title="よくある質問" image={media.pageHero.faq} note="PHOTO No.8 ／ 16:9 ／ 素材待ち" />
+  <section class="sec sec--light" aria-label="質問と回答">
+    <div class="wrap" style="max-width:calc(920px + var(--gutter) * 2)">
+      <div class="reveal">
+        <Faq items={faqs} />
+      </div>
+    </div>
+  </section>
+</Base>

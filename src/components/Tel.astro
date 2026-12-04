@@ -1,0 +1,6 @@
+---
+import { pending, v, has } from '../data/site.js';
+const { class: cls } = Astro.props;
+const href = has('phone') ? `tel:${pending.phone.replace(/[^0-9+]/g, '')}` : null;
+---
+{href ? <a class={cls} href={href}>{pending.phone}</a> : <span class:list={['todo', cls]}>{v('phone')}</span>}

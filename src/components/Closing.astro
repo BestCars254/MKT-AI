@@ -1,0 +1,25 @@
+---
+/* 締めCTA。トップページだけ Signal 全面（variant="signal"） */
+import { cta } from '../data/site.js';
+import Arrow from './Arrow.astro';
+import Tel from './Tel.astro';
+import Val from './Val.astro';
+const { variant = 'dark' } = Astro.props;
+const signal = variant === 'signal';
+---
+<section class:list={['sec', 'close', signal ? 'sec--signal close--signal' : 'sec--dark close--dark']} aria-labelledby="close-h">
+  <div class="wrap close__in">
+    <div class="reveal">
+      <p class="eyebrow">FREE DIAGNOSIS</p>
+      <h2 class="h-xl" id="close-h" style="margin-top:20px">まずは、いまのSNSを<br />見せてください<span class="dot">。</span></h2>
+      <p class="lead">アカウントを拝見して、伸びしろと最初の一手を無料でお伝えします。診断のあとに契約を急かすことはありません。</p>
+    </div>
+    <div class="close__act reveal" style="--d:.12s">
+      <a class:list={['btn', 'btn--lg', 'btn--block', signal ? 'btn--ink' : 'btn--primary']} href="/diagnosis/">{cta.main}<Arrow /></a>
+      <div class="close__sub">
+        <p>お電話でのご相談　<Tel class="close__tel" />（受付 <Val k="phoneHours" />）</p>
+        <p><a href="/contact/">お問い合わせはこちら →</a></p>
+      </div>
+    </div>
+  </div>
+</section>

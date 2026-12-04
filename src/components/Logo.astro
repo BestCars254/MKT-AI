@@ -1,0 +1,12 @@
+---
+/* ロゴ。確定データ（SVG）が届くまでは文字で仮置き。media.logo にパスを入れると差し替わる */
+import { media, brand } from '../data/site.js';
+const { href = '/' } = Astro.props;
+---
+<a class="logo" href={href} aria-label={`${brand.name} トップページ`}>
+  {media.logo ? (
+    <img src={media.logo} alt={brand.name} width="140" height="28" />
+  ) : (
+    <span aria-hidden="true">MKT<span class="logo__amp">&amp;</span>AI</span>
+  )}
+</a>

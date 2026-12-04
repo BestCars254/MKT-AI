@@ -1,0 +1,24 @@
+---
+/* 下層ページの短いヒーロー */
+import { hl, fmt } from '../data/site.js';
+const { label, title, lead, image, note: slotNote, crumbs = [] } = Astro.props;
+---
+<section class="phero">
+  <div class:list={['phero__bg', image && 'has-media']} aria-hidden="true">
+    {image ? <img src={image} alt="" /> : <div class="backdrop"><span class="backdrop__glow"></span></div>}
+  </div>
+  <div class="wrap">
+    {crumbs.length > 0 && (
+      <nav aria-label="パンくずリスト">
+        <ol class="crumbs">
+          <li><a href="/">トップ</a></li>
+          {crumbs.map((c) => <li>{c.href ? <a href={c.href}>{c.label}</a> : <span aria-current="page">{c.label}</span>}</li>)}
+        </ol>
+      </nav>
+    )}
+    <p class="eyebrow reveal">{label}</p>
+    <h1 class="h-xl reveal" style="--d:.06s" set:html={hl(title)} />
+    {lead && <p class="lead reveal" style="--d:.14s" set:html={fmt(lead)} />}
+  </div>
+  {!image && slotNote && <span class="phero__slot" aria-hidden="true">{slotNote}</span>}
+</section>

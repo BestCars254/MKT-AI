@@ -1,0 +1,57 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Field from '../../components/Field.astro';
+import Consent from '../../components/Consent.astro';
+import Arrow from '../../components/Arrow.astro';
+import Val from '../../components/Val.astro';
+import Tel from '../../components/Tel.astro';
+---
+<Base title="お問い合わせ" description="サービスについてのご質問、取材や協業のご相談はこちらから。SNSのご相談は、無料SNS診断のほうが早くお答えできます。" closing={false} bar={false}>
+  <PageHero
+    label="CONTACT"
+    title="お問い合わせ"
+    lead="サービスについてのご質問、取材や協業のご相談はこちらから。SNSの相談なら、無料SNS診断のほうが早くお答えできます。"
+  />
+
+  <section class="sec sec--light">
+    <div class="wrap formgrid">
+      <div class="split__sticky reveal">
+        <p class="eyebrow" style="margin-bottom:20px">FREE DIAGNOSIS</p>
+        <h2 class="h-lg">SNSのご相談は、<br />無料SNS診断へ<span class="dot">。</span></h2>
+        <p class="muted" style="margin-top:18px;font-size:.9375rem">アカウントを拝見して、伸びしろと最初の一手をお伝えします。</p>
+        <p style="margin-top:24px"><a class="btn btn--ink" href="/diagnosis/">無料SNS診断を受ける<Arrow /></a></p>
+        <div class="aside-box">
+          <h3>お電話でのご相談</h3>
+          <p><Tel /><br />受付 <Val k="phoneHours" /></p>
+        </div>
+      </div>
+
+      <div class="reveal" style="--d:.1s">
+        <form class="form" name="contact" method="POST" action="/contact/" data-netlify="true" netlify-honeypot="bot-field" data-form>
+          <input type="hidden" name="form-name" value="contact" />
+          <p class="hp" aria-hidden="true"><label>この欄は入力しないでください <input name="bot-field" tabindex="-1" autocomplete="off" /></label></p>
+          <p class="form__fail" data-fail role="alert">送信できませんでした。お手数ですが、時間をおいてもう一度お試しください。</p>
+
+          <Field name="name" label="お名前" required placeholder="例：山田 太郎" autocomplete="name" />
+          <Field name="organization" label="会社名・店舗名" placeholder="例：○○ジム 浜松店" autocomplete="organization" />
+          <Field name="email" label="メールアドレス" required type="email" placeholder="例：mail@example.jp" autocomplete="email" inputmode="email" />
+          <Field name="tel" label="電話番号" type="tel" placeholder="例：090-1234-5678" autocomplete="tel" inputmode="tel" />
+          <Field name="category" label="お問い合わせの種類" required type="select" options={['サービスについて', '取材・協業', 'その他']} />
+          <Field name="message" label="内容" required type="textarea" rows={7} />
+          <Consent />
+
+          <div class="form__submit">
+            <button class="btn btn--primary btn--lg btn--block" type="submit">送信する<Arrow /></button>
+          </div>
+        </form>
+
+        <div class="form form__done" data-done="contact" role="status">
+          <span class="ico-yes" aria-hidden="true"></span>
+          <h2 class="h-lg">お問い合わせありがとうございます<span class="dot">。</span></h2>
+          <p>内容を確認して、<Val k="replyDays" />にご連絡します。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>

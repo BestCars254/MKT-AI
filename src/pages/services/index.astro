@@ -1,0 +1,83 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Arrow from '../../components/Arrow.astro';
+import Media from '../../components/Media.astro';
+import { services, media } from '../../data/site.js';
+---
+<Base title="サービス" description="企画・台本、撮影、AI編集、投稿・運用代行、分析・改善、広告運用。SNSに必要な作業を、ひとつのチームでまとめて引き受けます。">
+  <PageHero
+    label="SERVICES"
+    title={'企画から分析まで、\nひとつのチームで。'}
+    lead="SNSに必要な作業を、まとめて任せられます。必要なところだけを選ぶこともできます。"
+    image={media.pageHero.services}
+    note="PHOTO No.8 ／ 16:9 ／ 素材待ち"
+  />
+
+  <!-- 一覧 -->
+  <section class="sec sec--dark sec--tight" aria-label="サービス一覧">
+    <div class="wrap">
+      <div class="rows">
+        {services.map((s) => (
+          <a class="row row--link reveal" href={`#${s.id}`}>
+            <span class="num">{s.no}</span>
+            <h2 class="h-md row__name">
+              {s.name}
+              {s.option && <span class="tag tag--accent">オプション</span>}
+            </h2>
+            <p>{s.desc}</p>
+            <Arrow class="row__arrow" />
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 詳細 -->
+  <section class="sec sec--light" aria-labelledby="detail-h">
+    <div class="wrap">
+      <div class="sh reveal">
+        <p class="eyebrow">DETAIL</p>
+        <h2 class="h-xl" id="detail-h">それぞれの作業内容<span class="dot">。</span></h2>
+        <p class="lead">軸になるのは、01〜03のコンテンツ制作です。04〜06は、プランやオプションで足していけます。</p>
+      </div>
+      <div>
+        {services.map((s) => (
+          <article class="svc reveal" id={s.id}>
+            <span class="svc__no" aria-hidden="true">{s.no}</span>
+            <div>
+              <h3 class="h-lg svc__name">
+                {s.name}
+                {s.option && <span class="tag tag--accent">オプション</span>}
+              </h3>
+              <p>{s.desc}</p>
+            </div>
+            <div>
+              <p class="tasks__h">作業内容</p>
+              <ul class="tasks">
+                {s.tasks.map((t) => <li>{t}</li>)}
+              </ul>
+            </div>
+          </article>
+        ))}
+      </div>
+      <p class="reveal" style="margin-top:36px"><a class="link" href="/plans/">プランの内容を見る<Arrow /></a></p>
+    </div>
+  </section>
+
+  <!-- AIの使い方 -->
+  <section class="sec sec--dark" aria-labelledby="ai-h">
+    <div class="wrap split split--even">
+      <div class="reveal">
+        <p class="eyebrow">HOW WE USE AI</p>
+        <h2 class="h-xl" id="ai-h">AIは、人の仕事を<br />速くするために<br />使います<span class="dot">。</span></h2>
+        <div class="body body--lg muted" style="margin-top:28px">
+          <p>企画と撮影は人が担当し、AIは編集の作業を速くするために使います。仕上がりは必ず人が確認してからお渡しします。AIに任せて浮いた時間は、企画と撮影の質を上げることに使っています。</p>
+        </div>
+      </div>
+      <div class="reveal" style="--d:.12s">
+        <Media src={media.aiEditing} alt="AIを使った編集画面" ratio="3/2" no="10" label="AI編集の画面" />
+      </div>
+    </div>
+  </section>
+</Base>

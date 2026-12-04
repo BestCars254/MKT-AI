@@ -1,0 +1,8 @@
+---
+import { cta } from '../data/site.js';
+import Arrow from './Arrow.astro';
+---
+<div class="bar" data-bar>
+  <a href="/contact/">{cta.contact}</a>
+  <a class="bar__main" href="/diagnosis/">{cta.mainShort}<Arrow /></a>
+</div>

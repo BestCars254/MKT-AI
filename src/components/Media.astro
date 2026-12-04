@@ -1,0 +1,19 @@
+---
+/* 写真・動画の枠。src が空のあいだは「素材待ち」の仮枠を出す
+   no = 写真リクエストの番号、ratio = 比率（例 "16/9"） */
+const { src, alt = '', ratio = '16/9', no, label, video = false, class: cls } = Astro.props;
+const [w, h] = ratio.split('/').map(Number);
+---
+{src ? (
+  video ? (
+    <video class={cls} src={src} style={`aspect-ratio:${ratio}`} controls playsinline preload="metadata" aria-label={alt} />
+  ) : (
+    <img class:list={['mediaimg', cls]} src={src} alt={alt} width={w * 400} height={h * 400} loading="lazy" decoding="async" style={`aspect-ratio:${ratio}`} />
+  )
+) : (
+  <div class:list={['ph', video && 'ph--video', cls]} style={`aspect-ratio:${ratio}`} role="img" aria-label={`${video ? '動画' : '写真'}（素材待ち）：${label}`}>
+    <span class="ph__no">{video ? 'VIDEO' : 'PHOTO'} No.{no}</span>
+    <span class="ph__label">{label}</span>
+    <span class="ph__spec">{w}:{h} ／ 素材待ち</span>
+  </div>
+)}

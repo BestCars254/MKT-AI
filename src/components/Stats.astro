@@ -1,0 +1,21 @@
+---
+import { stats, statsNote } from '../data/site.js';
+const { note = statsNote, showSub = true } = Astro.props;
+const f = (n) => n.toLocaleString('en-US');
+---
+<dl class="stats">
+  {stats.map((s, i) => (
+    <div class="stat reveal" style={`--d:${i * 0.1}s`}>
+      <dd class="stat__fig">
+        {s.prefix && <small>{s.prefix}</small>}
+        <span data-count={s.value}>{f(s.value)}</span>{s.suffix && <span class="plus">{s.suffix}</span>}
+        <small>{s.unit}</small>
+      </dd>
+      <dt class="stat__label">
+        {s.label}
+        {showSub && s.sub && <span class="stat__sub">{s.sub}</span>}
+      </dt>
+    </div>
+  ))}
+</dl>
+{note && <p class="note">{note}</p>}

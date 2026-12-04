@@ -1,0 +1,68 @@
+---
+import { nav, services, cta } from '../data/site.js';
+import Logo from './Logo.astro';
+import Arrow from './Arrow.astro';
+import Tel from './Tel.astro';
+const path = Astro.url.pathname;
+const isCurrent = (href) => path === href || path.startsWith(href);
+---
+<header class="hdr" data-hdr>
+  <div class="wrap hdr__in">
+    <Logo />
+    <nav class="nav" aria-label="メインメニュー">
+      {nav.map((n) => (
+        <div class="nav__item">
+          <a class="nav__link" href={n.href} aria-current={isCurrent(n.href) ? 'page' : undefined}>
+            {n.label}
+            {n.dropdown && (
+              <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 4.5l4 4 4-4" /></svg>
+            )}
+          </a>
+          {n.dropdown && (
+            <div class="dd">
+              <ul class="dd__panel">
+                {services.map((s) => (
+                  <li>
+                    <a href={`/services/#${s.id}`}>
+                      <span class="num">{s.no}</span>
+                      {s.name}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </div>
+      ))}
+    </nav>
+    <a class="btn btn--primary btn--sm hdr__cta" href="/diagnosis/">{cta.mainShort}<Arrow /></a>
+    <button class="burger" type="button" aria-expanded="false" aria-controls="menu" data-burger>
+      <span></span><span></span>
+      <span class="vh" data-burger-label>メニューを開く</span>
+    </button>
+  </div>
+</header>
+
+<div class="menu" id="menu" data-menu aria-hidden="true">
+  <nav aria-label="スマホ用メニュー">
+    <ul class="menu__list">
+      {nav.map((n) => (
+        <li>
+          <a href={n.href}>{n.label}<Arrow /></a>
+          {n.dropdown && (
+            <ul class="menu__sub">
+              {services.map((s) => (
+                <li><a href={`/services/#${s.id}`}><span class="num">{s.no}</span>{s.name}</a></li>
+              ))}
+            </ul>
+          )}
+        </li>
+      ))}
+      <li><a href="/contact/">{cta.contact}<Arrow /></a></li>
+    </ul>
+  </nav>
+  <div class="menu__foot">
+    <a class="btn btn--primary btn--lg btn--block" href="/diagnosis/">{cta.mainShort}<Arrow /></a>
+    <p class="menu__tel">お電話でのご相談<br /><Tel /></p>
+  </div>
+</div>

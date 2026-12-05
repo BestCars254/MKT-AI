@@ -64,7 +64,7 @@ export const media = {
 /* ---------- ブランド ---------- */
 export const brand = {
   name: 'MKT & AI',
-  tagline: 'プロの制作と、AIのスピードで。SNSを、伸ばす。',
+  tagline: '本物の価値を、AIのスピードで、世の中へ。', // 代表メッセージ「本物の価値を、世の中へ。」とそろえる
   operator: '株式会社マルカト',
   operatorEn: 'MARKATO Co., Ltd.',
   address: '静岡県浜松市中央区半田山6丁目3-21-3',
@@ -73,7 +73,7 @@ export const brand = {
   capital: '300万円',
   invoiceNo: 'T7080401027784',
   description:
-    '企画から投稿まで、ひとつのチームで。AIの力で、速く進めます。アスリートから地域のお店まで、SNSで選ばれるための動画をつくります。',
+    '価値があることと、それが伝わることは、別のことです。企画から投稿までをひとつのチームで引き受け、AIの力で速く、SNSで届けます。',
 };
 
 export const cta = {

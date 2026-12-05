@@ -10,7 +10,7 @@ import { brand, DRAFT } from '../data/site.js';
 
 /* title: ページ名（トップは省略） / closing: 'dark' | 'signal' | false / bar: スマホ下部の固定バー */
 const { title, description = brand.description, closing = 'dark', bar = true, jsonld } = Astro.props;
-const fullTitle = title ? `${title}｜${brand.name}` : `${brand.name}｜プロの制作と、AIのスピードで。SNSを、伸ばす。`;
+const fullTitle = title ? `${title}｜${brand.name}` : `${brand.name}｜${brand.tagline}`;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const ogImage = new URL('/og.png', Astro.site).href;
 const org = {

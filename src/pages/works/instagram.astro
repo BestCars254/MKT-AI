@@ -1,45 +1,35 @@
 ---
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
-import Media from '../../components/Media.astro';
 import Stats from '../../components/Stats.astro';
 import Val from '../../components/Val.astro';
 import Arrow from '../../components/Arrow.astro';
 import Reel from '../../components/Reel.astro';
-import { media, pending, has, v, athlete, caseReels } from '../../data/site.js';
+import { pending, has, v, caseReels, caseResult } from '../../data/site.js';
 ---
 <Base
-  title={`事例：IFBB PRO ${athlete.name}選手`}
-  description="プロ転向直後の選手のInstagramを、2ヶ月でフォロワー約3.2倍に。課題、施策、成果を計測期間とあわせて紹介します。"
+  title={`事例：Instagramのフォロワーが2ヶ月で${caseResult.times}に`}
+  description={`お客様のInstagramを、約2ヶ月でフォロワー${caseResult.times}に。課題、施策、成果を計測期間とあわせて紹介します。`}
 >
   <PageHero
     label="WORKS"
-    title={'プロ転向直後の選手のSNSを、\n2ヶ月で約3.2倍に。'}
-    crumbs={[{ label: '事例', href: '/works/' }, { label: `IFBB PRO ${athlete.name}選手` }]}
+    title={`お客様のInstagramを、\n2ヶ月で${caseResult.times}に。`}
+    crumbs={[{ label: '事例', href: '/works/' }, { label: 'Instagram運用の事例' }]}
   />
 
   <section class="sec sec--light">
     <div class="wrap">
-      <div class="reveal">
-        <Media src={media.caseMain} alt={`IFBB PROカードを掲げる${athlete.name}選手`} ratio="16/9" no="5" label="事例詳細メイン：選手とカメラが一緒に写る引きの写真" />
-      </div>
-
       <!-- 概要 -->
-      <div class="case-block split split--narrow" style="margin-top:clamp(48px,7vw,96px)">
+      <div class="case-block split split--narrow">
         <div class="reveal">
           <p class="eyebrow">OVERVIEW</p>
           <h2 class="h-lg">支援の概要</h2>
         </div>
         <dl class="dl reveal" style="--d:.08s">
-          <div>
-            <dt>支援先</dt>
-            <dd>
-              {athlete.name}選手<br /><small>{athlete.title}</small>
-            </dd>
-          </div>
+          <div><dt>支援先</dt><dd>オンライン指導を行う、個人のお客様</dd></div>
           <div><dt>媒体</dt><dd>Instagram</dd></div>
           <div><dt>支援内容</dt><dd>01 企画・台本／03 編集／04 投稿・運用代行／05 分析・改善</dd></div>
-          <div><dt>役割分担</dt><dd>撮影は選手本人、台本・編集・投稿はMKT &amp; AI</dd></div>
+          <div><dt>役割分担</dt><dd>撮影はお客様ご本人、台本・編集・投稿はMKT &amp; AI</dd></div>
           <div><dt>投稿ペース</dt><dd>毎週2本</dd></div>
           <div><dt>支援開始</dt><dd>2026年<Val k="supportStart" /></dd></div>
         </dl>
@@ -52,7 +42,7 @@ import { media, pending, has, v, athlete, caseReels } from '../../data/site.js';
           <h2 class="h-lg">課題</h2>
         </div>
         <div class="body body--lg reveal" style="--d:.08s">
-          <p>2026年にプロ資格を取ったばかりで、実力に対して発信が追いついていませんでした。トレーニングと大会準備が最優先のため、企画や編集に時間を割けない状態でした。</p>
+          <p>実力に対して、発信が追いついていませんでした。本業が最優先のため、企画や編集に時間を割けない状態でした。</p>
         </div>
       </div>
 
@@ -63,7 +53,7 @@ import { media, pending, has, v, athlete, caseReels } from '../../data/site.js';
           <h2 class="h-lg">施策</h2>
         </div>
         <div class="body body--lg reveal" style="--d:.08s">
-          <p>選手には撮影だけをお願いし、企画・台本・編集・投稿はすべてMKT &amp; AIが担当しました。選手の負担を撮影だけに絞ったことで、毎週2本の投稿を止めずに続けています。毎月の数字を見て、伸びた企画の型を次の台本に反映しました。</p>
+          <p>お客様には撮影だけをお願いし、企画・台本・編集・投稿はすべてMKT &amp; AIが担当しました。お客様の負担を撮影だけに絞ったことで、毎週2本の投稿を止めずに続けています。毎月の数字を見て、伸びた企画の型を次の台本に反映しました。</p>
         </div>
       </div>
     </div>
@@ -77,23 +67,23 @@ import { media, pending, has, v, athlete, caseReels } from '../../data/site.js';
         <h2 class="h-xl" id="result-h">成果</h2>
       </div>
 
-      <div class="ba" role="img" aria-label="フォロワー数の変化：2,496人から8,000人以上へ、約3.2倍">
+      <div class="ba" role="img" aria-label={`フォロワー数の変化：${caseResult.from}人から${caseResult.to}人へ、${caseResult.times}`}>
         <div class="ba__row">
-          <span class="ba__k">9月21日</span>
-          <div class="ba__track"><div class="ba__bar" style="--w:31.2%">2,496<small>人</small></div></div>
+          <span class="ba__k">支援開始時</span>
+          <div class="ba__track"><div class="ba__bar" style={`--w:${caseResult.fromPct}%`}>{caseResult.from}<small>人</small></div></div>
         </div>
         <div class="ba__row">
-          <span class="ba__k">11月21日</span>
-          <div class="ba__track"><div class="ba__bar ba__bar--after" style="--w:100%">8,000+<small>人</small></div></div>
+          <span class="ba__k">約2ヶ月後</span>
+          <div class="ba__track"><div class="ba__bar ba__bar--after" style="--w:100%">{caseResult.to}<small>人</small></div></div>
         </div>
         <div class="ba__foot">
-          <p class="ba__x">フォロワー <b>約3.2</b>倍</p>
-          <p class="note">2026年9月21日〜11月21日の実績</p>
+          <p class="ba__x">フォロワー <b>{caseResult.times.replace('倍', '')}</b>倍</p>
+          <p class="note">{caseResult.period}の実績</p>
         </div>
       </div>
 
       <div style="margin-top:clamp(48px,7vw,88px)">
-        <Stats showSub={false} note="計測期間 2026年9月21日〜11月21日。売上は選手本人への聞き取りによる。" />
+        <Stats />
       </div>
 
       <div class="split split--narrow" style="margin-top:clamp(56px,8vw,104px)">
@@ -102,7 +92,7 @@ import { media, pending, has, v, athlete, caseReels } from '../../data/site.js';
           <h3 class="h-lg">そのほかの変化</h3>
         </div>
         <div class="body body--lg reveal" style="--d:.08s">
-          <p>フォロワーが増えたことで、ブランドとのアンバサダー契約も増えています。</p>
+          <p>フォロワーが増えたことで、企業とのアンバサダー契約も増えています。</p>
         </div>
       </div>
     </div>
@@ -122,13 +112,13 @@ import { media, pending, has, v, athlete, caseReels } from '../../data/site.js';
     </div>
   </section>
 
-  <!-- 選手の声 -->
-  <section class="sec sec--light sec--flush-top" aria-label="選手の声">
+  <!-- お客様の声 -->
+  <section class="sec sec--light sec--flush-top" aria-label="お客様の声">
     <div class="wrap">
       <p class="eyebrow reveal" style="margin-bottom:22px">VOICE</p>
       <blockquote class="quote reveal">
-        {has('athleteComment') ? <p>{pending.athleteComment}</p> : <p><span class="todo">{v('athleteComment')}</span></p>}
-        <footer>IFBB PRO ボディビル選手　{athlete.name}</footer>
+        {has('customerComment') ? <p>{pending.customerComment}</p> : <p><span class="todo">{v('customerComment')}</span></p>}
+        <footer>お客様の声</footer>
       </blockquote>
       <p class="reveal" style="margin-top:44px"><a class="link" href="/works/">事例一覧へ<Arrow /></a></p>
     </div>

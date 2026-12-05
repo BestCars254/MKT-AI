@@ -1,0 +1,53 @@
+---
+/* 事例カード。写真は使わず、数字そのものを見せる */
+import Arrow from './Arrow.astro';
+import { caseResult } from '../data/site.js';
+const { as: H = 'h3' } = Astro.props;
+const num = caseResult.times.replace('約', '').replace('倍', '');
+---
+<a class="work reveal" href="/works/instagram/">
+  <div
+    class="work__fig"
+    role="img"
+    aria-label={`Instagramのフォロワーが2ヶ月で${caseResult.times}に増加。${caseResult.from}人から${caseResult.to}人へ`}
+  >
+    <p class="work__fig-k">Instagramのフォロワー</p>
+    <p class="work__fig-n">
+      <span class="work__fig-pre">2ヶ月で</span>
+      <b><small>約</small>{num}<small>倍</small></b>
+      <span class="work__fig-post">増加</span>
+    </p>
+    <div class="work__fig-bars">
+      <div class="work__fig-bar" style={`--p:${caseResult.fromPct / 100}`}>
+        <span>支援開始時</span>
+        <div><i></i><em>{caseResult.from}人</em></div>
+      </div>
+      <div class="work__fig-bar work__fig-bar--after" style="--p:1">
+        <span>約2ヶ月後</span>
+        <div><i></i><em>{caseResult.to}人</em></div>
+      </div>
+    </div>
+  </div>
+  <div class="work__body">
+    <div class="work__meta">
+      <span class="tag tag--accent">Instagram</span>
+      <span class="tag">{caseResult.periodShort}</span>
+    </div>
+    <H class="h-lg">お客様の<br />Instagram運用</H>
+    <dl class="work__nums">
+      <div class="work__num">
+        <dt>フォロワー</dt>
+        <dd><span class="from">{caseResult.from}</span><span class="arr">→</span>{caseResult.to}<small>人</small></dd>
+      </div>
+      <div class="work__num">
+        <dt>1本あたりの再生</dt>
+        <dd>10,000+<small>回</small></dd>
+      </div>
+      <div class="work__num">
+        <dt>お客様の売上</dt>
+        <dd><small style="margin:0 3px 0 0">約</small>3<small>倍</small></dd>
+      </div>
+    </dl>
+    <span class="link">事例を見る<Arrow /></span>
+  </div>
+</a>

@@ -53,13 +53,15 @@ if (burger && menu) {
 /* ---- 数字のカウントアップ ---- */
 const countUp = (el) => {
   const to = Number(el.dataset.count);
+  const dec = (el.dataset.count.split('.')[1] || '').length;
+  const fmt = { minimumFractionDigits: dec, maximumFractionDigits: dec };
   if (reduce || !Number.isFinite(to)) return;
   const dur = to > 100 ? 1500 : 900;
   const start = performance.now();
   const tick = (now) => {
     const t = Math.min(1, (now - start) / dur);
     const eased = 1 - Math.pow(1 - t, 4);
-    el.textContent = Math.round(to * eased).toLocaleString('en-US');
+    el.textContent = (to * eased).toLocaleString('en-US', fmt);
     if (t < 1) requestAnimationFrame(tick);
   };
   el.textContent = '0';

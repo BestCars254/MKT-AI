@@ -1,10 +1,9 @@
 ---
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
-import Arrow from '../../components/Arrow.astro';
-import Media from '../../components/Media.astro';
+import WorkCard from '../../components/WorkCard.astro';
 import Reel from '../../components/Reel.astro';
-import { media, athlete, otherReels } from '../../data/site.js';
+import { media, otherReels } from '../../data/site.js';
 ---
 <Base title="事例" description="MKT & AIが支援したアカウントの成果と、制作した動画を掲載しています。成果の数字には計測期間を付けています。">
   <PageHero
@@ -16,33 +15,7 @@ import { media, athlete, otherReels } from '../../data/site.js';
   />
   <section class="sec sec--light" aria-label="事例一覧">
     <div class="wrap">
-      <a class="work reveal" href="/works/pro-bodybuilder/">
-        <div class="work__media">
-          <Media src={media.caseCard} alt={`ステージでポーズをとる${athlete.name}選手`} ratio="4/3" no="4" label="事例カード：選手の写真（トレーニング中かポージング）" />
-        </div>
-        <div class="work__body">
-          <div class="work__meta">
-            <span class="tag tag--accent">Instagram</span>
-            <span class="tag">2026年9月21日〜11月21日</span>
-          </div>
-          <h2 class="h-lg">IFBB PRO<br />{athlete.name}選手</h2>
-          <dl class="work__nums">
-            <div class="work__num">
-              <dt>フォロワー</dt>
-              <dd>8,000+<small>人</small></dd>
-            </div>
-            <div class="work__num">
-              <dt>1本あたりの再生</dt>
-              <dd>10,000+<small>回</small></dd>
-            </div>
-            <div class="work__num">
-              <dt>オンライン指導の売上</dt>
-              <dd><small style="margin:0 3px 0 0">約</small>3<small>倍</small></dd>
-            </div>
-          </dl>
-          <span class="link">事例を見る<Arrow /></span>
-        </div>
-      </a>
+      <WorkCard as="h2" />
       <p class="note reveal" style="margin-top:28px;font-size:.9375rem">事例は順次追加していきます。</p>
     </div>
   </section>

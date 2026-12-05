@@ -20,7 +20,7 @@ Node.js は 22 以上が必要です。
 | トップ | `/` | `src/pages/index.astro` |
 | サービス | `/services/` | `src/pages/services/index.astro` |
 | 事例一覧 | `/works/` | `src/pages/works/index.astro` |
-| 事例詳細 | `/works/pro-bodybuilder/` | `src/pages/works/pro-bodybuilder.astro` |
+| 事例詳細 | `/works/instagram/` | `src/pages/works/instagram.astro` |
 | プラン | `/plans/` | `src/pages/plans/index.astro` |
 | 会社概要 | `/company/` | `src/pages/company/index.astro` |
 | よくある質問 | `/faq/` | `src/pages/faq/index.astro` |
@@ -32,7 +32,7 @@ Node.js は 22 以上が必要です。
 
 未確定の情報と素材は、すべて **`src/data/site.js`** の1ファイルにまとめてあります。
 
-- **`pending`** … 電話番号、メールアドレス、診断結果の伝え方、選手のお名前など。`null` を値に置き換えると、全ページの【…】が実際の文字に変わります。
+- **`pending`** … 電話番号、メールアドレス、診断結果の伝え方、事例のお客様の声など。`null` を値に置き換えると、全ページの【…】が実際の文字に変わります。
 - **`media`** … 写真と動画。ファイルを `public/media/` に置き、`'/media/ファイル名.jpg'` の形でパスを入れると、「素材待ち」の仮枠が実物に差し替わります。番号（No.1〜10）は写真リクエストの番号と同じです。
 - サービス、プラン、よくある質問の原稿も同じファイルにあります。
 
@@ -41,7 +41,7 @@ Node.js は 22 以上が必要です。
 ### 入っている素材
 
 - 代表写真：`public/media/ceo.webp`
-- 事例（深井フェリペ選手）の写真：`public/media/works/`（カード用とメイン用の2枚だけ）
+- 事例はお客様の名前や写真を出さず、数字で見せています（`src/data/site.js` の `caseResult`）。創業ストーリーの数字と同じにそろえてください
 - 動画：`public/media/reels/`（縦 720×1280 に軽量化した mp4 と、表紙の webp）。事例ページに出す動画は `caseReels`、そのほかの動画は `otherReels`
 - トップのスマホ枠で流れる短い動画：`public/media/reels/hero-loop.mp4`（音なし・8秒）
 
@@ -67,7 +67,7 @@ Node.js は 22 以上が必要です。
 - [ ] 残りの写真・動画を入れる（No.1・2・8・9）
 - [ ] 「そのほかに制作した動画」3本の出演者・依頼元に、掲載の許可を確認する
 - [ ] 代表メッセージとプライバシーポリシーを、ご本人・会社として確認する
-- [ ] 選手のコメントを入れる
+- [ ] 事例のお客様のコメントを入れる
 - [ ] フォームのテスト送信をして、通知が届くか確認する
 - [ ] 独自ドメインを設定する（`astro.config.mjs` の予備URLも書き換える）
 - [ ] `src/data/site.js` の `DRAFT` を `false` にする（検索エンジンへの登録が始まります）

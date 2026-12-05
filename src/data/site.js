@@ -21,8 +21,7 @@ export const pending = {
   replyDays: '2日以内', // 無料SNS診断の結果を返すまで
   resultMethod: null,   // 例: 'メールでお送りします。'
   supportStart: '9月21日', // 事例の支援開始（2026年◯月◯日 の 月日）
-  athleteName: '深井フェリペ', // 支援先の選手（掲載許可あり）
-  athleteComment: null, // ご本人からもらった言葉（作文しない）
+  customerComment: null, // 事例のお客様からもらった言葉（作文しない）
   privacyDate: null,    // プライバシーポリシーの制定日
 };
 
@@ -37,8 +36,7 @@ const labels = {
   replyDays: '◯日以内',
   resultMethod: 'メールで送る／オンラインで説明する',
   supportStart: '◯月◯日',
-  athleteName: '選手のお名前',
-  athleteComment: 'ご本人に一言もらって載せる',
+  customerComment: 'お客様に一言もらって載せる',
   privacyDate: '制定日',
 };
 
@@ -53,8 +51,6 @@ export const media = {
   heroPoster: null,      // No.2 ヒーロー動画の静止画 16:9
   heroReel: '/media/reels/hero-loop.mp4', // ヒーローのスマホ枠の中で流す短い動画（音なし・8秒）
   ceoPortrait: '/media/ceo.webp',              // No.3 代表写真 4:5
-  caseCard: '/media/works/felipe-card.webp',   // No.4 事例カード 4:3
-  caseMain: '/media/works/felipe-main.webp',   // No.5 事例詳細メイン 16:9
   pageHero: {            // No.8 下層ページのヒーロー画像 16:9
     services: null,
     works: null,
@@ -108,7 +104,7 @@ export const services = [
     no: '02',
     id: 's02',
     name: '撮影',
-    desc: '現場に伺い、お店や選手の空気ごと撮影します。',
+    desc: '現場に伺い、その場の空気ごと撮影します。',
     tasks: ['月1〜2日の訪問撮影', '出演者への声かけ・演出', '撮影データの管理'],
   },
   {
@@ -143,33 +139,37 @@ export const services = [
 ];
 
 /* ---------- 実績の数字（事例1件の実数のみ） ---------- */
-export const stats = [
-  { value: 8000, suffix: '+', unit: '人', label: 'Instagramフォロワー', sub: '2,496人から' },
-  { value: 10000, suffix: '+', unit: '回', label: '投稿した全動画の再生回数', sub: '1本あたり' },
-  { prefix: '約', value: 3, unit: '倍', label: '選手本人のオンライン指導の売上' },
-];
-export const statsNote =
-  'IFBB PRO ボディビル選手のInstagram運用実績。計測期間 2026年9月21日〜11月21日。売上は選手本人への聞き取りによる。';
-
-/* ---------- 事例：深井フェリペ選手 ---------- */
-export const athlete = {
-  name: '深井フェリペ',
-  title: 'IFBB PRO ボディビル選手（クラシックフィジーク）',
+/** 事例の数字。代表メッセージ（創業ストーリー）と同じ数字にそろえる */
+export const caseResult = {
+  from: '約2,500',
+  to: '約8,800',
+  fromPct: 28.4, // 2,500 ÷ 8,800
+  times: '約3.5倍',
+  period: '2026年9月21日からの約2ヶ月間',
+  periodShort: '2026年9月21日から約2ヶ月',
 };
 
-/** No.6 実際に投稿したリール動画（9:16） */
+export const stats = [
+  { prefix: '約', value: 3.5, unit: '倍', label: 'Instagramのフォロワーが2ヶ月で増加', sub: `${caseResult.from}人から${caseResult.to}人へ` },
+  { value: 10000, suffix: '+', unit: '回', label: '投稿した全動画の再生回数', sub: '1本あたり' },
+  { prefix: '約', value: 3, unit: '倍', label: 'お客様の売上', sub: 'オンライン指導' },
+];
+export const statsNote =
+  `お客様1件のInstagram運用の実績です。計測期間は${caseResult.period}。売上はお客様への聞き取りによります。`;
+
+/** 事例のお客様のアカウントで、実際に投稿したリール動画（9:16） */
 export const caseReels = [
   {
-    src: '/media/reels/felipe-pro-decision-01.mp4',
-    poster: '/media/reels/felipe-pro-decision-01.webp',
-    title: 'PRO DECISION EP.01｜レップ数の正体',
-    meta: '深井フェリペ選手／Instagram リール',
+    src: '/media/reels/case-reel-01.mp4',
+    poster: '/media/reels/case-reel-01.webp',
+    title: '解説シリーズのリール',
+    meta: 'お客様のInstagram',
   },
   {
-    src: '/media/reels/felipe-pro-practice-28.mp4',
-    poster: '/media/reels/felipe-pro-practice-28.webp',
-    title: 'PRO PRACTICE EP.28｜スカルクラッシャー',
-    meta: '深井フェリペ選手／Instagram リール',
+    src: '/media/reels/case-reel-02.mp4',
+    poster: '/media/reels/case-reel-02.webp',
+    title: '実演シリーズのリール',
+    meta: 'お客様のInstagram',
   },
 ];
 

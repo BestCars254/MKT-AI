@@ -1172,6 +1172,67 @@ a.cell:hover .cell__arrow {
 .cell__title {
   margin-top: clamp(14px, 2.4vw, 34px);
 }
+/* その場で開くカード（トップのサービス一覧） */
+details.cell {
+  display: block;
+  padding: 0;
+}
+details.cell > summary {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: clamp(24px, 3vw, 36px);
+  cursor: pointer;
+  list-style: none;
+  transition: background-color 0.3s;
+}
+details.cell > summary::-webkit-details-marker {
+  display: none;
+}
+details.cell > summary:hover,
+details.cell > summary:focus-visible,
+details.cell[open] > summary {
+  background: var(--surface);
+}
+.cell__plus {
+  position: relative;
+  flex: none;
+  width: 20px;
+  height: 20px;
+  color: var(--muted);
+  transition: color 0.25s;
+}
+.cell__plus::before,
+.cell__plus::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 14px;
+  height: 1.5px;
+  background: currentColor;
+  transform: translate(-50%, -50%);
+  transition: transform 0.35s var(--ease);
+}
+.cell__plus::after {
+  transform: translate(-50%, -50%) rotate(90deg);
+}
+details.cell[open] .cell__plus,
+details.cell > summary:hover .cell__plus {
+  color: var(--accent);
+}
+details.cell[open] .cell__plus::after {
+  transform: translate(-50%, -50%) rotate(0deg);
+}
+.cell__more {
+  padding: 4px clamp(24px, 3vw, 36px) clamp(24px, 3vw, 36px);
+  background: var(--surface);
+}
+.cell__more .tasks li {
+  font-size: 0.875rem;
+  padding-block: 11px;
+}
+.cell__desc,
 .cell p {
   color: var(--muted);
   font-size: 0.9375rem;
@@ -1411,6 +1472,106 @@ a.work:hover {
 @media (max-width: 899px) {
   .work__media {
     aspect-ratio: 4 / 3;
+  }
+}
+/* 写真の代わりに数字を見せるパネル */
+.work__fig {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: clamp(16px, 2.2vw, 26px);
+  min-height: 240px;
+  padding: clamp(26px, 4vw, 52px);
+  color: #fff;
+  background: radial-gradient(120% 95% at 0% 100%, rgba(98, 4, 241, 0.5) 0%, rgba(7, 10, 26, 0) 64%), var(--ink-900);
+}
+.work__fig-k {
+  font-family: var(--font-jp);
+  font-weight: 700;
+  font-size: 0.9375rem;
+  letter-spacing: 0.04em;
+}
+.work__fig-n {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 12px;
+  font-family: var(--font-jp);
+  font-weight: 700;
+  font-size: clamp(1rem, 1.6vw, 1.25rem);
+  line-height: 1;
+}
+.work__fig-n b {
+  font-family: var(--font-sans);
+  font-weight: 800;
+  font-size: clamp(4rem, 9.5vw, 6.5rem);
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+}
+.work__fig-n b small {
+  font-family: var(--font-jp);
+  font-size: 0.28em;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  margin-inline: 2px;
+}
+.work__fig-bars {
+  display: grid;
+  gap: 10px;
+  padding-top: clamp(16px, 2.2vw, 24px);
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+}
+.work__fig-bar {
+  display: grid;
+  grid-template-columns: 5.5em minmax(0, 1fr);
+  gap: 12px;
+  align-items: center;
+}
+.work__fig-bar > span {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.12em;
+  color: rgba(255, 255, 255, 0.66);
+}
+.work__fig-bar > div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.work__fig-bar i {
+  flex: none;
+  width: calc((100% - 6.2em) * var(--p));
+  height: 10px;
+  border-radius: 0 4px 4px 0;
+  background: rgba(255, 255, 255, 0.34);
+  transform-origin: left;
+}
+.work__fig-bar--after i {
+  background: var(--signal);
+}
+.work__fig-bar em {
+  font-style: normal;
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 0.875rem;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.js .work .work__fig-bar i {
+  transform: scaleX(0);
+  transition: transform 1s var(--ease) 0.25s;
+}
+.js .work.is-in .work__fig-bar i {
+  transform: none;
+}
+.js .work .work__fig-bar--after i {
+  transition-delay: 0.5s;
+}
+@media (prefers-reduced-motion: reduce) {
+  .js .work .work__fig-bar i {
+    transform: none;
+    transition: none;
   }
 }
 .work__body {

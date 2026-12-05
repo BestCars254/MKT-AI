@@ -1,0 +1,35 @@
+---
+/* 横棒グラフ。数字はすべて文字でも表示するので、色やホバーに頼らず読めます。
+   rows: [{ label, sub, value, approx, goal, tip }]
+   max:  目盛りの最大値（いちばん長い棒の値以上）。並べて見せるグラフは同じ値にそろえる
+   legend: 「実績／目標」の凡例を出すとき true */
+const { title, sub, unit = '人', max, rows, legend = false, note } = Astro.props;
+const f = (n) => n.toLocaleString('en-US');
+---
+<figure class="chart reveal">
+  <figcaption class="chart__cap">
+    <span class="chart__ttl"><b>{title}</b>{sub && <span>{sub}</span>}</span>
+    {legend && (
+      <span class="chart__legend">
+        <span><i class="chart__sw"></i>実績</span>
+        <span><i class="chart__sw chart__sw--goal"></i>目標</span>
+      </span>
+    )}
+  </figcaption>
+  <ol class="chart__rows">
+    {rows.map((r, i) => (
+      <li class:list={['chart__row', r.goal && 'chart__row--goal']} tabindex="0" style={`--p:${(r.value / max).toFixed(4)};--i:${i}`}>
+        <p class="chart__name">
+          {r.label}
+          {r.sub && <small>{r.sub}</small>}
+        </p>
+        <p class="chart__plot">
+          <span class="chart__bar" aria-hidden="true"></span>
+          <span class="chart__val">{r.approx && <small>約</small>}{f(r.value)}<small>{unit}</small></span>
+        </p>
+        {r.tip && <p class="chart__tip"><b>{r.tip[0]}</b>{r.tip[1]}</p>}
+      </li>
+    ))}
+  </ol>
+  {note && <p class="note chart__note">{note}</p>}
+</figure>

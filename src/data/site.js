@@ -9,23 +9,19 @@
 /** 公開前は true。検索エンジンに登録されない設定（noindex）になります。公開時に false へ。 */
 export const DRAFT = true;
 
-/* ---------- 未確定の情報（決まったら null を値に置き換える） ---------- */
+/* ---------- 連絡先と未確定の情報（null のものは【…】で表示されます） ---------- */
 export const pending = {
-  phone: null,          // 例: '053-000-0000'
-  phoneHours: null,     // 例: '平日 10:00〜18:00'
-  email: null,          // 例: 'hello@example.jp'
-  instagram: null,      // 例: 'mkt_and_ai'（@なし）
-  area: null,           // 例: '浜松を中心に静岡県西部・愛知県東部'
-  postalCode: null,     // 例: '431-3125'
-  founded: null,        // 例: '2024年4月'
-  leadTime: null,       // 例: '2〜3週間'（申し込みから最初の投稿まで）
-  deliveryDays: null,   // 例: '5営業日'（撮影から納品まで。スピードの根拠になる数字）
-  replyDays: null,      // 例: '3営業日以内'
+  phone: '070-4105-6918',
+  phoneHours: '毎日 8:00〜20:00',
+  email: 'markato.ai2@gmail.com',
+  instagram: null,      // 例: 'mkt_and_ai'（@なし）。アカウントができたら入れる。null の間はフッターに出しません
+  postalCode: '431-3125',
+  founded: '2025年3月',
+  leadTime: '約2週間',  // 申し込みから最初の投稿まで
+  replyDays: '2日以内', // 無料SNS診断の結果を返すまで
   resultMethod: null,   // 例: 'メールでお送りします。'
-  renewal: null,        // 例: '1ヶ月ごとの自動更新'
-  platforms: null,      // 例: 'はい。TikTokとYouTubeショートにも対応しています。'
-  supportStart: null,   // 例: '8月'（2026年◯月の ◯月 の部分）
-  athleteName: null,    // 掲載許可が取れたら選手名
+  supportStart: '9月21日', // 事例の支援開始（2026年◯月◯日 の 月日）
+  athleteName: null,    // 選手のお名前（掲載許可あり。表記が決まったら入れる）
   athleteComment: null, // ご本人からもらった言葉（作文しない）
   privacyDate: null,    // プライバシーポリシーの制定日
 };
@@ -35,17 +31,13 @@ const labels = {
   phoneHours: '曜日・時間',
   email: 'メールアドレス',
   instagram: 'アカウント',
-  area: '対応エリア',
   postalCode: '郵便番号',
   founded: '年月',
   leadTime: '◯週間',
-  deliveryDays: '◯日',
-  replyDays: '◯営業日以内',
+  replyDays: '◯日以内',
   resultMethod: 'メールで送る／オンラインで説明する',
-  renewal: '更新の条件',
-  platforms: 'TikTokやYouTubeショートに対応するかを決めて記載',
-  supportStart: '◯月',
-  athleteName: '名前の掲載許可',
+  supportStart: '◯月◯日',
+  athleteName: '選手のお名前',
   athleteComment: 'ご本人に一言もらって載せる',
   privacyDate: '制定日',
 };
@@ -81,6 +73,7 @@ export const brand = {
   operatorEn: 'MARKATO Co., Ltd.',
   address: '静岡県浜松市中央区半田山6丁目3-21-3',
   ceo: 'イワザキ デ ソウザ レオナルド',
+  ceoSign: 'イワサキ レオナルド', // 代表メッセージの署名
   invoiceNo: 'T7080401027784',
   description:
     '企画から投稿まで、ひとつのチームで。AIの力で、速く進めます。アスリートから地域のお店まで、SNSで選ばれるための動画をつくります。',
@@ -215,11 +208,11 @@ export const faqs = [
   },
   {
     q: '契約期間に縛りはありますか？',
-    a: `最低契約期間は3ヶ月です。その後は${v('renewal')}です。`,
+    a: '最低契約期間は3ヶ月です。その後の継続に、期間の縛りはありません。',
   },
   {
     q: '浜松以外でも依頼できますか？',
-    a: `撮影は${v('area')}を中心に伺います。エリア外はご相談ください。`,
+    a: 'はい。全国に対応しています。撮影は現地に伺います。',
   },
   {
     q: '投稿前に内容を確認できますか？',
@@ -232,7 +225,7 @@ export const faqs = [
   },
   {
     q: 'Instagram以外にも対応していますか？',
-    a: v('platforms'),
+    a: 'はい。Instagramのほか、TikTokとYouTubeショートにも対応しています。',
   },
 ];
 

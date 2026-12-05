@@ -39,13 +39,9 @@ const site = [
           <li>
             {has('email') ? <a href={`mailto:${pending.email}`}>{pending.email}</a> : <span class="todo">{v('email')}</span>}
           </li>
-          <li>
-            {has('instagram') ? (
-              <a href={`https://www.instagram.com/${pending.instagram}/`} target="_blank" rel="noopener">Instagram @{pending.instagram}</a>
-            ) : (
-              <span>Instagram <span class="todo">{v('instagram')}</span></span>
-            )}
-          </li>
+          {has('instagram') && (
+            <li><a href={`https://www.instagram.com/${pending.instagram}/`} target="_blank" rel="noopener">Instagram @{pending.instagram}</a></li>
+          )}
         </ul>
       </div>
     </div>

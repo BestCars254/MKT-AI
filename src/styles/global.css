@@ -2435,6 +2435,311 @@ a.work:hover {
   }
 }
 
+/* 代表メッセージ */
+@media (min-width: 900px) {
+  .msg__photo {
+    position: sticky;
+    top: calc(var(--hdr-h) + 32px);
+  }
+}
+.msg__pull {
+  margin-block: clamp(30px, 4vw, 44px);
+  padding: clamp(22px, 3vw, 32px) 0;
+  border-block: 1px solid var(--line);
+  font-family: var(--font-jp);
+  font-weight: 800;
+  font-feature-settings: 'palt' 1;
+  font-size: clamp(1.5rem, 3.6vw, 2.5rem);
+  line-height: 1.4;
+  letter-spacing: 0.02em;
+}
+
+/* ---------- 創業ストーリー ---------- */
+.story {
+  border-top: 1px solid var(--accent);
+}
+.story__ch {
+  display: grid;
+  gap: 22px;
+  padding-block: clamp(40px, 6vw, 84px);
+  border-bottom: 1px solid var(--line);
+}
+.story__ch > * {
+  min-width: 0;
+}
+@media (min-width: 900px) {
+  .story__ch {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+    gap: clamp(48px, 7vw, 112px);
+    align-items: start;
+  }
+  .story__head {
+    position: sticky;
+    top: calc(var(--hdr-h) + 32px);
+  }
+}
+.story__no {
+  display: block;
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: 0.8125rem;
+  letter-spacing: 0.14em;
+  color: var(--accent);
+  margin-bottom: 14px;
+}
+.story__title {
+  font-family: var(--font-jp);
+  font-weight: 800;
+  font-feature-settings: 'palt' 1;
+  font-size: clamp(1.375rem, 2.9vw, 2.125rem);
+  line-height: 1.45;
+  letter-spacing: 0.01em;
+  word-break: auto-phrase;
+  line-break: strict;
+}
+@media (max-width: 899px) {
+  .story__title br {
+    display: none;
+  }
+}
+.story__body .body {
+  color: var(--muted);
+}
+.story__body .body .story__q {
+  margin-block: 1.6em;
+  padding-left: clamp(16px, 2vw, 24px);
+  border-left: 2px solid var(--accent);
+  font-family: var(--font-jp);
+  font-weight: 700;
+  font-size: 1.08em;
+  line-height: 1.9;
+  color: var(--txt-d);
+}
+
+/* 数字のタイル */
+.kpis {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-top: clamp(28px, 4vw, 44px);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.kpis > div {
+  padding: clamp(18px, 2.6vw, 28px) clamp(14px, 2.4vw, 28px) clamp(20px, 2.8vw, 30px);
+}
+.kpis > div:first-child {
+  padding-left: 0;
+}
+.kpis > div + div {
+  border-left: 1px solid var(--line);
+}
+.kpis dd {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  font-family: var(--font-sans);
+  font-weight: 800;
+  font-size: clamp(2.25rem, 5.4vw, 3.5rem);
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+.kpis dd small {
+  font-family: var(--font-jp);
+  font-size: 0.34em;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+.kpis dt {
+  margin-top: 12px;
+  font-family: var(--font-jp);
+  font-weight: 700;
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+.kpis dt span {
+  display: block;
+  margin-top: 4px;
+  font-family: var(--font-mono);
+  font-weight: 400;
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+
+/* 横棒グラフ（Bars.astro）。棒の色は暗い面で検証済みの2色だけを使う */
+.chart {
+  --bar: #ac75ff;
+  --bar-goal: #7c86ab;
+  --lab: 6.6rem;
+  margin-top: clamp(28px, 4vw, 44px);
+  padding: clamp(20px, 3vw, 34px);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+.chart__cap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 24px;
+  margin-bottom: clamp(16px, 2.4vw, 24px);
+  font-family: var(--font-jp);
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+.chart__ttl {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 14px;
+}
+.chart__ttl b {
+  font-weight: 700;
+}
+.chart__ttl span {
+  color: var(--muted);
+}
+.chart__legend {
+  display: inline-flex;
+  gap: 16px;
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+.chart__legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.chart__sw {
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  background: var(--bar);
+}
+.chart__sw--goal {
+  background: var(--bar-goal);
+}
+.chart__row {
+  position: relative;
+  display: grid;
+  gap: 8px;
+  padding-block: 14px;
+  border-top: 1px solid var(--line);
+  outline: 0;
+}
+@media (min-width: 640px) {
+  .chart__row {
+    grid-template-columns: minmax(0, 13.5em) minmax(0, 1fr);
+    gap: 20px;
+    align-items: center;
+  }
+}
+.chart__name {
+  font-family: var(--font-jp);
+  font-weight: 700;
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+.chart__name small {
+  display: block;
+  margin-top: 2px;
+  font-weight: 400;
+  font-size: 0.75rem;
+  line-height: 1.6;
+  color: var(--muted);
+}
+.chart__plot {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 28px;
+  box-shadow: inset 1px 0 0 var(--line);
+}
+.chart__bar {
+  flex: none;
+  width: calc(var(--p) * (100% - var(--lab)));
+  min-width: 3px;
+  height: 20px;
+  border-radius: 0 4px 4px 0;
+  background: var(--bar);
+  transform-origin: left;
+}
+.chart__row--goal .chart__bar {
+  background: var(--bar-goal);
+}
+.chart__val {
+  font-family: var(--font-sans);
+  font-weight: 800;
+  font-size: 1.25rem;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+.chart__val small {
+  font-family: var(--font-jp);
+  font-size: 0.55em;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  margin-inline: 1px;
+}
+.chart__row--goal .chart__val {
+  color: var(--muted);
+}
+.chart__tip {
+  position: absolute;
+  z-index: 2;
+  right: 0;
+  bottom: calc(100% - 8px);
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 7px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-s);
+  background: var(--ink-900);
+  font-family: var(--font-jp);
+  font-size: 0.75rem;
+  line-height: 1.5;
+  color: var(--txt-d-2);
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 0.18s, transform 0.18s;
+}
+.chart__tip b {
+  font-family: var(--font-sans);
+  font-weight: 800;
+  font-size: 0.9375rem;
+  color: var(--txt-d);
+}
+.chart__row:hover .chart__tip,
+.chart__row:focus-visible .chart__tip {
+  opacity: 1;
+  transform: none;
+}
+.chart__row:hover .chart__bar,
+.chart__row:focus-visible .chart__bar {
+  filter: brightness(1.14);
+}
+.chart__row:focus-visible {
+  box-shadow: 0 0 0 2px var(--accent);
+  border-radius: 4px;
+}
+.chart__note {
+  margin-top: 4px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+.js .chart .chart__bar {
+  transform: scaleX(0);
+  transition: transform 1s var(--ease) calc(0.2s + var(--i, 0) * 0.12s), filter 0.18s;
+}
+.js .chart.is-in .chart__bar {
+  transform: none;
+}
+
+
 /* ---------- forms ---------- */
 .formgrid {
   display: grid;

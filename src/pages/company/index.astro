@@ -4,9 +4,26 @@ import PageHero from '../../components/PageHero.astro';
 import Media from '../../components/Media.astro';
 import Val from '../../components/Val.astro';
 import Tel from '../../components/Tel.astro';
+import Bars from '../../components/Bars.astro';
+import Arrow from '../../components/Arrow.astro';
 import { brand, media, pending, has, v } from '../../data/site.js';
+
+/* OUR STORY のグラフ。数字は本文に書かれている節目の人数だけを使っています */
+const brotherRows = [
+  { label: '発信を始めたとき', value: 300, tip: ['300人', 'ここからスタート'] },
+  { label: '最初の成功体験', sub: '1本の動画が約1週間で3万回再生', value: 1000, tip: ['+700人', '開始時から'] },
+  { label: '約7ヶ月間の停滞', sub: '2,300人に達したあと', value: 2300, tip: ['+1,300人', '前の節目から'] },
+  { label: '見直しのあと', sub: '編集とコンテンツ戦略を見直して約2ヶ月', value: 5000, tip: ['+2,700人', '約2ヶ月で'] },
+];
+/* 2つのグラフは同じ目盛り（いちばん大きい 8,800人 が端）にそろえる */
+const storyMax = 8800;
+const athleteRows = [
+  { label: '支援開始時', value: 2400, approx: true, tip: ['約2,400人', '支援を始めたとき'] },
+  { label: '当初の目標', sub: '700人の増加', value: 3100, approx: true, goal: true, tip: ['+700人', '当初の目標'] },
+  { label: '約2ヶ月後', sub: '企画・制作・発信戦略に向き合った結果', value: 8800, approx: true, tip: ['+約6,400人', '支援開始時から'] },
+];
 ---
-<Base title="会社概要" description="MKT & AIは、株式会社マルカト（静岡県浜松市）が運営するSNSマーケティング支援のブランドです。名前の由来、代表メッセージ、会社情報を掲載しています。">
+<Base title="会社概要" description="MKT & AIは、株式会社マルカト（静岡県浜松市）が運営するSNSマーケティング支援のブランドです。名前の由来、代表メッセージ、創業ストーリー、会社情報を掲載しています。">
   <PageHero
     label="COMPANY"
     title={'地域の「いいもの」を、\nSNSで正しく届ける。'}
@@ -38,18 +55,29 @@ import { brand, media, pending, has, v } from '../../data/site.js';
   </section>
 
   <!-- MESSAGE -->
-  <section class="sec sec--light" aria-labelledby="msg-h">
+  <section class="sec sec--light" id="message" aria-labelledby="msg-h">
     <div class="wrap msg">
-      <div class="reveal">
-        <Media src={media.ceoPortrait} alt={`${brand.operator} 代表取締役 ${brand.ceo}`} ratio="4/5" no="3" label="代表写真（上半身）" />
+      <div class="msg__photo reveal">
+        <Media src={media.ceoPortrait} alt={`${brand.operator} 代表取締役 ${brand.ceoSign}`} ratio="4/5" no="3" label="代表写真（上半身）" />
       </div>
       <div class="reveal" style="--d:.1s">
-        <p class="eyebrow" style="margin-bottom:20px">MESSAGE</p>
-        <h2 class="h-xl" id="msg-h">いいものを持っているのに、知られていない<span class="dot">。</span>それを、終わらせたい<span class="dot">。</span></h2>
+        <p class="eyebrow" style="margin-bottom:20px">MESSAGE FROM CEO</p>
+        <h2 class="h-xl" id="msg-h">本物の価値が、<br />埋もれない社会へ<span class="dot">。</span></h2>
         <div class="body body--lg" style="margin-top:30px">
-          <p>実力のある選手も、腕のあるトレーナーも、地元で愛されるお店も、発信が追いつかずに知られていないことがあります。私たちは、その魅力を現場で見つけ、動画にして届ける仕事をしています。数字に誠実に、一緒に伸ばしていきます。</p>
+          <p>世の中には、優れた技術や商品、サービス、そして情熱を持ちながらも、その価値を十分に届けられていない企業が数多く存在します。</p>
+          <p>私自身、身近な人の可能性を広げるためにマーケティングを学び、数々の成功と挫折を経験してきました。</p>
+          <p>その中で確信したのは、価値を持っていることと、その価値が世の中に伝わることは、まったく別のことだということです。</p>
+          <p>だからこそ、私たちはマーケティングの力を、本当に価値のあるもののために使いたいと考えています。</p>
+          <p>私たちがお客様から託されるのは、単なる制作やマーケティングの業務ではありません。大切に築き上げてきた事業と、その未来への期待です。</p>
+          <p>一つひとつの仕事に責任を持ち、成果に誠実に向き合い、学び続ける。</p>
+          <p>お客様が持つ本質的な価値を引き出し、認知を信頼へ、信頼を事業の成長へとつなげることが、私たちの使命です。</p>
+          <p>時代とともに、技術も、サービスも、価値の届け方も変わります。<br />しかし、私たちの存在意義は変わりません。</p>
         </div>
-        <p class="msg__sign">{brand.operator}　代表取締役<b>{brand.ceo}</b></p>
+        <p class="msg__pull">本物の価値を、世の中へ<span class="dot">。</span></p>
+        <div class="body body--lg">
+          <p>そのために、株式会社マルカトは存在します。</p>
+        </div>
+        <p class="msg__sign">{brand.operator}　代表取締役<b>{brand.ceoSign}</b></p>
       </div>
     </div>
   </section>
@@ -65,8 +93,123 @@ import { brand, media, pending, has, v } from '../../data/site.js';
     </div>
   </section>
 
+  <!-- OUR STORY -->
+  <section class="sec sec--dark" id="story" aria-labelledby="story-h">
+    <div class="wrap">
+      <div class="sh reveal">
+        <p class="eyebrow">OUR STORY</p>
+        <h2 class="h-xl" id="story-h">すべては、300人のフォロワーから<br />始まった<span class="dot">。</span></h2>
+      </div>
+
+      <div class="story">
+        <article class="story__ch">
+          <header class="story__head reveal">
+            <span class="story__no">01</span>
+            <h3 class="story__title">価値があるのに、<br />知られていない<span class="dot">。</span></h3>
+          </header>
+          <div class="story__body reveal" style="--d:.08s">
+            <div class="body body--lg">
+              <p>マルカトの原点は、代表の兄が浜松で開催されたボディメイクの大会で優勝したことにあります。</p>
+              <p>確かな実力と専門知識を持ちながらも、その価値は十分に認知されておらず、ビジネスにもつながっていませんでした。</p>
+              <p class="story__q">「これほどの価値があるのに、なぜ世の中に届かないのだろう。」</p>
+              <p>その疑問をきっかけに、動画編集とデジタルマーケティングを学び、兄のSNSを通じて実践を始めました。</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="story__ch">
+          <header class="story__head reveal">
+            <span class="story__no">02</span>
+            <h3 class="story__title">最初の成功体験</h3>
+          </header>
+          <div class="story__body reveal" style="--d:.08s">
+            <div class="body body--lg">
+              <p>当時のフォロワー数は、わずか300人。</p>
+              <p>日本で暮らすブラジル人に向けた「外食を楽しみながらでもダイエットができる」という情報に着目しました。</p>
+              <p>最初の3秒で興味を引く構成、最後まで見てもらうための編集、まだ認知されていない層へのアプローチ。</p>
+              <p>試行錯誤を重ねて制作した一本の動画は、公開から約1週間で3万回再生を記録。</p>
+              <p>フォロワー数は1,000人に達し、新たなお客様の獲得にもつながりました。</p>
+            </div>
+            <dl class="kpis">
+              <div>
+                <dd>3<small>万回</small></dd>
+                <dt>再生回数<span>1本の動画・約1週間</span></dt>
+              </div>
+              <div>
+                <dd><span data-count="1000">1,000</span><small>人</small></dd>
+                <dt>フォロワー数<span>300人から</span></dt>
+              </div>
+            </dl>
+          </div>
+        </article>
+
+        <article class="story__ch">
+          <header class="story__head reveal">
+            <span class="story__no">03</span>
+            <h3 class="story__title">7ヶ月間の停滞が<br />教えてくれたこと</h3>
+          </header>
+          <div class="story__body reveal" style="--d:.08s">
+            <div class="body body--lg">
+              <p>順調に成長していたアカウントも、2,300人に達した後、約7ヶ月間の停滞を経験しました。</p>
+              <p>しかし、フォロワー数が伸び悩む一方で、発信を信頼してくださるお客様は増えていました。</p>
+              <p>この経験から学んだのは、マーケティングの成功は、単なる数字の増加だけでは測れないということです。</p>
+              <p>その後、編集方法やコンテンツ戦略を見直し、シリーズ化などの新たな施策を実施。約2ヶ月間で2,300人から5,000人へと成長しました。</p>
+              <p>現在、兄はパーソナルトレーナーとして予約枠が埋まるまでになり、新たな市場や事業にも挑戦しています。</p>
+            </div>
+            <Bars
+              title="代表の兄のSNSアカウント"
+              sub="フォロワー数の歩み"
+              max={storyMax}
+              rows={brotherRows}
+              note="本文に出てくる節目の人数を、そのまま棒の長さにしています。下のグラフと同じ目盛りです。"
+            />
+          </div>
+        </article>
+
+        <article class="story__ch">
+          <header class="story__head reveal">
+            <span class="story__no">04</span>
+            <h3 class="story__title">一人の成功から、<br />新たな挑戦へ</h3>
+          </header>
+          <div class="story__body reveal" style="--d:.08s">
+            <div class="body body--lg">
+              <p>この経験を、もっと多くの人の可能性を広げるために活かしたい。</p>
+              <p>次に支援を始めたのは、世界での活躍を目指すIFBB PRO選手でした。</p>
+              <p>支援開始時のフォロワー数は約2,400人。当初掲げた目標は700人の増加でした。</p>
+              <p>約2ヶ月間、企画・制作・発信戦略に徹底的に向き合った結果、フォロワー数は約8,800人にまで成長しました。</p>
+            </div>
+            <Bars
+              title="IFBB PRO選手のアカウント"
+              sub="フォロワー数の目標と結果"
+              max={storyMax}
+              rows={athleteRows}
+              legend
+              note="支援開始から約2ヶ月間の変化。当初の目標は、支援開始時の約2,400人に700人を足した人数です。"
+            />
+            <p style="margin-top:28px"><a class="link" href="/works/pro-bodybuilder/">この事例を詳しく見る<Arrow /></a></p>
+          </div>
+        </article>
+
+        <article class="story__ch">
+          <header class="story__head reveal">
+            <span class="story__no">05</span>
+            <h3 class="story__title">マルカトが<br />存在する理由</h3>
+          </header>
+          <div class="story__body reveal" style="--d:.08s">
+            <div class="body body--lg">
+              <p>これらの経験は、マーケティングの力が、まだ知られていない価値を世の中に届け、事業の可能性を広げられることを教えてくれました。</p>
+              <p class="story__q">私たちは、マーケティングができるから、この事業を始めたのではありません。<br />届けたい価値があったからこそ、マーケティングを追求してきました。</p>
+              <p>この原点を忘れることなく、業種や規模を問わず、価値ある企業の成長を支えていく。</p>
+              <p>それが、株式会社マルカトの挑戦です。</p>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
   <!-- 会社情報 -->
-  <section class="sec sec--dark" aria-labelledby="info-h">
+  <section class="sec sec--light" id="outline" aria-labelledby="info-h">
     <div class="wrap split split--narrow">
       <div class="reveal">
         <p class="eyebrow">OUTLINE</p>

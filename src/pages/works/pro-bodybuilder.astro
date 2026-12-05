@@ -6,7 +6,7 @@ import Stats from '../../components/Stats.astro';
 import Val from '../../components/Val.astro';
 import Arrow from '../../components/Arrow.astro';
 import Reel from '../../components/Reel.astro';
-import { media, pending, has, v, athlete, caseReels, deliverables } from '../../data/site.js';
+import { media, pending, has, v, athlete, caseReels } from '../../data/site.js';
 ---
 <Base
   title={`事例：IFBB PRO ${athlete.name}選手`}
@@ -34,13 +34,11 @@ import { media, pending, has, v, athlete, caseReels, deliverables } from '../../
           <div>
             <dt>支援先</dt>
             <dd>
-              {athlete.name}（{athlete.nameEn}）<br /><small>{athlete.title}</small>
+              {athlete.name}選手<br /><small>{athlete.title}</small>
             </dd>
           </div>
-          <div><dt>主な戦績</dt><dd>{athlete.record}</dd></div>
           <div><dt>媒体</dt><dd>Instagram</dd></div>
           <div><dt>支援内容</dt><dd>01 企画・台本／03 編集／04 投稿・運用代行／05 分析・改善</dd></div>
-          <div><dt>制作したもの</dt><dd>リール動画／リールの表紙／YouTubeのサムネイル・チャンネルバナー／広告クリエイティブ／ランディングページ／講座のカバー</dd></div>
           <div><dt>役割分担</dt><dd>撮影は選手本人、台本・編集・投稿はMKT &amp; AI</dd></div>
           <div><dt>投稿ペース</dt><dd>毎週2本</dd></div>
           <div><dt>支援開始</dt><dd>2026年<Val k="supportStart" /></dd></div>
@@ -124,33 +122,8 @@ import { media, pending, has, v, athlete, caseReels, deliverables } from '../../
     </div>
   </section>
 
-  <!-- 制作したもの -->
-  <section class="sec sec--dark" aria-labelledby="dlv-h">
-    <div class="wrap">
-      <div class="sh reveal">
-        <p class="eyebrow">DELIVERABLES</p>
-        <h2 class="h-xl" id="dlv-h">動画のほかに、制作したもの<span class="dot">。</span></h2>
-      </div>
-      <div class="dlv">
-        {deliverables.map((g) => (
-          <div class="dlv__g">
-            <div class="reveal">
-              <h3 class="h-md">{g.name}</h3>
-              <p class="muted" style="margin-top:12px;font-size:.9375rem">{g.text}</p>
-            </div>
-            <ul class:list={['dlv__imgs', g.lead && 'dlv__imgs--lead', g.ratio === '16/9' && 'dlv__imgs--wide', 'reveal']} style={`--n:${g.cols};--r:${g.ratio};--d:.08s`}>
-              {g.items.map((it) => (
-                <li><img src={it.src} alt={it.alt} loading="lazy" decoding="async" /></li>
-              ))}
-            </ul>
-          </div>
-        ))}
-      </div>
-    </div>
-  </section>
-
   <!-- 選手の声 -->
-  <section class="sec sec--light" aria-label="選手の声">
+  <section class="sec sec--light sec--flush-top" aria-label="選手の声">
     <div class="wrap">
       <p class="eyebrow reveal" style="margin-bottom:22px">VOICE</p>
       <blockquote class="quote reveal">

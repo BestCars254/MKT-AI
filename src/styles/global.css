@@ -2138,51 +2138,6 @@ a.work:hover {
   color: var(--muted);
 }
 
-/* 制作物の一覧 */
-.dlv__g {
-  display: grid;
-  gap: 22px;
-  padding-block: clamp(30px, 4.4vw, 52px);
-  border-top: 1px solid var(--line);
-}
-.dlv__g > * {
-  min-width: 0;
-}
-.dlv__g:last-child {
-  padding-bottom: 0;
-}
-@media (min-width: 900px) {
-  .dlv__g {
-    grid-template-columns: minmax(0, 3fr) minmax(0, 8fr);
-    gap: clamp(40px, 6vw, 88px);
-    align-items: start;
-  }
-}
-.dlv__imgs {
-  display: grid;
-  grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr));
-  gap: clamp(8px, 1.2vw, 14px);
-}
-@media (max-width: 599px) {
-  .dlv__imgs {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .dlv__imgs--wide {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-.dlv__imgs img {
-  width: 100%;
-  height: auto;
-  aspect-ratio: var(--r);
-  object-fit: cover;
-  border-radius: var(--radius-s);
-  border: 1px solid var(--line);
-  background: var(--ink-700);
-}
-.dlv__imgs--lead li:first-child {
-  grid-column: 1 / -1;
-}
 .quote {
   position: relative;
   padding: clamp(28px, 4vw, 48px) clamp(24px, 4vw, 48px) clamp(28px, 4vw, 48px) clamp(56px, 7vw, 96px);

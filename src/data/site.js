@@ -57,7 +57,7 @@ export const media = {
   caseMain: '/media/works/felipe-main.webp',   // No.5 事例詳細メイン 16:9
   pageHero: {            // No.8 下層ページのヒーロー画像 16:9
     services: null,
-    works: '/media/works/hero-works.webp',
+    works: null,
     plans: null,
     company: null,
     faq: null,
@@ -154,9 +154,7 @@ export const statsNote =
 /* ---------- 事例：深井フェリペ選手 ---------- */
 export const athlete = {
   name: '深井フェリペ',
-  nameEn: 'Felipe Fukai',
   title: 'IFBB PRO ボディビル選手（クラシックフィジーク）',
-  record: '2026年 IFBB PRO カード獲得／TAIWAN PRO 5位',
 };
 
 /** No.6 実際に投稿したリール動画（9:16） */
@@ -194,59 +192,6 @@ export const otherReels = [
     poster: '/media/reels/personal-gym-pt.webp',
     title: 'パーソナルジムのリール',
     meta: 'フィットネス／ポルトガル語',
-  },
-];
-
-/** 深井フェリペ選手の案件で制作したもの（動画以外） */
-const w = (file, alt) => ({ src: `/media/works/${file}.webp`, alt });
-export const deliverables = [
-  {
-    name: 'リール動画の表紙',
-    text: 'シリーズごとに表紙の型をつくり、プロフィールを開いたときに内容がひと目でわかるようにしました。',
-    ratio: '9/16',
-    cols: 4,
-    items: [
-      w('cover-practice-01', 'PRO PRACTICE 01 プレートロードインクラインプレスの表紙'),
-      w('cover-practice-08', 'PRO PRACTICE 08 サイドレイズの表紙'),
-      w('cover-practice-27', 'PRO PRACTICE 27 ハックスクワットの表紙'),
-      w('cover-decision-01', 'PRO DECISION 01 筋肥大に最適なレップ数とは？の表紙'),
-    ],
-  },
-  {
-    name: 'YouTubeのサムネイル・チャンネルバナー',
-    text: '動画ごとのサムネイルと、チャンネルのバナーを制作しました。',
-    ratio: '16/9',
-    cols: 2,
-    items: [
-      w('yt-upperday', 'YouTubeサムネイル：UPPER DAY'),
-      w('yt-morning', 'YouTubeサムネイル：モーニングルーティン'),
-      w('yt-lp-video', 'YouTubeサムネイル：UNIÃO 紹介動画'),
-      w('yt-banner', 'YouTubeのチャンネルバナー'),
-    ],
-  },
-  {
-    name: '広告クリエイティブ',
-    text: 'Instagramのフィード広告とカルーセル広告を制作しました。',
-    ratio: '4/5',
-    cols: 4,
-    items: [
-      w('ad-feed', 'Instagramフィード広告'),
-      w('ad-carousel-1', 'カルーセル広告 1枚目'),
-      w('ad-carousel-2', 'カルーセル広告 2枚目'),
-      w('ad-offer', '事前登録の告知クリエイティブ'),
-    ],
-  },
-  {
-    name: 'ランディングページ・講座のカバー',
-    text: '選手が2026年11月に開いたオンラインコミュニティ「UNIÃO」のランディングページと、講座のカバーを制作しました。',
-    ratio: '16/9',
-    cols: 2,
-    lead: true,
-    items: [
-      w('lp-uniao', 'オンラインコミュニティ UNIÃO のランディングページ'),
-      w('course-cover', '講座のカバー：種目徹底解説'),
-      w('lesson-cover', 'レッスンのカバー：ベントオーバーロウ'),
-    ],
   },
 ];
 

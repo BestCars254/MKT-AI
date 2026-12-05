@@ -64,7 +64,7 @@ export const media = {
 /* ---------- ブランド ---------- */
 export const brand = {
   name: 'MKT & AI',
-  tagline: '本物の価値を、AIのスピードで、世の中へ。', // 代表メッセージ「本物の価値を、世の中へ。」とそろえる
+  tagline: '本物の価値を、世の中へ。', // 代表メッセージの言葉と同じ
   operator: '株式会社マルカト',
   operatorEn: 'MARKATO Co., Ltd.',
   address: '静岡県浜松市中央区半田山6丁目3-21-3',

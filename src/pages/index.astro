@@ -1,11 +1,12 @@
 ---
 import Base from '../layouts/Base.astro';
 import Arrow from '../components/Arrow.astro';
+import Reel from '../components/Reel.astro';
 import Media from '../components/Media.astro';
 import Stats from '../components/Stats.astro';
 import Faq from '../components/Faq.astro';
 import Val from '../components/Val.astro';
-import { services, faqs, media, cta } from '../data/site.js';
+import { services, faqs, media, cta, athlete, caseReels, otherReels } from '../data/site.js';
 
 const why = [
   {
@@ -60,7 +61,10 @@ const hasHeroMedia = Boolean(media.heroVideo || media.heroPoster);
           <span class="backdrop__glow"></span>
           <span class="backdrop__glow backdrop__glow--b"></span>
           <div class="frames">
-            <i style="--i:0"><b></b></i>
+            <i style="--i:0" class:list={[media.heroReel && 'has-video']}>
+              {media.heroReel && <video src={media.heroReel} autoplay muted loop playsinline preload="metadata"></video>}
+              <b></b>
+            </i>
             <i style="--i:1"></i>
             <i style="--i:2"></i>
             <i style="--i:3"></i>
@@ -180,14 +184,14 @@ const hasHeroMedia = Boolean(media.heroVideo || media.heroPoster);
       </div>
       <a class="work reveal" href="/works/pro-bodybuilder/">
         <div class="work__media">
-          <Media src={media.caseCard} alt="支援している選手の写真" ratio="4/3" no="4" label="事例カード：選手の写真（トレーニング中かポージング）" />
+          <Media src={media.caseCard} alt={`ステージでポーズをとる${athlete.name}選手`} ratio="4/3" no="4" label="事例カード：選手の写真（トレーニング中かポージング）" />
         </div>
         <div class="work__body">
           <div class="work__meta">
             <span class="tag tag--accent">Instagram</span>
             <span class="tag">2026年9月21日〜11月21日</span>
           </div>
-          <h3 class="h-lg">IFBB PRO<br />ボディビル選手</h3>
+          <h3 class="h-lg">IFBB PRO<br />{athlete.name}選手</h3>
           <dl class="work__nums">
             <div class="work__num">
               <dt>フォロワー</dt>
@@ -201,6 +205,13 @@ const hasHeroMedia = Boolean(media.heroVideo || media.heroPoster);
           <span class="link">事例を見る<Arrow /></span>
         </div>
       </a>
+
+      <div class="reelstrip">
+        <p class="reelstrip__h reveal"><b>制作した動画</b><span>再生すると音が出ます</span></p>
+        <div class="reels reveal" style="--d:.08s">
+          {[...caseReels, ...otherReels].map((r) => <Reel {...r} />)}
+        </div>
+      </div>
     </div>
   </section>
 

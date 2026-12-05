@@ -5,22 +5,23 @@ import Media from '../../components/Media.astro';
 import Stats from '../../components/Stats.astro';
 import Val from '../../components/Val.astro';
 import Arrow from '../../components/Arrow.astro';
-import { media, pending, has, v } from '../../data/site.js';
+import Reel from '../../components/Reel.astro';
+import { media, pending, has, v, athlete, caseReels, deliverables } from '../../data/site.js';
 ---
 <Base
-  title="事例：IFBB PRO ボディビル選手"
+  title={`事例：IFBB PRO ${athlete.name}選手`}
   description="プロ転向直後の選手のInstagramを、2ヶ月でフォロワー約3.2倍に。課題、施策、成果を計測期間とあわせて紹介します。"
 >
   <PageHero
     label="WORKS"
     title={'プロ転向直後の選手のSNSを、\n2ヶ月で約3.2倍に。'}
-    crumbs={[{ label: '事例', href: '/works/' }, { label: 'IFBB PRO ボディビル選手' }]}
+    crumbs={[{ label: '事例', href: '/works/' }, { label: `IFBB PRO ${athlete.name}選手` }]}
   />
 
   <section class="sec sec--light">
     <div class="wrap">
       <div class="reveal">
-        <Media src={media.caseMain} alt="選手の撮影現場" ratio="16/9" no="5" label="事例詳細メイン：選手とカメラが一緒に写る引きの写真" />
+        <Media src={media.caseMain} alt={`IFBB PROカードを掲げる${athlete.name}選手`} ratio="16/9" no="5" label="事例詳細メイン：選手とカメラが一緒に写る引きの写真" />
       </div>
 
       <!-- 概要 -->
@@ -33,12 +34,13 @@ import { media, pending, has, v } from '../../data/site.js';
           <div>
             <dt>支援先</dt>
             <dd>
-              {has('athleteName') ? `${pending.athleteName}（IFBB PRO ボディビル選手／クラシックフィジーク）` : 'IFBB PRO ボディビル選手（クラシックフィジーク）'}
-              {!has('athleteName') && <span class="todo">{v('athleteName')}</span>}
+              {athlete.name}（{athlete.nameEn}）<br /><small>{athlete.title}</small>
             </dd>
           </div>
+          <div><dt>主な戦績</dt><dd>{athlete.record}</dd></div>
           <div><dt>媒体</dt><dd>Instagram</dd></div>
           <div><dt>支援内容</dt><dd>01 企画・台本／03 編集／04 投稿・運用代行／05 分析・改善</dd></div>
+          <div><dt>制作したもの</dt><dd>リール動画／リールの表紙／YouTubeのサムネイル・チャンネルバナー／広告クリエイティブ／ランディングページ／講座のカバー</dd></div>
           <div><dt>役割分担</dt><dd>撮影は選手本人、台本・編集・投稿はMKT &amp; AI</dd></div>
           <div><dt>投稿ペース</dt><dd>毎週2本</dd></div>
           <div><dt>支援開始</dt><dd>2026年<Val k="supportStart" /></dd></div>
@@ -110,25 +112,51 @@ import { media, pending, has, v } from '../../data/site.js';
 
   <!-- リール動画 -->
   <section class="sec sec--light" aria-labelledby="reels-h">
+    <div class="wrap split split--narrow">
+      <div class="split__sticky reveal">
+        <p class="eyebrow">REELS</p>
+        <h2 class="h-xl" id="reels-h">実際に投稿した動画<span class="dot">。</span></h2>
+        <p class="muted" style="margin-top:22px;font-size:.9375rem">企画・台本・編集・投稿までを担当したリール動画です。再生すると音が出ます。</p>
+      </div>
+      <div class="reels reveal" style="--d:.08s">
+        {caseReels.map((r) => <Reel {...r} />)}
+      </div>
+    </div>
+  </section>
+
+  <!-- 制作したもの -->
+  <section class="sec sec--dark" aria-labelledby="dlv-h">
     <div class="wrap">
       <div class="sh reveal">
-        <p class="eyebrow">REELS</p>
-        <h2 class="h-xl" id="reels-h">実際に伸びた動画<span class="dot">。</span></h2>
+        <p class="eyebrow">DELIVERABLES</p>
+        <h2 class="h-xl" id="dlv-h">動画のほかに、制作したもの<span class="dot">。</span></h2>
       </div>
-      <div class="reels reveal">
-        {media.caseReels.map((src, i) => (
-          <Media src={src} video alt={`実際に投稿したリール動画 ${i + 1}`} ratio="9/16" no="6" label={`リール動画 ${i + 1}`} />
+      <div class="dlv">
+        {deliverables.map((g) => (
+          <div class="dlv__g">
+            <div class="reveal">
+              <h3 class="h-md">{g.name}</h3>
+              <p class="muted" style="margin-top:12px;font-size:.9375rem">{g.text}</p>
+            </div>
+            <ul class:list={['dlv__imgs', g.lead && 'dlv__imgs--lead', g.ratio === '16/9' && 'dlv__imgs--wide', 'reveal']} style={`--n:${g.cols};--r:${g.ratio};--d:.08s`}>
+              {g.items.map((it) => (
+                <li><img src={it.src} alt={it.alt} loading="lazy" decoding="async" /></li>
+              ))}
+            </ul>
+          </div>
         ))}
       </div>
+    </div>
+  </section>
 
-      <div style="margin-top:clamp(56px,8vw,104px)">
-        <p class="eyebrow reveal" style="margin-bottom:22px">VOICE</p>
-        <blockquote class="quote reveal">
-          {has('athleteComment') ? <p>{pending.athleteComment}</p> : <p><span class="todo">{v('athleteComment')}</span></p>}
-          <footer>IFBB PRO ボディビル選手{has('athleteName') && `　${pending.athleteName}`}</footer>
-        </blockquote>
-      </div>
-
+  <!-- 選手の声 -->
+  <section class="sec sec--light" aria-label="選手の声">
+    <div class="wrap">
+      <p class="eyebrow reveal" style="margin-bottom:22px">VOICE</p>
+      <blockquote class="quote reveal">
+        {has('athleteComment') ? <p>{pending.athleteComment}</p> : <p><span class="todo">{v('athleteComment')}</span></p>}
+        <footer>IFBB PRO ボディビル選手　{athlete.name}</footer>
+      </blockquote>
       <p class="reveal" style="margin-top:44px"><a class="link" href="/works/">事例一覧へ<Arrow /></a></p>
     </div>
   </section>

@@ -21,7 +21,7 @@ export const pending = {
   replyDays: '2日以内', // 無料SNS診断の結果を返すまで
   resultMethod: null,   // 例: 'メールでお送りします。'
   supportStart: '9月21日', // 事例の支援開始（2026年◯月◯日 の 月日）
-  athleteName: null,    // 選手のお名前（掲載許可あり。表記が決まったら入れる）
+  athleteName: '深井フェリペ', // 支援先の選手（掲載許可あり）
   athleteComment: null, // ご本人からもらった言葉（作文しない）
   privacyDate: null,    // プライバシーポリシーの制定日
 };
@@ -51,13 +51,13 @@ export const media = {
   logo: '/media/logo.svg', // ロゴ（暗い背景用）。明るい背景用は /media/logo-on-light.svg
   heroVideo: null,       // No.1 トップのヒーロー動画 16:9   例: '/media/hero.mp4'
   heroPoster: null,      // No.2 ヒーロー動画の静止画 16:9
-  ceoPortrait: null,     // No.3 代表写真 4:5
-  caseCard: null,        // No.4 事例カード 4:3
-  caseMain: null,        // No.5 事例詳細メイン 16:9
-  caseReels: [null, null, null], // No.6 リール動画 9:16（mp4）
+  heroReel: '/media/reels/hero-loop.mp4', // ヒーローのスマホ枠の中で流す短い動画（音なし・8秒）
+  ceoPortrait: '/media/ceo.webp',              // No.3 代表写真 4:5
+  caseCard: '/media/works/felipe-card.webp',   // No.4 事例カード 4:3
+  caseMain: '/media/works/felipe-main.webp',   // No.5 事例詳細メイン 16:9
   pageHero: {            // No.8 下層ページのヒーロー画像 16:9
     services: null,
-    works: null,
+    works: '/media/works/hero-works.webp',
     plans: null,
     company: null,
     faq: null,
@@ -150,6 +150,105 @@ export const stats = [
 ];
 export const statsNote =
   'IFBB PRO ボディビル選手のInstagram運用実績。計測期間 2026年9月21日〜11月21日。売上は選手本人への聞き取りによる。';
+
+/* ---------- 事例：深井フェリペ選手 ---------- */
+export const athlete = {
+  name: '深井フェリペ',
+  nameEn: 'Felipe Fukai',
+  title: 'IFBB PRO ボディビル選手（クラシックフィジーク）',
+  record: '2026年 IFBB PRO カード獲得／TAIWAN PRO 5位',
+};
+
+/** No.6 実際に投稿したリール動画（9:16） */
+export const caseReels = [
+  {
+    src: '/media/reels/felipe-pro-decision-01.mp4',
+    poster: '/media/reels/felipe-pro-decision-01.webp',
+    title: 'PRO DECISION EP.01｜レップ数の正体',
+    meta: '深井フェリペ選手／Instagram リール',
+  },
+  {
+    src: '/media/reels/felipe-pro-practice-28.mp4',
+    poster: '/media/reels/felipe-pro-practice-28.webp',
+    title: 'PRO PRACTICE EP.28｜スカルクラッシャー',
+    meta: '深井フェリペ選手／Instagram リール',
+  },
+];
+
+/** そのほかに制作した動画（9:16） */
+export const otherReels = [
+  {
+    src: '/media/reels/kirinuki.mp4',
+    poster: '/media/reels/kirinuki.webp',
+    title: '切り抜き動画',
+    meta: 'フィットネス／日本語',
+  },
+  {
+    src: '/media/reels/health-explainer.mp4',
+    poster: '/media/reels/health-explainer.webp',
+    title: '解説リール',
+    meta: '健康情報／日本語',
+  },
+  {
+    src: '/media/reels/personal-gym-pt.mp4',
+    poster: '/media/reels/personal-gym-pt.webp',
+    title: 'パーソナルジムのリール',
+    meta: 'フィットネス／ポルトガル語',
+  },
+];
+
+/** 深井フェリペ選手の案件で制作したもの（動画以外） */
+const w = (file, alt) => ({ src: `/media/works/${file}.webp`, alt });
+export const deliverables = [
+  {
+    name: 'リール動画の表紙',
+    text: 'シリーズごとに表紙の型をつくり、プロフィールを開いたときに内容がひと目でわかるようにしました。',
+    ratio: '9/16',
+    cols: 4,
+    items: [
+      w('cover-practice-01', 'PRO PRACTICE 01 プレートロードインクラインプレスの表紙'),
+      w('cover-practice-08', 'PRO PRACTICE 08 サイドレイズの表紙'),
+      w('cover-practice-27', 'PRO PRACTICE 27 ハックスクワットの表紙'),
+      w('cover-decision-01', 'PRO DECISION 01 筋肥大に最適なレップ数とは？の表紙'),
+    ],
+  },
+  {
+    name: 'YouTubeのサムネイル・チャンネルバナー',
+    text: '動画ごとのサムネイルと、チャンネルのバナーを制作しました。',
+    ratio: '16/9',
+    cols: 2,
+    items: [
+      w('yt-upperday', 'YouTubeサムネイル：UPPER DAY'),
+      w('yt-morning', 'YouTubeサムネイル：モーニングルーティン'),
+      w('yt-lp-video', 'YouTubeサムネイル：UNIÃO 紹介動画'),
+      w('yt-banner', 'YouTubeのチャンネルバナー'),
+    ],
+  },
+  {
+    name: '広告クリエイティブ',
+    text: 'Instagramのフィード広告とカルーセル広告を制作しました。',
+    ratio: '4/5',
+    cols: 4,
+    items: [
+      w('ad-feed', 'Instagramフィード広告'),
+      w('ad-carousel-1', 'カルーセル広告 1枚目'),
+      w('ad-carousel-2', 'カルーセル広告 2枚目'),
+      w('ad-offer', '事前登録の告知クリエイティブ'),
+    ],
+  },
+  {
+    name: 'ランディングページ・講座のカバー',
+    text: '選手が2026年11月に開いたオンラインコミュニティ「UNIÃO」のランディングページと、講座のカバーを制作しました。',
+    ratio: '16/9',
+    cols: 2,
+    lead: true,
+    items: [
+      w('lp-uniao', 'オンラインコミュニティ UNIÃO のランディングページ'),
+      w('course-cover', '講座のカバー：種目徹底解説'),
+      w('lesson-cover', 'レッスンのカバー：ベントオーバーロウ'),
+    ],
+  },
+];
 
 /* ---------- プラン ---------- */
 export const plans = [

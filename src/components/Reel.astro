@@ -1,0 +1,11 @@
+---
+/* 縦型動画（9:16）。表紙だけ先に読み込み、再生を押したときに動画を読み込みます */
+const { src, poster, title, meta } = Astro.props;
+---
+<figure class="reel">
+  <video src={src} poster={poster} controls playsinline preload="none" aria-label={title}></video>
+  <figcaption>
+    <b>{title}</b>
+    {meta && <span>{meta}</span>}
+  </figcaption>
+</figure>

@@ -15,6 +15,14 @@ const onScroll = () => {
 onScroll();
 window.addEventListener('scroll', onScroll, { passive: true });
 
+/* ---- 動きを減らす設定のときは、自動再生の動画を止める ---- */
+if (reduce) {
+  $$('video[autoplay]').forEach((v) => {
+    v.autoplay = false;
+    v.pause();
+  });
+}
+
 /* ---- スマホメニュー ---- */
 const burger = $('[data-burger]');
 const menu = $('[data-menu]');

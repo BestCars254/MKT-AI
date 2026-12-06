@@ -1176,6 +1176,14 @@ a.cell:hover .cell__arrow {
 details.cell {
   display: block;
   padding: 0;
+  /* 高さを％で持たせると、iPhoneで閉じたあとに開いたときの高さが残る */
+  min-height: 0;
+}
+@media (max-width: 639px) {
+  /* 1列のときはグリッドをやめ、開閉で高さが素直に変わるようにする */
+  .cells--exp {
+    display: block;
+  }
 }
 details.cell > summary {
   display: flex;

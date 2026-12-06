@@ -151,7 +151,7 @@ const hasHeroMedia = Boolean(media.heroVideo || media.heroPoster);
           {servicesLead.map((t) => <p class="lead">{t}</p>)}
         </div>
       </div>
-      <div class="cells cells--3">
+      <div class="cells cells--3 cells--exp">
         {services.map((s, i) => (
           <details class="cell cell--exp reveal" style={`--d:${(i % 3) * 0.08}s`}>
             <summary>

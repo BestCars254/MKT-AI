@@ -30,8 +30,8 @@ const particles = Array.from({ length: 18 }, (_, i) => ({
 }));
 
 const label = `Instagram運用の実績。${insights
-  .map((i) => `${i.label} ${i.prefix}${num(i.value)}${i.unit}${i.delta ? `、前の期間と比べて${i.delta}%増` : ''}`)
-  .join('。')}。`;
+  .map((i) => `${i.label} ${i.prefix}${num(i.value)}${i.unit}${i.delta ? `、直前の同じ長さの期間と比べて約${num(i.delta)}%増` : ''}`)
+  .join('。')}。${has('insightsPeriod') ? `計測期間は${pending.insightsPeriod}。` : ''}`;
 ---
 <div class="stage" data-stage role="img" aria-label={label}>
     <svg class="vh" aria-hidden="true" focusable="false">
@@ -88,6 +88,11 @@ const label = `Instagram運用の実績。${insights
               {media.heroReel && (
                 <video class="iph__video" src={media.heroReel} poster={media.heroReelPoster ?? undefined} muted loop playsinline preload="none" tabindex="-1"></video>
               )}
+              {media.insightsShot ? (
+              <div class="iph__ui iph__ui--shot">
+                <img src={media.insightsShot} alt="" width="640" height="1390" decoding="async" />
+              </div>
+              ) : (
               <div class="iph__ui">
                 <p class="ui__bar"><span>インサイト</span></p>
                 <p class="ui__acct"><svg><use href="#hs-mark" /></svg><span>お客様のアカウント<small>Instagram</small></span></p>
@@ -100,13 +105,14 @@ const label = `Instagram運用の実績。${insights
                     <div>
                       <span class="ui__k">{i.label}</span>
                       <span class="ui__v ui__v--s">{i.prefix}<b>{num(i.value)}</b>{i.unit}</span>
-                      <span class="ui__d">+{i.delta}%</span>
+                      <span class="ui__d">+{num(i.delta)}%</span>
                     </div>
                     <span class="bars" style={`--p:${prev(i.delta) / 100}`}><i></i><i></i></span>
                   </div>
                 ))}
                 <p class="ui__foot">増加率は前の期間との比較</p>
               </div>
+              )}
               <span class="iph__island"></span>
               <span class="iph__glare"></span>
             </div>
@@ -119,14 +125,14 @@ const label = `Instagram運用の実績。${insights
         <div class="dc__f">
           <span class="dc__k">{follows.label}</span>
           <span class="dc__v">{follows.prefix}<b data-n={follows.value}>{num(follows.value)}</b>{follows.unit}</span>
-          <span class="dc__d"><b>+{follows.delta}%</b>前の期間比</span>
+          <span class="dc__d"><b>+{num(follows.delta)}%</b>前の期間比</span>
         </div>
       </div>
       <div class="dc dc--b" style="--i:1">
         <div class="dc__f">
           <span class="dc__k">{reach.label}</span>
           <span class="dc__v">{reach.prefix}<b data-n={reach.value}>{num(reach.value)}</b>{reach.unit}</span>
-          <span class="dc__d"><b>+{reach.delta}%</b>前の期間比</span>
+          <span class="dc__d"><b>+{num(reach.delta)}%</b>前の期間比</span>
           <span class="dc__g" style={`--p:${prev(reach.delta) / 100}`}>
             <span class="bars"><i></i><i></i></span>
             <span class="dc__gl"><span>前の期間</span><span>今回</span></span>

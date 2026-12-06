@@ -66,7 +66,7 @@ export const brand = {
   name: 'MKT & AI',
   tagline: '本物の価値を、世の中へ。', // 代表メッセージの言葉と同じ
   operator: '株式会社マルカト',
-  operatorEn: 'MARKATO Co., Ltd.',
+  operatorEn: 'MARKATO Inc.',
   address: '静岡県浜松市中央区半田山6丁目3-21-3',
   ceo: 'イワザキ デ ソウザ レオナルド',
   ceoSign: 'イワサキ レオナルド', // 代表メッセージの署名

@@ -2221,6 +2221,21 @@ a.work:hover {
   font-family: var(--font-mono);
   font-size: 0.75rem;
 }
+.ftr__sub {
+  display: block;
+  margin-top: 2px;
+  font-size: 0.75rem;
+  line-height: 1.7;
+  color: var(--muted);
+}
+.ftr__reply {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line-d);
+  font-size: 0.8125rem;
+  line-height: 1.8;
+  color: var(--muted);
+}
 .ftr__bottom {
   margin-top: clamp(40px, 6vw, 72px);
   padding-top: 22px;
@@ -2236,6 +2251,11 @@ a.work:hover {
   display: flex;
   flex-wrap: wrap;
   gap: 4px 20px;
+}
+.ftr__bottom a {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
 }
 .ftr__bottom a:hover {
   color: #fff;

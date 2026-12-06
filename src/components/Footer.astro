@@ -3,9 +3,12 @@ import { brand, services, pending, v, has, DRAFT } from '../data/site.js';
 import Logo from './Logo.astro';
 import Tel from './Tel.astro';
 const site = [
-  { label: '事例', href: '/works/' },
+  { label: '私たちについて', href: '/#about' },
+  { label: '支援実績', href: '/works/' },
   { label: 'ご支援プラン', href: '/plans/' },
-  { label: '会社概要', href: '/company/' },
+  { label: '代表メッセージ', href: '/company/#message' },
+  { label: '創業ストーリー', href: '/company/#story' },
+  { label: '会社概要', href: '/company/#outline' },
   { label: 'よくある質問', href: '/faq/' },
   { label: 'お問い合わせ', href: '/contact/' },
 ];
@@ -35,7 +38,10 @@ const site = [
       <div class="ftr__col ftr__col--contact">
         <h2 class="ftr__h">CONTACT</h2>
         <ul>
-          <li><Tel /></li>
+          <li>
+            <Tel />
+            {has('phoneHours') && <small class="ftr__sub">電話受付　{pending.phoneHours}</small>}
+          </li>
           <li>
             {has('email') ? <a href={`mailto:${pending.email}`}>{pending.email}</a> : <span class="todo">{v('email')}</span>}
           </li>
@@ -43,14 +49,15 @@ const site = [
             <li><a href={`https://www.instagram.com/${pending.instagram}/`} target="_blank" rel="noopener">Instagram @{pending.instagram}</a></li>
           )}
         </ul>
+        <p class="ftr__reply">お問い合わせには2営業日以内に返信いたします。</p>
       </div>
     </div>
     <div class="ftr__bottom">
-      <p>© 2026 {brand.operatorEn}</p>
       <p>
-        {DRAFT && <span>公開前の確認用（検索エンジンには登録されません）</span>}
         <a href="/privacy/">プライバシーポリシー</a>
+        {DRAFT && <span>公開前の確認用（検索エンジンには登録されません）</span>}
       </p>
+      <p>© 2026 {brand.operatorEn} All Rights Reserved.</p>
     </div>
   </div>
 </footer>

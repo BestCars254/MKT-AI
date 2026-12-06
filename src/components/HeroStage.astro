@@ -1,16 +1,17 @@
 ---
 /* トップのファーストビュー右側（スマホでは上側）の演出。
-   右に立体のiPhone、左に説明のパネルを置く。
-   iPhoneの画面では「制作動画の例」を順に流し、あいだに「分析結果」（Instagramの分析画面）をはさむ。
-   パネルは、いま何を見せているか（動画の名前／分析の数字）を表示する。
+   右に立体のiPhone、左に最小限の説明を置く。
+   iPhoneの画面では「制作動画の例」を流し、あいだに「分析結果」（Instagramの分析画面）をはさむ。
+   左には、いま何を見せているか（何本目の動画か／分析の数字3つ）だけを表示する。
    ・切り替えは src/scripts/main.js が行う（data-scene・data-view・is-on を書き換える）
    ・data-scene が無いとき（動きを減らす設定、スクリプトが動かない環境）は、
      分析結果の画面と数字を並べた静止画として表示される
-   ・動画は src/data/site.js の heroClips、数字は insights（Instagramインサイトの実数）だけを使う */
-import { media, heroClips, insights, insightsNote, pending, has, v } from '../data/site.js';
+   ・動画は src/data/site.js の heroReels、数字は insights（Instagramインサイトの実数）だけを使う */
+import { media, heroReels, insights, insightsNote, pending, has, v } from '../data/site.js';
 
 const num = (n) => n.toLocaleString('en-US');
-const no = (i) => String(i + 1).padStart(2, '0');
+const total = heroReels.items.length * heroReels.perReel;
+const no = (n) => String(n).padStart(2, '0');
 /* 前の期間を1としたときの今回の大きさ。+574% なら 6.74倍なので、前の期間の棒は 1/6.74 */
 const prev = (delta) => Math.round((100 / (1 + delta / 100)) * 10) / 10;
 const byId = Object.fromEntries(insights.map((i) => [i.id, i]));
@@ -21,7 +22,7 @@ const seed = (i, k) => {
   const x = Math.sin(i * 127.1 + k * 311.7) * 43758.5453;
   return x - Math.floor(x);
 };
-const particles = Array.from({ length: 16 }, (_, i) => ({
+const particles = Array.from({ length: 10 }, (_, i) => ({
   x: Math.round(seed(i, 1) * 100),
   y: Math.round(10 + seed(i, 2) * 84),
   s: (2 + seed(i, 3) * 3).toFixed(1),
@@ -32,11 +33,11 @@ const particles = Array.from({ length: 16 }, (_, i) => ({
   c: i % 3 === 0 ? '#ac75ff' : i % 3 === 1 ? '#4776f5' : '#7657f6',
 }));
 
-const label = `制作動画の例（${heroClips.length}本）と、Instagram運用の分析結果。${insights
+const label = `制作動画の例（${total}本）と、Instagram運用の分析結果。${insights
   .map((i) => `${i.label} ${i.prefix}${num(i.value)}${i.unit}${i.delta ? `、直前の同じ長さの期間と比べて約${num(i.delta)}%増` : ''}`)
   .join('。')}。${has('insightsPeriod') ? `計測期間は${pending.insightsPeriod}。` : ''}`;
 ---
-<div class="stage" data-stage role="img" aria-label={label}>
+<div class="stage" data-stage data-clip={heroReels.clipSeconds} data-per={heroReels.perReel} role="img" aria-label={label}>
     {!media.insightsShot && (
     <svg class="vh" aria-hidden="true" focusable="false">
       <defs>
@@ -80,15 +81,15 @@ const label = `制作動画の例（${heroClips.length}本）と、Instagram運�
           <i class="iph__btn iph__btn--p"></i>
           <div class="iph__face">
             <div class="iph__screen">
-              {heroClips.map((c, i) => (
+              {heroReels.items.map((r, i) => (
                 <video
                   class="iph__slide"
-                  data-slide={i}
-                  src={i === 0 ? c.src : undefined}
-                  poster={i === 0 ? c.poster : undefined}
-                  data-src={c.src}
-                  data-poster={c.poster}
-                  data-fallback={c.anim}
+                  data-reel={i}
+                  src={i === 0 ? r.src : undefined}
+                  poster={i === 0 ? r.poster : undefined}
+                  data-src={r.src}
+                  data-poster={r.poster}
+                  data-fallback={r.anim}
                   muted
                   playsinline
                   preload="none"
@@ -128,37 +129,22 @@ const label = `制作動画の例（${heroClips.length}本）と、Instagram運�
       </div>
     </div>
 
-    <!-- 説明のパネル：制作動画の例／分析結果 -->
+    <!-- 左の説明：制作動画の例（何本目か）／分析結果（数字3つ） -->
     <div class="pn" aria-hidden="true">
-      <div class="pn__box">
-        <p class="pn__tabs">
-          <span class="pn__tab pn__tab--video" data-go="video">制作動画の例</span>
-          <span class="pn__tab pn__tab--data" data-go="data">分析結果</span>
-        </p>
-        <div class="pn__body">
-          <ol class="pn__view pn__view--video">
-            {heroClips.map((c, i) => (
-              <li class="pn__clip" data-clip={i} style={`--i:${i}`}>
-                <span class="pn__no">{no(i)}</span>
-                <span class="pn__t">{c.title}</span>
-                <span class="pn__m">{c.meta}</span>
-                <span class="pn__bar"><i></i></span>
-              </li>
-            ))}
-          </ol>
-          <div class="pn__view pn__view--data">
-            {insights.map((m, i) => (
-              <div class="pn__kpi" style={`--i:${i}`}>
-                <span class="pn__k">{m.label}</span>
-                <span class="pn__v">{m.prefix}<b data-n={m.value}>{num(m.value)}</b>{m.unit}</span>
-                {m.delta && <span class="pn__d"><b>+{num(m.delta)}%</b>前の期間比</span>}
-              </div>
-            ))}
-            <p class="pn__foot" style={`--i:${insights.length}`}>
-              <span>Instagramインサイト</span>
-              {has('insightsPeriod') && <span>{pending.insightsPeriod}</span>}
-            </p>
-          </div>
+      <div class="pn__body">
+        <div class="pn__view pn__view--video">
+          <p class="pn__label" style="--i:0">制作動画の例</p>
+          <p class="pn__count" style="--i:1"><b data-no>01</b><span>/ {no(total)}</span></p>
+          <p class="pn__segs" style="--i:2">{Array.from({ length: total }, () => <i><b data-seg></b></i>)}</p>
+        </div>
+        <div class="pn__view pn__view--data">
+          <p class="pn__label" style="--i:0">分析結果</p>
+          {insights.map((m, i) => (
+            <div class="pn__kpi" style={`--i:${i + 1}`}>
+              <span class="pn__k">{m.label}{m.delta && <b>+{num(m.delta)}%</b>}</span>
+              <span class="pn__v">{m.prefix}<b data-n={m.value}>{num(m.value)}</b>{m.unit}</span>
+            </div>
+          ))}
         </div>
       </div>
     </div>

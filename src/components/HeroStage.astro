@@ -1,18 +1,18 @@
 ---
 /* トップのファーストビュー右側（スマホでは上側）の演出。
    右に立体のiPhone、左に最小限の説明を置く。
-   iPhoneの画面は「制作動画の例 → 分析結果（Instagramの分析画面）→ 制作動画の例 → 締めの画面（ロゴとコピー）」を繰り返す。
+   iPhoneの中の動画は1本だけ（制作動画4本をつないだもの）。2本流すごとに動画を止め、
+   その上に「分析結果（Instagramの分析画面）」「締めの画面（ロゴとコピー）」を順に重ねて見せる。
    左には、いま何を見せているか（何本目の動画か／分析の数字3つ／MKT & AI）だけを表示する。
-   ・分析画面と締めの画面は動画の下に敷いたままにし、動画を上で出したり消したりして切り替える
-     （切り替えの瞬間に新しく描くものが無いので、引っかからない）
    ・切り替えは src/scripts/main.js が行う（data-scene・data-view・is-on を書き換える）
+   ・重ねる画面は最初から用意してあり、切り替えで動くのは透明度だけ（途中で読み込みや差し替えをしない）
    ・data-scene が無いとき（動きを減らす設定、スクリプトが動かない環境）は、
      分析結果の画面と数字を並べた静止画として表示される
-   ・動画は src/data/site.js の heroReels、数字は insights（Instagramインサイトの実数）だけを使う */
-import { media, heroReels, insights, insightsNote, pending, has, v } from '../data/site.js';
+   ・動画は src/data/site.js の heroReel、数字は insights（Instagramインサイトの実数）だけを使う */
+import { media, heroReel, insights, insightsNote, pending, has, v } from '../data/site.js';
 
 const num = (n) => n.toLocaleString('en-US');
-const total = heroReels.items.length * heroReels.perReel;
+const total = heroReel.clips;
 const no = (n) => String(n).padStart(2, '0');
 /* 前の期間を1としたときの今回の大きさ。+574% なら 6.74倍なので、前の期間の棒は 1/6.74 */
 const prev = (delta) => Math.round((100 / (1 + delta / 100)) * 10) / 10;
@@ -39,7 +39,7 @@ const label = `制作動画の例（${total}本）と、Instagram運用の分析
   .map((i) => `${i.label} ${i.prefix}${num(i.value)}${i.unit}${i.delta ? `、直前の同じ長さの期間と比べて約${num(i.delta)}%増` : ''}`)
   .join('。')}。${has('insightsPeriod') ? `計測期間は${pending.insightsPeriod}。` : ''}`;
 ---
-<div class="stage" data-stage data-clip={heroReels.clipSeconds} data-per={heroReels.perReel} role="img" aria-label={label}>
+<div class="stage" data-stage data-clip={heroReel.clipSeconds} data-per={heroReel.pauseEvery} role="img" aria-label={label}>
     {!media.insightsShot && (
     <svg class="vh" aria-hidden="true" focusable="false">
       <defs>
@@ -83,27 +83,23 @@ const label = `制作動画の例（${total}本）と、Instagram運用の分析
           <i class="iph__btn iph__btn--p"></i>
           <div class="iph__face">
             <div class="iph__screen">
-              {heroReels.items.map((r, i) => (
-                <video
-                  class="iph__slide"
-                  data-reel={i}
-                  src={i === 0 ? r.src : undefined}
-                  poster={i === 0 ? r.poster : undefined}
-                  data-src={r.src}
-                  data-poster={r.poster}
-                  data-fallback={r.anim}
-                  muted
-                  playsinline
-                  preload="none"
-                  tabindex="-1"
-                ></video>
-              ))}
+              <video
+                class="iph__media"
+                data-reel
+                src={heroReel.src}
+                poster={heroReel.poster}
+                data-fallback={heroReel.anim}
+                muted
+                playsinline
+                preload="none"
+                tabindex="-1"
+              ></video>
               {media.insightsShot ? (
-              <div class="iph__slide iph__ui iph__ui--shot" data-slide="data">
+              <div class="iph__still iph__ui iph__ui--shot" data-still="data">
                 <img src={media.insightsShot} alt="" width="750" height="1629" decoding="async" />
               </div>
               ) : (
-              <div class="iph__slide iph__ui" data-slide="data">
+              <div class="iph__still iph__ui" data-still="data">
                 <p class="ui__bar"><span>インサイト</span></p>
                 <p class="ui__acct"><svg><use href="#hs-mark" /></svg><span>お客様のアカウント<small>Instagram</small></span></p>
                 <div class="ui__hero">
@@ -123,7 +119,7 @@ const label = `制作動画の例（${total}本）と、Instagram運用の分析
                 <p class="ui__foot">増加率は前の期間との比較</p>
               </div>
               )}
-              <div class="iph__slide iph__brand" data-slide="brand">
+              <div class="iph__still iph__brand" data-still="brand">
                 <img src={media.logo} alt="" width="1443" height="293" decoding="async" />
                 <i></i>
                 <p>本物の価値を、<br />世の中へ<span>。</span></p>

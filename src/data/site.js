@@ -238,16 +238,19 @@ export const stats = [
 export const statsNote =
   `お客様1件のInstagram運用の実績です。計測期間は${caseResult.period}。売上はお客様への聞き取りによります。`;
 
-/** トップのiPhone画面で流す、制作動画の例（音なし・9:16）。
-    短い動画を2本ずつつないだ動画が2つ（a, b）。動画から動画へめくる動きは、動画そのものに入っている。
+/** トップのiPhone画面で流す、制作動画の例（音なし・9:16・14.4秒）。
+    短い動画4本を1本につないである。動画から動画へめくる動きは、動画そのものに入っている。
     poster は1コマ目、anim は動画の自動再生が止められる端末（低電力モードなど）で使う「動く画像」。
-    clipSeconds は動画1本の長さ、perReel は1つの動画に入っている本数（左の「01 / 04」の表示に使う） */
-const reel = (n) => ({
-  src: `/media/reels/hero-reel-${n}.mp4`,
-  poster: `/media/reels/hero-reel-${n}.webp`,
-  anim: `/media/reels/hero-reel-${n}-anim.webp`,
-});
-export const heroReels = { clipSeconds: 3.6, perReel: 2, items: [reel('a'), reel('b')] };
+    clips は入っている本数、clipSeconds は1本の長さ、pauseEvery は何本ごとに止めて
+    分析結果・締めの画面をはさむか（左の「01 / 04」の表示にも使う） */
+export const heroReel = {
+  src: '/media/reels/hero-reel.mp4',
+  poster: '/media/reels/hero-reel.webp',
+  anim: '/media/reels/hero-reel-anim.webp',
+  clips: 4,
+  clipSeconds: 3.6,
+  pauseEvery: 2,
+};
 
 /** 事例のお客様のアカウントで、実際に投稿したリール動画（9:16） */
 export const caseReels = [

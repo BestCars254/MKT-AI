@@ -2675,6 +2675,25 @@ a.work:hover {
   letter-spacing: 0.02em;
 }
 
+/* 認知 → 信頼 → 成長 の3行 */
+.path {
+  display: grid;
+  gap: 0.35em;
+  margin-block: clamp(28px, 3.6vw, 40px);
+  padding-left: clamp(18px, 2.4vw, 28px);
+  border-left: 2px solid var(--accent);
+  font-family: var(--font-jp);
+  font-weight: 800;
+  font-feature-settings: 'palt' 1;
+  font-size: clamp(1.25rem, 2.6vw, 1.75rem);
+  line-height: 1.5;
+  letter-spacing: 0.02em;
+  word-break: auto-phrase;
+}
+.path span {
+  display: block;
+}
+
 /* ---------- 創業ストーリー ---------- */
 .story {
   border-top: 1px solid var(--accent);

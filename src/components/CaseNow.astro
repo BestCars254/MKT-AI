@@ -1,0 +1,23 @@
+---
+/* 事例のお客様のInstagramへのリンク（「現在のアカウントを見る」）。
+   src/data/site.js の pending.caseInstagram にアカウント名を入れると出る。null のあいだは何も出さない */
+import { pending } from '../data/site.js';
+const id = pending.caseInstagram;
+---
+{id && (
+  <a class="ignow" href={`https://www.instagram.com/${id}/`} target="_blank" rel="noopener">
+    <svg class="ignow__ig" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+      <rect x="3" y="3" width="18" height="18" rx="5.2" />
+      <circle cx="12" cy="12" r="4.1" />
+      <circle cx="17.3" cy="6.7" r="0.6" fill="currentColor" />
+    </svg>
+    <span class="ignow__t">
+      <b>現在のアカウントを見る</b>
+      <small>Instagram @{id}</small>
+    </span>
+    <svg class="ignow__out" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M5 11 11 5M6 5h5v5" />
+    </svg>
+    <span class="vh">（Instagramを新しいタブで開きます）</span>
+  </a>
+)}

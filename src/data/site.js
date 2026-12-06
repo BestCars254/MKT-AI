@@ -22,6 +22,7 @@ export const pending = {
   resultMethod: null,   // 例: 'メールでお送りします。'
   supportStart: '9月21日', // 事例の支援開始（2026年◯月◯日 の 月日）
   customerComment: null, // 事例のお客様からもらった言葉（作文しない）
+  caseInstagram: null,  // 事例のお客様のInstagram（@なし）。入れると、事例カードと事例ページに「現在のアカウントを見る」が出ます
   privacyDate: null,    // プライバシーポリシーの制定日
   insightsPeriod: '2026年9月21日〜12月3日', // トップの実績の計測期間
 };
@@ -38,6 +39,7 @@ const labels = {
   resultMethod: 'メールで送る／オンラインで説明する',
   supportStart: '◯月◯日',
   customerComment: 'お客様に一言もらって載せる',
+  caseInstagram: 'アカウント',
   privacyDate: '制定日',
   insightsPeriod: '計測期間',
 };
@@ -55,7 +57,7 @@ export const media = {
   ceoPortrait: '/media/ceo.webp',              // No.3 代表写真 4:5
   pageHero: {            // No.8 下層ページのヒーロー画像 16:9
     services: '/media/page-hero.webp',
-    works: '/media/page-hero.webp',
+    works: '/media/page-hero-works.webp',
     plans: '/media/page-hero.webp',
     company: '/media/page-hero.webp',
     faq: '/media/page-hero.webp',

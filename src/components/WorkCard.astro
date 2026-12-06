@@ -1,11 +1,13 @@
 ---
-/* 事例カード。写真は使わず、数字そのものを見せる */
+/* 事例カード。写真は使わず、数字そのものを見せる。
+   カード全体が「事例を見る」のリンクになっていて、「現在のアカウントを見る」だけは別のリンク */
 import Arrow from './Arrow.astro';
+import CaseNow from './CaseNow.astro';
 import { caseResult } from '../data/site.js';
 const { as: H = 'h3' } = Astro.props;
 const num = caseResult.times.replace('約', '').replace('倍', '');
 ---
-<a class="work reveal" href="/works/instagram/">
+<article class="work reveal">
   <div
     class="work__fig"
     role="img"
@@ -48,6 +50,9 @@ const num = caseResult.times.replace('約', '').replace('倍', '');
         <dd><small style="margin:0 3px 0 0">約</small>3<small>倍</small></dd>
       </div>
     </dl>
-    <span class="link">事例を見る<Arrow /></span>
+    <div class="work__links">
+      <a class="link work__main" href="/works/instagram/">事例を見る<Arrow /></a>
+      <CaseNow />
+    </div>
   </div>
-</a>
+</article>

@@ -5,6 +5,7 @@ import Stats from '../../components/Stats.astro';
 import Val from '../../components/Val.astro';
 import Arrow from '../../components/Arrow.astro';
 import Reel from '../../components/Reel.astro';
+import CaseNow from '../../components/CaseNow.astro';
 import { pending, has, v, caseReels, caseResult } from '../../data/site.js';
 ---
 <Base
@@ -81,6 +82,12 @@ import { pending, has, v, caseReels, caseResult } from '../../data/site.js';
           <p class="note">{caseResult.period}の実績</p>
         </div>
       </div>
+      {has('caseInstagram') && (
+        <div class="casenow reveal">
+          <p class="note">上の数字は、計測期間のものです。現在の状態は、Instagramのアカウントでご覧いただけます。</p>
+          <CaseNow />
+        </div>
+      )}
 
       <div style="margin-top:clamp(48px,7vw,88px)">
         <Stats />

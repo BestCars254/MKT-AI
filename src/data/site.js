@@ -22,7 +22,7 @@ export const pending = {
   resultMethod: null,   // 例: 'メールでお送りします。'
   supportStart: '9月21日', // 事例の支援開始（2026年◯月◯日 の 月日）
   customerComment: null, // 事例のお客様からもらった言葉（作文しない）
-  caseInstagram: null,  // 事例のお客様のInstagram（@なし）。入れると、事例カードと事例ページに「現在のアカウントを見る」が出ます
+  caseInstagram: 'ffpro_classic_9', // 事例のお客様のInstagram（@なし）。入れると、事例カードと事例ページに「現在のアカウントを見る」が出ます
   privacyDate: null,    // プライバシーポリシーの制定日
   insightsPeriod: '2026年9月21日〜12月3日', // トップの実績の計測期間
 };

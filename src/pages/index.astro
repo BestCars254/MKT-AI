@@ -19,6 +19,7 @@ const why = [
     key: 'スピード',
     sum: 'お客様のチャンスを逃さない実行力。',
     title: ['私たちの', '最大の強みは', 'スピードです。'],
+    show: 2, // 「くわしく読む」の前に見せる段落の数
     body: [
       'ビジネスにおいて、タイミングは非常に重要です。どれほど優れたアイデアでも、実行が遅ければ、その可能性を最大限に活かすことはできません。',
       '私たちは、迅速な返信、意思決定、制作、納品を徹底します。',
@@ -33,6 +34,7 @@ const why = [
     key: 'コミットメント',
     sum: 'お客様と視聴者、双方への徹底した理解。',
     title: ['お客様の想いと、', '視聴者の', '求めるものに', '向き合う。'],
+    show: 2, // 「くわしく読む」の前に見せる段落の数
     body: [
       '私たちは、お客様の商品・サービスと、その先にいる視聴者の双方に全力で向き合います。',
       '制作者のこだわりや自己満足だけでは、本当に価値のあるコンテンツは生まれません。一方で、視聴者の反応だけを追いかけていては、お客様が本来伝えたい価値を見失ってしまいます。',
@@ -47,6 +49,7 @@ const why = [
     key: '継続的な進化',
     sum: '過去の成功に甘えない改善力。',
     title: ['成功に依存しない。', '改善を止めない。'],
+    show: 3, // 「くわしく読む」の前に見せる段落の数
     body: [
       '一度成功した方法が、次も成功するとは限りません。',
       '視聴者の関心、SNSのアルゴリズム、時代のトレンドは常に変化しています。',
@@ -62,6 +65,7 @@ const why = [
     key: '人間の経験と感性',
     sum: 'AIだけでは捉えきれない価値の発掘。',
     title: ['AIにはない、', '人間の', '経験と感性。'],
+    show: 3, // 「くわしく読む」の前に見せる段落の数
     body: [
       'AIは膨大な知識を持ち、さまざまな情報を分析することができます。',
       'しかし、現場の空気を肌で感じることも、お客様が積み重ねてきた経験を自ら体験することもできません。',
@@ -74,10 +78,11 @@ const why = [
   },
 ];
 const forWhom = [
-  { name: 'アスリート・格闘家', text: '競技の実力を、ファンと仕事につなげたい方' },
-  { name: 'トレーナー・コーチ', text: '発信から、指導の申し込みを増やしたい方' },
-  { name: 'ジム・スタジオ', text: '体験や入会の問い合わせを増やしたい施設' },
-  { name: '飲食店・地域のお店', text: '「行ってみたい」と思われる発信をしたいお店' },
+  { name: ['認知を', '広げたい。'], text: '商品やサービスには自信があるが、まだ十分に知られていない。' },
+  { name: ['集客に', 'つなげたい。'], text: 'SNSを運用しているが、問い合わせや売上につながっていない。' },
+  { name: ['ブランド価値を', '高めたい。'], text: '競合との差別化を図り、自社ならではの魅力を伝えたい。' },
+  { name: ['本業に', '集中したい。'], text: 'SNSの必要性は感じているが、時間や人材が足りない。' },
+  { name: ['事業をさらに', '成長させたい。'], text: '現在の成功に満足せず、新たな市場や顧客を開拓したい。' },
 ];
 const flow = [
   { name: '無料SNS診断', text: 'いまのアカウントを拝見し、伸びしろをお伝えします。' },
@@ -249,14 +254,17 @@ const hasHeroMedia = Boolean(media.heroVideo || media.heroPoster);
             </header>
             <div class="why__main">
               <p class="why__sum"><b>{w.key}</b>{w.sum}</p>
+              <div class="why__body why__body--lede">
+                {w.body.slice(0, w.show).map((b) => <p>{b}</p>)}
+              </div>
               <details class="why__more">
                 <summary>
-                  <span class="why__open">くわしく読む</span>
+                  <span class="why__open">続きを読む</span>
                   <span class="why__close">閉じる</span>
                   <span class="cell__plus" aria-hidden="true"></span>
                 </summary>
                 <div class="why__body">
-                  {w.body.map((b) =>
+                  {w.body.slice(w.show).map((b) =>
                     typeof b === 'string' ? (
                       <p>{b}</p>
                     ) : (
@@ -298,22 +306,25 @@ const hasHeroMedia = Boolean(media.heroVideo || media.heroPoster);
     </div>
   </section>
 
-  <!-- 7. FOR -->
+  <!-- 7. WHO WE SUPPORT -->
   <section class="sec sec--light" aria-labelledby="for-h">
     <div class="wrap split split--narrow">
       <div class="split__sticky reveal">
-        <p class="eyebrow">FOR</p>
-        <h2 class="h-xl" id="for-h">こんな方の<br />SNSを、<br />伸ばして<br />います<span class="dot">。</span></h2>
+        <p class="eyebrow">WHO WE SUPPORT</p>
+        <h2 class="h-xl" id="for-h">こんな課題を、<br />抱えて<br />いませんか<span class="dot">。</span></h2>
       </div>
-      <ul class="rows">
-        {forWhom.map((f, i) => (
-          <li class="row reveal" style={`--d:${i * 0.06}s`}>
-            <span class="num">{String(i + 1).padStart(2, '0')}</span>
-            <h3 class="h-md">{f.name}</h3>
-            <p>{f.text}</p>
-          </li>
-        ))}
-      </ul>
+      <div>
+        <ul class="rows">
+          {forWhom.map((f, i) => (
+            <li class="row reveal" style={`--d:${i * 0.06}s`}>
+              <span class="num">{String(i + 1).padStart(2, '0')}</span>
+              <h3 class="h-md chunks">{f.name.map((t) => <span>{t}</span>)}</h3>
+              <p>{f.text}</p>
+            </li>
+          ))}
+        </ul>
+        <p class="rows__foot chunks reveal"><span>業種を問わず、</span><span>お客様の課題に</span><span>向き合い、</span><span>事業の成長を</span><span>支援します。</span></p>
+      </div>
     </div>
   </section>
 

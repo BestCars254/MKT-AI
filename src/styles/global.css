@@ -1340,6 +1340,22 @@ details.cell[open] .cell__plus::after {
     border-top: 1px solid var(--line);
   }
 }
+.why__body--lede {
+  margin-top: clamp(16px, 2vw, 22px);
+}
+/* 意味の切れ目でだけ改行させる（文節の自動改行がないブラウザ向け） */
+.chunks > span {
+  display: inline-block;
+}
+.rows__foot {
+  margin-top: clamp(24px, 3vw, 36px);
+  font-family: var(--font-jp);
+  font-weight: 700;
+  font-size: clamp(1rem, 1.7vw, 1.1875rem);
+  line-height: 1.9;
+  word-break: auto-phrase;
+  text-wrap: balance;
+}
 /* 本文は「くわしく読む」で開く */
 .why__more {
   margin-top: clamp(18px, 2.4vw, 26px);
@@ -1407,7 +1423,7 @@ details.cell[open] .cell__plus::after {
   line-height: 1.8;
   color: var(--txt-l);
 }
-.why__body p:last-child:not(.why__q) {
+.why__more .why__body p:last-child:not(.why__q) {
   font-family: var(--font-jp);
   font-weight: 700;
   color: var(--txt-l);
@@ -1427,7 +1443,7 @@ details.cell[open] .cell__plus::after {
 .why__card--lead .why__en,
 .why__card--lead .why__sum b,
 .why__card--lead .why__body .why__q,
-.why__card--lead .why__body p:last-child:not(.why__q) {
+.why__card--lead .why__more .why__body p:last-child:not(.why__q) {
   color: #fff;
 }
 .why__card--lead .why__body .why__q {

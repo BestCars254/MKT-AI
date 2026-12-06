@@ -10,22 +10,67 @@ import WorkCard from '../components/WorkCard.astro';
 import Approach from '../components/Approach.astro';
 import { services, servicesLead, servicesNote, faqs, media, cta, caseReels, otherReels } from '../data/site.js';
 
+/* 選ばれる4つの理由。本文の配列は、文字列＝段落、{ q: [...] }＝強調して見せる行 */
 const why = [
   {
     no: '01',
     lead: true,
-    title: 'いちばんの強みは、スピード。',
-    text: '企画から投稿までを同じチームで進め、AIの力で制作を速く回します。リール動画は、素材がそろってから1営業日で納品。毎月12〜20本を仕上げ、毎週の投稿を止めません。',
+    en: 'SPEED',
+    key: 'スピード',
+    sum: 'お客様のチャンスを逃さない実行力。',
+    title: '私たちの最大の強みはスピードです。',
+    body: [
+      'ビジネスにおいて、タイミングは非常に重要です。どれほど優れたアイデアでも、実行が遅ければ、その可能性を最大限に活かすことはできません。',
+      '私たちは、迅速な返信、意思決定、制作、納品を徹底します。',
+      'AIの特性を理解し、適材適所で活用することで、品質を維持しながら、実行までの時間を短縮します。',
+      'お客様の熱意が最も高まっている瞬間を逃さず、アイデアを形にする。',
+      'それが、私たちの考えるスピードの価値です。',
+    ],
   },
   {
     no: '02',
-    title: 'テンプレートで、量産しない。',
-    text: '現場に足を運び、その人・そのお店にしかない魅力を企画にします。',
+    en: 'COMMITMENT',
+    key: 'コミットメント',
+    sum: 'お客様と視聴者、双方への徹底した理解。',
+    title: 'お客様の想いと、視聴者の求めるものに向き合う。',
+    body: [
+      '私たちは、お客様の商品・サービスと、その先にいる視聴者の双方に全力で向き合います。',
+      '制作者のこだわりや自己満足だけでは、本当に価値のあるコンテンツは生まれません。一方で、視聴者の反応だけを追いかけていては、お客様が本来伝えたい価値を見失ってしまいます。',
+      { q: ['お客様は何を伝えたいのか。', '視聴者は何を知りたいのか。'] },
+      'その双方を深く理解し、最適な接点を見つけ、企画・撮影・編集に反映します。',
+      '私たちがつくるのは、自分たちが満足する作品ではなく、お客様と視聴者の双方に価値を届けるコンテンツです。',
+    ],
   },
   {
     no: '03',
-    title: '数字で、振り返る。',
-    text: '再生数、保存数、フォロワー、問い合わせ。毎月の数字を一緒に見て、次の一手を決めます。',
+    en: 'EVOLUTION',
+    key: '継続的な進化',
+    sum: '過去の成功に甘えない改善力。',
+    title: '成功に依存しない。改善を止めない。',
+    body: [
+      '一度成功した方法が、次も成功するとは限りません。',
+      '視聴者の関心、SNSのアルゴリズム、時代のトレンドは常に変化しています。',
+      '私たち自身、SNSの急成長と、約7ヶ月間にわたる停滞の両方を経験してきました。その停滞を乗り越えた経験があるからこそ、過去の成功に固執せず、変化に対応することの重要性を理解しています。',
+      '再生数、視聴維持率、離脱ポイント、保存数、シェア数、問い合わせ数など、データを通じて成果と課題を分析します。',
+      { q: ['何が成功したのか。', 'なぜ伸び悩んでいるのか。', '次に何を変えるべきなのか。'] },
+      '仮説・実行・検証・改善を繰り返し、常により良い成果を追求します。',
+    ],
+  },
+  {
+    no: '04',
+    en: 'HUMAN EXPERIENCE',
+    key: '人間の経験と感性',
+    sum: 'AIだけでは捉えきれない価値の発掘。',
+    title: 'AIにはない、人間の経験と感性。',
+    body: [
+      'AIは膨大な知識を持ち、さまざまな情報を分析することができます。',
+      'しかし、現場の空気を肌で感じることも、お客様が積み重ねてきた経験を自ら体験することもできません。',
+      'だからこそ、私たちは現場に足を運びます。',
+      '経営者の想い、スタッフの情熱、長年培われてきた技術、商品やサービスが生まれた背景。',
+      '自分たちの目で見て、耳で聞き、その企業にしかない魅力を理解する。そして、その価値を視聴者に伝わる形にして届けます。',
+      { q: ['AIにできることは、AIを最大限に活用する。', '人間にしかできないことには、人間が全力で向き合う。'] },
+      'それが、MKT & AIです。',
+    ],
   },
 ];
 const forWhom = [
@@ -193,17 +238,33 @@ const hasHeroMedia = Boolean(media.heroVideo || media.heroPoster);
     <div class="wrap">
       <div class="sh reveal">
         <p class="eyebrow">WHY MKT &amp; AI</p>
-        <h2 class="h-xl" id="why-h">選ばれる、3つの理由<span class="dot">。</span></h2>
+        <h2 class="h-xl" id="why-h">選ばれる、4つの理由<span class="dot">。</span></h2>
       </div>
       <div class="why">
-        {why.map((w, i) => (
-          <article class:list={['why__card', 'reveal', w.lead && 'why__card--lead']} style={`--d:${i * 0.1}s`}>
-            <span class="why__no" aria-hidden="true">{w.no}</span>
-            <h3 class="h-md">{w.title}</h3>
-            <p>{w.text}</p>
+        {why.map((w) => (
+          <article class:list={['why__card', 'reveal', w.lead && 'why__card--lead']}>
+            <header class="why__head">
+              <p class="why__label"><span class="why__no" aria-hidden="true">{w.no}</span><span class="why__en">{w.en}</span></p>
+              <h3 class="why__title">{w.title}</h3>
+              <p class="why__sum"><b>{w.key}</b>{w.sum}</p>
+            </header>
+            <div class="why__body">
+              {w.body.map((b) =>
+                typeof b === 'string' ? (
+                  <p>{b}</p>
+                ) : (
+                  <p class="why__q">{b.q.map((line) => <span>{line}</span>)}</p>
+                )
+              )}
+            </div>
           </article>
         ))}
       </div>
+      <div class="why__end reveal">
+        <p class="why__claim">テクノロジーを使いこなし、<br />人間にしかできないことを極める<span class="dot">。</span></p>
+        <p class="why__by">MKT &amp; AI</p>
+      </div>
+      <p class="note reveal" style="margin-top:28px">分析・改善の具体的な対応範囲は、ご契約のプランによって異なります。</p>
     </div>
   </section>
 

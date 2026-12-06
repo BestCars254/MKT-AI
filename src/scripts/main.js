@@ -207,6 +207,8 @@ if (window.matchMedia('(max-width: 899px)').matches) {
 const stage = $('[data-stage]');
 if (stage && stage.dataset.scene) {
   let media = $('[data-reel]', stage);
+  const screen = media.parentNode;
+  const SRC = { video: media.getAttribute('src'), poster: media.poster, loop: media.dataset.loop, anim: media.dataset.fallback };
   const stills = Object.fromEntries($$('[data-still]', stage).map((el) => [el.dataset.still, el]));
   const nums = $$('[data-n]', stage);
   const noEl = $('[data-no]', stage);
@@ -284,12 +286,76 @@ if (stage && stage.dataset.scene) {
       img.src = src;
       return img;
     };
-    media = old.dataset.loop ? make(old.dataset.loop, old.dataset.fallback) : make(old.dataset.fallback);
+    media = SRC.loop ? make(SRC.loop, SRC.anim) : make(SRC.anim);
     old.replaceWith(media);
     old.removeAttribute('src');
     old.load(); // 読み込みかけの動画を止める
     stage.classList.add('is-img');
     if (view === 'video') hold(PART * 1000, toStill);
+  };
+  /* 代わりの表示になっているとき、動画をもう一度試す（低電力モードを切って戻ってきたとき、iPhoneを押したとき）。
+     再生できたら、動画に戻す。できなければ、そのまま */
+  let trying = false;
+  const tryVideo = () => {
+    if (!blocked || trying || !SRC.video) return;
+    trying = true;
+    const v = document.createElement('video');
+    v.className = media.className;
+    v.muted = true;
+    v.defaultMuted = true;
+    v.playsInline = true;
+    v.setAttribute('muted', '');
+    v.setAttribute('playsinline', '');
+    v.tabIndex = -1;
+    v.dataset.reel = '';
+    v.dataset.loop = SRC.loop || '';
+    v.dataset.fallback = SRC.anim || '';
+    if (SRC.poster) v.poster = SRC.poster;
+    v.preload = 'auto';
+    v.style.visibility = 'hidden';
+    v.src = SRC.video;
+    const drop = () => {
+      trying = false;
+      v.removeAttribute('src');
+      v.load();
+      v.remove();
+    };
+    const timeout = setTimeout(drop, 6000);
+    screen.insertBefore(v, media);
+    try {
+      v.currentTime = part * PART;
+    } catch {}
+    const done = v.play();
+    if (!done) return clearTimeout(timeout), drop();
+    done
+      .then(() => {
+        clearTimeout(timeout);
+        if (!trying) return;
+        trying = false;
+        const old = media;
+        media = v;
+        v.style.visibility = '';
+        old.onerror = null;
+        old.remove();
+        old.removeAttribute('src');
+        blocked = false;
+        checked = true;
+        stage.classList.remove('is-img');
+        if (view === 'video' && active()) {
+          clearTimeout(timer);
+          loop();
+        } else v.pause();
+      })
+      .catch(() => {
+        clearTimeout(timeout);
+        if (trying) drop();
+      });
+  };
+  /* アプリから戻ってきたとき、画面の中身を描き直させる（Safari が描画を落としたままにすることがある） */
+  const repaint = () => {
+    screen.style.display = 'none';
+    void screen.offsetHeight;
+    screen.style.display = '';
   };
 
   /* 何本目かの数字と、進み具合の線。動画の再生位置から計算するので、動画とずれない */
@@ -393,9 +459,16 @@ if (stage && stage.dataset.scene) {
     stage.dataset.scene = '2';
     setTimeout(() => (stage.dataset.scene = '3'), 1700);
   };
+  let wasHidden = false;
   const sync = () => {
+    const back = wasHidden && !document.hidden; // ほかのアプリやタブから戻ってきた
+    wasHidden = document.hidden;
     stage.classList.toggle('is-paused', !active());
     clearTimeout(timer);
+    if (back && view) {
+      repaint();
+      tryVideo();
+    }
     if (!active()) {
       cancelAnimationFrame(raf);
       if (isVideo()) media.pause();
@@ -410,6 +483,7 @@ if (stage && stage.dataset.scene) {
   /* iPhoneを押すと、次の画面に切り替える */
   stage.addEventListener('click', (e) => {
     if (!view || !e.target.closest('.iph')) return;
+    tryVideo(); // 押した操作のなかでなら、低電力モードでも動画を再生できる
     if (view === 'video') toStill();
     else play(true);
   });
@@ -466,5 +540,11 @@ if (stage && stage.dataset.scene) {
     sync();
   }).observe(stage);
   document.addEventListener('visibilitychange', sync);
+  /* 「戻る」で前の表示がそのまま復元されたときも、描き直す */
+  addEventListener('pageshow', (e) => {
+    if (!e.persisted || !view) return;
+    repaint();
+    tryVideo();
+  });
   sync();
 }

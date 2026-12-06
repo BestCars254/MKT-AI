@@ -1022,7 +1022,7 @@ body.is-locked .hdr {
   height: 100%;
   border-radius: calc(var(--r) - var(--bz));
   overflow: hidden;
-  clip-path: inset(0 round calc(var(--r) - var(--bz)));
+  isolation: isolate;
   background: #05071a;
   font-size: calc(var(--pw) * 0.043);
 }
@@ -1035,6 +1035,10 @@ body.is-locked .hdr {
   inset: 0;
   width: 100%;
   height: 100%;
+  /* 角の丸みは中身それぞれにも持たせる（画面全体を clip-path で切り抜くと、
+     iPhone の Safari でアプリから戻ったときに画面ごと消えることがある） */
+  border-radius: inherit;
+  overflow: hidden;
 }
 .iph__media {
   z-index: 1;
@@ -1042,7 +1046,6 @@ body.is-locked .hdr {
 }
 .iph__still {
   z-index: 2;
-  will-change: opacity;
 }
 .stage[data-scene] .iph__still {
   opacity: 0;
@@ -1105,6 +1108,7 @@ body.is-locked .hdr {
   position: absolute;
   z-index: 4;
   inset: 0;
+  border-radius: inherit;
   background: linear-gradient(115deg, rgba(255, 255, 255, 0.15) 0%, rgba(255, 255, 255, 0) 26%, rgba(255, 255, 255, 0) 72%, rgba(172, 117, 255, 0.1) 100%);
   pointer-events: none;
 }

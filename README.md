@@ -43,7 +43,8 @@ Node.js は 22 以上が必要です。
 - 代表写真：`public/media/ceo.webp`
 - 事例はお客様の名前や写真を出さず、数字で見せています（`src/data/site.js` の `caseResult`）。創業ストーリーの数字と同じにそろえてください
 - 動画：`public/media/reels/`（縦 720×1280 に軽量化した mp4 と、表紙の webp）。事例ページに出す動画は `caseReels`、そのほかの動画は `otherReels`
-- トップのiPhone画面で流れる動画（制作動画の例）：`public/media/reels/hero-reel.mp4`（音なし・14.4秒。短い動画4本を1本につなぎ、めくる動きも動画の中に入れてある）、その1コマ目 `hero-reel.webp`、動画が自動再生できない端末用の動く画像 `hero-reel-anim.webp`。設定は `src/data/site.js` の `heroReel`
+- トップのiPhone画面で流れる動画（制作動画の例）：`public/media/reels/hero-reel.mp4`（音なし・14.4秒。短い動画4本を1本につなぎ、めくる動きも動画の中に入れてある）、その1コマ目 `hero-reel.webp`、動画が自動再生できない端末用の代わりの表示 `hero-reel-loop.mp4`（Safari用の繰り返し動画）と `hero-reel-anim.webp`（動く画像）。設定は `src/data/site.js` の `heroReel`
+- トップの演出の動作確認：アドレスの末尾に `#check` を付けて開くと、再生の方式（video / img-loop / img-anim）と1秒あたりのコマ数が画面の上に出る
 - トップのiPhone画面に出すInstagramの分析画面（実物）：`public/media/insights.webp`
 - トップのiPhoneの左（分析結果）に出る数字：`src/data/site.js` の `insights`（Instagramインサイトの実数）。計測期間は `pending.insightsPeriod`
 

@@ -259,27 +259,45 @@ if (stage && stage.dataset.scene) {
   /* 重ねる画面の画像は、出番の前に展開しておく */
   $$('[data-still] img', stage).forEach((img) => img.decode?.().catch(() => {}));
 
-  /* 動画の自動再生が止められる端末（iPhoneの低電力モードなど）では、同じ内容の「動く画像」に一度だけ差し替える。
-     画像は流しっぱなしにし、何本目かの表示は出さない（.is-img） */
+  /* 動画の自動再生が止められる端末（iPhoneの低電力モードなど）では、代わりの表示に一度だけ差し替える。
+     まず、繰り返し用の動画を「画像」として置く（Safari はこれを動画と同じ滑らかさで自動再生する）。
+     それが使えないブラウザでは「動く画像」にする。
+     どちらも流しっぱなしにし、何本目かの表示は出さない（.is-img） */
   const useImage = () => {
     if (!isVideo()) return;
     blocked = true;
     cancelAnimationFrame(raf);
-    const img = new Image();
-    img.className = media.className;
-    img.alt = '';
-    img.decoding = 'async';
-    img.dataset.reel = '';
-    img.src = media.dataset.fallback;
-    media.replaceWith(img);
-    media = img;
+    const old = media;
+    const make = (src, next) => {
+      const img = new Image();
+      img.className = old.className;
+      img.alt = '';
+      img.decoding = 'async';
+      img.dataset.reel = src.endsWith('.mp4') ? 'loop' : 'anim';
+      if (next) {
+        img.onerror = () => {
+          const el = make(next);
+          img.replaceWith(el);
+          media = el;
+        };
+      }
+      img.src = src;
+      return img;
+    };
+    media = old.dataset.loop ? make(old.dataset.loop, old.dataset.fallback) : make(old.dataset.fallback);
+    old.replaceWith(media);
+    old.removeAttribute('src');
+    old.load(); // 読み込みかけの動画を止める
     stage.classList.add('is-img');
     if (view === 'video') hold(PART * 1000, toStill);
   };
 
   /* 何本目かの数字と、進み具合の線。動画の再生位置から計算するので、動画とずれない */
   let lastNo = '';
-  const paint = (t) => {
+  let painted = 0;
+  const paint = (t, now) => {
+    if (now - painted < 66) return;
+    painted = now;
     const n = Math.min(segs.length - 1, Math.max(0, Math.floor((t - 0.25) / CLIP)));
     const no = String(n + 1).padStart(2, '0');
     if (no !== lastNo) noEl.textContent = lastNo = no;
@@ -292,10 +310,10 @@ if (stage && stage.dataset.scene) {
     cancelAnimationFrame(raf);
     if (!isVideo()) return;
     const end = (part + 1) * PART;
-    const step = () => {
+    const step = (now) => {
       if (view !== 'video' || !active() || !isVideo()) return;
       const t = media.currentTime;
-      paint(t);
+      paint(t, now);
       if (t >= end - 0.05 || media.ended) return toStill();
       raf = requestAnimationFrame(step);
     };
@@ -414,6 +432,33 @@ if (stage && stage.dataset.scene) {
       stage.style.setProperty('--mx', 0);
       stage.style.setProperty('--my', 0);
     });
+  }
+
+  /* 確認用：アドレスの末尾に #check を付けて開くと、再生の方式とコマ数を画面の上に出す */
+  if (location.hash === '#check') {
+    const box = document.createElement('p');
+    box.style.cssText = 'position:fixed;z-index:999;left:8px;top:80px;margin:0;padding:6px 8px;font:12px/1.5 monospace;color:#fff;background:rgba(0,0,0,.8);border-radius:6px;white-space:pre;pointer-events:none';
+    document.body.append(box);
+    let frames = 0;
+    let slow = 0;
+    let prev = performance.now();
+    let mark = prev;
+    let fps = 0;
+    const tick = (now) => {
+      frames += 1;
+      if (now - prev > 50) slow += 1;
+      prev = now;
+      if (now - mark >= 1000) {
+        fps = Math.round((frames * 1000) / (now - mark));
+        frames = 0;
+        mark = now;
+        const mode = isVideo() ? 'video' : `img-${media.dataset.reel}`;
+        const t = isVideo() ? media.currentTime.toFixed(1) : '-';
+        box.textContent = `mode ${mode}  view ${view}\nfps ${fps}  slow ${slow}  t ${t}\n${innerWidth}x${innerHeight} @${devicePixelRatio}`;
+      }
+      requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
   }
 
   new IntersectionObserver(([e]) => {

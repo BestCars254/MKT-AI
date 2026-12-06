@@ -240,12 +240,16 @@ export const statsNote =
 
 /** トップのiPhone画面で流す、制作動画の例（音なし・9:16・14.4秒）。
     短い動画4本を1本につないである。動画から動画へめくる動きは、動画そのものに入っている。
-    poster は1コマ目、anim は動画の自動再生が止められる端末（低電力モードなど）で使う「動く画像」。
+    poster は1コマ目。
+    loop と anim は、動画の自動再生が止められる端末（iPhoneの低電力モードなど）で使う代わりの表示。
+    loop は繰り返し用の動画（すべての変わり目にめくる動き入り）で、Safari では画像として置くと自動で再生される。
+    それが使えないブラウザでは anim（動く画像）を使う。
     clips は入っている本数、clipSeconds は1本の長さ、pauseEvery は何本ごとに止めて
     分析結果・締めの画面をはさむか（左の「01 / 04」の表示にも使う） */
 export const heroReel = {
   src: '/media/reels/hero-reel.mp4',
   poster: '/media/reels/hero-reel.webp',
+  loop: '/media/reels/hero-reel-loop.mp4',
   anim: '/media/reels/hero-reel-anim.webp',
   clips: 4,
   clipSeconds: 3.6,

@@ -776,8 +776,7 @@ body.is-locked .hdr {
   right: -8%;
   top: -12%;
   border-radius: 50%;
-  background: radial-gradient(closest-side, rgba(118, 87, 246, 0.46), rgba(118, 87, 246, 0) 70%);
-  filter: blur(20px);
+  background: radial-gradient(closest-side, rgba(118, 87, 246, 0.42), rgba(118, 87, 246, 0.16) 45%, rgba(118, 87, 246, 0) 72%);
   animation: drift 16s ease-in-out infinite alternate;
 }
 .backdrop__glow--b {
@@ -1368,6 +1367,7 @@ body.is-locked .hdr {
   background: var(--grad);
   transform: scaleX(0);
   transform-origin: 0 50%;
+  transition: transform 0.1s linear;
 }
 /* 分析結果：数字3つだけ */
 .pn__kpi {
@@ -1426,7 +1426,16 @@ body.is-locked .hdr {
   transform: translate3d(26%, 14%, -340px) rotateY(-64deg) rotateX(14deg);
   transition-duration: 0.01s;
 }
-/* 動画の代わりに「動く画像」を流しているときは、何本目かの表示を出さない */
+/* スマホでは、同時に動かすものを減らす（光の粒を半分に、iPhoneの厚みの重ねを少なく） */
+@media (max-width: 767px) {
+  .spark:nth-child(n + 6) {
+    display: none;
+  }
+  .iph__edge:nth-child(even) {
+    display: none;
+  }
+}
+/* 動画の代わりの表示を流しているときは、何本目かの表示を出さない */
 .stage.is-img .pn__count,
 .stage.is-img .pn__segs {
   display: none;

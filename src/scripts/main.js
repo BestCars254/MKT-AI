@@ -219,6 +219,7 @@ if (stage && stage.dataset.scene) {
   const PARTS = Math.max(1, Math.round(segs.length / PER));
   const ORDER = ['data', 'brand']; // 動画のあとに重ねる画面（順番に）
   const HOLD = { data: 7000, brand: 5200 }; // それぞれを見せる時間（ミリ秒）
+  const INTRO = 4300; // 最初に、ロゴとコピーの画面を見せる時間（iPhoneが入ってくる時間を含む）
   let part = 0; // いま流している（次に流す）区切り
   let view = '';
   let seq = 0;
@@ -394,6 +395,7 @@ if (stage && stage.dataset.scene) {
   const reveal = (id) => {
     if (id !== seq) return;
     seq += 1;
+    stage.classList.remove('is-intro');
     setView('video');
     if (isVideo()) loop();
     else hold(PART * 1000, toStill);
@@ -454,10 +456,32 @@ if (stage && stage.dataset.scene) {
     if (name === 'data' && !blocked) count();
     hold(HOLD[name], () => play(true));
   };
+  /* 最初の画面を見せているあいだに、動画の再生を一度始めて止めておく。
+     すぐ流し始められるようにするためで、再生できない端末もここで分かる */
+  const prime = () => {
+    if (!isVideo()) return;
+    const el = media;
+    const id = seq;
+    el.play()
+      ?.then(() => {
+        if (seq !== id || media !== el) return;
+        el.pause();
+        try {
+          el.currentTime = 0;
+        } catch {}
+      })
+      .catch((err) => {
+        if (err?.name === 'NotAllowedError' && media === el) useImage();
+      });
+  };
+  /* 始まり：iPhoneが入ってきて、まずロゴとコピーの画面を見せる。そのあと制作動画へ */
   const enter = () => {
-    play(false);
+    stage.classList.add('is-intro');
+    setView('brand');
+    prime();
     stage.dataset.scene = '2';
     setTimeout(() => (stage.dataset.scene = '3'), 1700);
+    hold(INTRO, () => play(true));
   };
   let wasHidden = false;
   const sync = () => {
@@ -506,33 +530,6 @@ if (stage && stage.dataset.scene) {
       stage.style.setProperty('--mx', 0);
       stage.style.setProperty('--my', 0);
     });
-  }
-
-  /* 確認用：アドレスの末尾に #check を付けて開くと、再生の方式とコマ数を画面の上に出す */
-  if (location.hash === '#check') {
-    const box = document.createElement('p');
-    box.style.cssText = 'position:fixed;z-index:999;left:8px;top:80px;margin:0;padding:6px 8px;font:12px/1.5 monospace;color:#fff;background:rgba(0,0,0,.8);border-radius:6px;white-space:pre;pointer-events:none';
-    document.body.append(box);
-    let frames = 0;
-    let slow = 0;
-    let prev = performance.now();
-    let mark = prev;
-    let fps = 0;
-    const tick = (now) => {
-      frames += 1;
-      if (now - prev > 50) slow += 1;
-      prev = now;
-      if (now - mark >= 1000) {
-        fps = Math.round((frames * 1000) / (now - mark));
-        frames = 0;
-        mark = now;
-        const mode = isVideo() ? 'video' : `img-${media.dataset.reel}`;
-        const t = isVideo() ? media.currentTime.toFixed(1) : '-';
-        box.textContent = `mode ${mode}  view ${view}\nfps ${fps}  slow ${slow}  t ${t}\n${innerWidth}x${innerHeight} @${devicePixelRatio}`;
-      }
-      requestAnimationFrame(tick);
-    };
-    requestAnimationFrame(tick);
   }
 
   new IntersectionObserver(([e]) => {

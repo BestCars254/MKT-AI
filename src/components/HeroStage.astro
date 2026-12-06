@@ -123,7 +123,7 @@ const label = `制作動画の例（${total}本）と、Instagram運用の分析
               <div class="iph__still iph__brand" data-still="brand">
                 <img src={media.logo} alt="" width="1443" height="293" decoding="async" />
                 <i></i>
-                <p>本物の価値を、<br />世の中へ<span>。</span></p>
+                <p><span><b>本物の価値を、</b></span><span><b>世の中へ<em>。</em></b></span></p>
               </div>
               <span class="iph__island"></span>
               <span class="iph__glare"></span>
@@ -163,7 +163,7 @@ const label = `制作動画の例（${total}本）と、Instagram運用の分析
       var s = document.currentScript.previousElementSibling;
       if (!s || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
       s.setAttribute('data-scene', '1');
-      s.setAttribute('data-view', 'video');
+      s.setAttribute('data-view', 'brand');
       setTimeout(function () {
         if (s.getAttribute('data-scene') !== '1') return;
         s.removeAttribute('data-scene');

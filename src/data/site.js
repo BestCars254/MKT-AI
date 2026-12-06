@@ -54,11 +54,11 @@ export const media = {
   insightsShot: '/media/insights.webp',            // iPhone画面に出すInstagramの分析画面（実物）。null にすると数字からつくった画面になる
   ceoPortrait: '/media/ceo.webp',              // No.3 代表写真 4:5
   pageHero: {            // No.8 下層ページのヒーロー画像 16:9
-    services: null,
-    works: null,
-    plans: null,
-    company: null,
-    faq: null,
+    services: '/media/page-hero.webp',
+    works: '/media/page-hero.webp',
+    plans: '/media/page-hero.webp',
+    company: '/media/page-hero.webp',
+    faq: '/media/page-hero.webp',
   },
   companySub: [null, null, null], // No.9 会社概要の補助写真 3:2
 };
@@ -71,7 +71,7 @@ export const brand = {
   operatorEn: 'MARKATO Inc.',
   address: '静岡県浜松市中央区半田山6丁目3-21-3',
   ceo: 'イワザキ デ ソウザ レオナルド',
-  ceoSign: 'イワサキ レオナルド', // 代表メッセージの署名
+  ceoSign: 'イワザキ レオナルド', // 代表メッセージの署名
   capital: '300万円',
   invoiceNo: 'T7080401027784',
   description:

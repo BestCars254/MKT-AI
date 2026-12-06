@@ -3093,6 +3093,7 @@ a.work:hover {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: 50% 66%;
 }
 .phero__bg.has-media::after {
   content: '';
@@ -3698,46 +3699,81 @@ a.work:hover {
   color: var(--txt-l);
   letter-spacing: 0.06em;
 }
-.namemark {
+/* 会社概要：名前に込めた想い（MARKATO と MKT & AI の2つを並べる） */
+.origin {
   display: grid;
-  gap: 0;
+  gap: clamp(44px, 7vw, 64px);
+  margin-top: clamp(36px, 5vw, 64px);
+}
+@media (min-width: 900px) {
+  .origin {
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(48px, 6vw, 96px);
+    align-items: start;
+  }
+}
+.origin__item {
+  padding-top: clamp(22px, 3vw, 32px);
+  border-top: 1px solid var(--line);
+}
+.origin__mark {
+  font-family: var(--font-sans);
+  font-size: clamp(1.25rem, 2.4vw, 1.5rem);
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  line-height: 1.2;
+  color: var(--signal);
+}
+.origin__mark em {
+  font-style: normal;
+  color: #fff;
+}
+.origin__item h3 {
+  margin-top: 14px;
+}
+.origin__item .body {
+  margin-top: 26px;
+}
+.origin__pair {
+  display: grid;
+  margin-top: 28px;
   border: 1px solid var(--line);
   border-radius: var(--radius);
   overflow: hidden;
 }
-.namemark > div {
-  padding: clamp(20px, 3vw, 30px);
+.origin__pair p {
+  padding: clamp(18px, 2.6vw, 24px) clamp(20px, 3vw, 28px);
+  font-family: var(--font-jp);
+  font-size: clamp(1.0625rem, 1.9vw, 1.25rem);
+  font-weight: 700;
+  line-height: 1.6;
+}
+.origin__pair p + p {
   border-top: 1px solid var(--line);
 }
-.namemark > div:first-child {
-  border-top: 0;
+.origin__pair span {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--muted);
 }
-.namemark dt {
-  font-family: var(--font-sans);
-  font-weight: 800;
-  font-size: clamp(1.75rem, 4vw, 2.6rem);
-  letter-spacing: -0.02em;
-  line-height: 1.1;
-}
-.namemark dt em {
-  font-style: normal;
-  color: var(--signal);
-}
-.namemark dd {
-  margin-top: 10px;
+.origin__sign {
+  margin-top: clamp(40px, 6vw, 64px);
+  padding-top: 22px;
+  border-top: 1px solid var(--line);
+  font-family: var(--font-jp);
   font-size: 0.875rem;
   line-height: 1.8;
   color: var(--muted);
 }
-.namemark dd b {
-  color: var(--txt-d);
-  font-family: var(--font-sans);
-  letter-spacing: 0.04em;
-}
-.namemark dd b i {
-  font-style: normal;
-  color: var(--signal);
-  font-weight: 800;
+.origin__sign b {
+  display: block;
+  margin-top: 2px;
+  font-size: 1.125rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #fff;
 }
 .gallery {
   display: grid;

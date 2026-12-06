@@ -47,7 +47,7 @@ Node.js は 22 以上が必要です。
 - トップのiPhone画面に出すInstagramの分析画面（実物）：`public/media/insights.webp`
 - トップのiPhoneの左（分析結果）に出る数字：`src/data/site.js` の `insights`（Instagramインサイトの実数）。計測期間は `pending.insightsPeriod`
 
-まだ届いていない素材：No.1・No.2（トップのヒーロー動画 16:9）、No.8（下層ページのヒーロー画像）、No.9（撮影風景）
+まだ届いていない素材：No.1・No.2（トップのヒーロー動画 16:9）、No.9（撮影風景）
 
 ## ロゴと色
 

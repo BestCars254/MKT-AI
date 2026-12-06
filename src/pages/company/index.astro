@@ -31,26 +31,45 @@ const clientRows = [
     note="PHOTO No.8 ／ 16:9 ／ 素材待ち"
   />
 
-  <!-- NAME -->
-  <section class="sec sec--dark" aria-labelledby="name-h">
-    <div class="wrap split split--even">
+  <!-- NAME & ORIGIN -->
+  <section class="sec sec--dark" id="name" aria-labelledby="name-h">
+    <div class="wrap">
       <div class="reveal">
-        <p class="eyebrow">NAME</p>
-        <h2 class="h-xl" id="name-h">MKT &amp; AI という<br />名前について<span class="dot">。</span></h2>
-        <div class="body body--lg muted" style="margin-top:28px">
-          <p>MKTは、運営会社の「MarKaTo（マルカト）」と、仕事である「MarKeTing（マーケティング）」の頭文字です。AIは、私たちのスピードを支える力。人の企画力とAIのスピードを組み合わせる、という意味を込めています。</p>
-        </div>
+        <p class="eyebrow" style="margin-bottom:20px">NAME &amp; ORIGIN</p>
+        <h2 class="h-xl" id="name-h">名前に込めた想い<span class="dot">。</span></h2>
       </div>
-      <dl class="namemark reveal" style="--d:.12s">
-        <div>
-          <dt>MKT</dt>
-          <dd><b><i>M</i>ar<i>K</i>a<i>T</i>o</b>　運営会社のマルカト<br /><b><i>M</i>ar<i>K</i>e<i>T</i>ing</b>　仕事であるマーケティング</dd>
-        </div>
-        <div>
-          <dt><em>&amp;</em> AI</dt>
-          <dd>スピードを支える力。人の企画力と、AIのスピードを組み合わせる。</dd>
-        </div>
-      </dl>
+      <div class="origin">
+        <article class="origin__item reveal">
+          <p class="origin__mark">MARKATO</p>
+          <h3 class="h-md">父への敬意と、<br />私たちのルーツ<span class="dot">。</span></h3>
+          <div class="body body--lg muted">
+            <p>マルカトという社名は、私の父の名字に由来しています。</p>
+            <p>私たち兄弟は、日本での生活を考慮し、母方の名字である「イワザキ」を名乗っています。</p>
+            <p>父の名字を受け継いではいませんが、父への敬意と、自分たちのルーツを大切にしたいという想いから、会社の名前に「MARKATO」を選びました。</p>
+            <p>自分自身の挑戦と、これから築いていく未来に、父の名前を刻みたい。</p>
+            <p>それが、株式会社マルカトの原点です。</p>
+          </div>
+        </article>
+        <article class="origin__item reveal" style="--d:.12s">
+          <p class="origin__mark">MKT <em>&amp;</em> AI</p>
+          <h3 class="h-md">人間の力と、<br />テクノロジーの可能性<span class="dot">。</span></h3>
+          <div class="body body--lg muted">
+            <p>MKTは、運営会社である「MarKaTo（マルカト）」と、私たちの事業の軸である「MarKeTing（マーケティング）」に由来します。</p>
+            <p>そしてAIは、私たちの可能性を広げるテクノロジーです。</p>
+            <p>私たちは、AIに依存するのではなく、その特性を理解し、適材適所で使いこなします。</p>
+          </div>
+          <div class="origin__pair">
+            <p><span>人間にしかない</span>経験、感性、創造力。</p>
+            <p><span>AIがもたらす</span>分析力、処理能力、スピード。</p>
+          </div>
+          <div class="body body--lg muted">
+            <p>それぞれの強みを最大限に活かし、お客様が持つ本質的な価値を世の中へ届ける。</p>
+            <p>自分たちのルーツを大切にしながら、時代の変化を恐れず、常に新しい可能性を追求する。</p>
+            <p>それが、MKT &amp; AIという名前に込めた想いです。</p>
+          </div>
+        </article>
+      </div>
+      <p class="origin__sign reveal">{brand.operator}　代表取締役<b>{brand.ceoSign}</b></p>
     </div>
   </section>
 

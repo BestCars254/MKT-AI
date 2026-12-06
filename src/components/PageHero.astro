@@ -5,7 +5,7 @@ const { label, title, lead, image, note: slotNote, crumbs = [] } = Astro.props;
 ---
 <section class="phero">
   <div class:list={['phero__bg', image && 'has-media']} aria-hidden="true">
-    {image ? <img src={image} alt="" /> : <div class="backdrop"><span class="backdrop__glow"></span></div>}
+    {image ? <img src={image} alt="" width="1672" height="941" decoding="async" /> : <div class="backdrop"><span class="backdrop__glow"></span></div>}
   </div>
   <div class="wrap">
     {crumbs.length > 0 && (

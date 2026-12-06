@@ -85,11 +85,12 @@ const forWhom = [
   { name: ['事業をさらに', '成長させたい。'], text: '現在の成功に満足せず、新たな市場や顧客を開拓したい。' },
 ];
 const flow = [
-  { name: '無料SNS診断', text: 'いまのアカウントを拝見し、伸びしろをお伝えします。' },
-  { name: 'ヒアリング・企画', text: '目的と届けたい相手を決め、最初の1ヶ月分の企画をつくります。' },
-  { name: '撮影', text: '1日でまとめて撮影します。' },
-  { name: '編集・投稿', text: '編集した動画を確認いただき、投稿します。' },
-  { name: '分析・改善', text: '月に1回、数字を振り返って次の企画を決めます。' },
+  { name: '無料相談・SNS診断', text: '現在のSNS運用状況や事業課題を確認し、改善点と今後の可能性をご提案します。お問い合わせには2営業日以内に返信します。' },
+  { name: 'ご提案・ご契約', text: 'お客様の目標やご予算に合わせ、最適な支援内容とプランをご提案します。' },
+  { name: 'ヒアリング・企画設計', text: '商品・サービスの強みやお客様の想いを理解し、ターゲットに合わせた企画・台本を作成します。' },
+  { name: '撮影・コンテンツ制作', text: '現場に足を運び、お客様ならではの魅力を撮影。視聴者に伝わる映像へと仕上げます。' },
+  { name: '納品・運用開始', text: '必要な撮影素材がそろってから、原則2営業日以内に初稿を納品。ご確認後、投稿・運用を開始します。' },
+  { name: '分析・継続改善', text: '発信後のデータから成果と課題を把握し、次の企画や戦略に反映します。' },
 ];
 const timeline = [
   { no: '01', name: '企画' },
@@ -328,23 +329,43 @@ const hasHeroMedia = Boolean(media.heroVideo || media.heroPoster);
     </div>
   </section>
 
-  <!-- 8. FLOW -->
+  <!-- 8. WORK FLOW -->
   <section class="sec sec--dark" aria-labelledby="flow-h">
     <div class="wrap">
       <div class="sh reveal">
-        <p class="eyebrow">FLOW</p>
-        <h2 class="h-xl" id="flow-h">ご相談から、最初の投稿まで<span class="dot">。</span></h2>
+        <p class="eyebrow">WORK FLOW</p>
+        <h2 class="h-xl" id="flow-h">ご相談から、<br />事業の成長まで<span class="dot">。</span></h2>
       </div>
-      <ol class="flow">
+      <ol class="flow flow--6">
         {flow.map((f, i) => (
-          <li class="flow__step reveal" style={`--d:${i * 0.08}s`}>
+          <li class="flow__step reveal" style={`--d:${(i % 3) * 0.08}s`}>
             <span class="num">{String(i + 1).padStart(2, '0')}</span>
             <h3 class="h-sm">{f.name}</h3>
             <p>{f.text}</p>
           </li>
         ))}
       </ol>
-      <p class="note reveal">お申し込みから最初の投稿まで、目安 <Val k="leadTime" /> です。お客様のことを詳しく伺い、ブランド設計とプラン・戦略・方向性を固めるための期間です。</p>
+      <p class="note reveal">※支援範囲はご契約プランによって異なります。</p>
+
+      <!-- スピードへの約束 -->
+      <div class="std reveal" aria-labelledby="std-h">
+        <div class="std__head">
+          <p class="eyebrow">OUR SPEED STANDARD</p>
+          <h3 class="std__claim chunks" id="std-h"><span>お客様の熱意を、</span><span>待たせない<span class="dot">。</span></span></h3>
+          <p class="std__sub">迅速な対応と制作で、ビジネスチャンスを逃さない。</p>
+        </div>
+        <dl class="std__nums">
+          <div class="std__num">
+            <dt>お問い合わせへの返信</dt>
+            <dd><b>2</b><span>営業日以内</span></dd>
+          </div>
+          <div class="std__num">
+            <dt>動画の初稿納品<small>1本あたり</small></dt>
+            <dd><b>2</b><span>営業日以内</span></dd>
+            <dd class="std__cond">必要な撮影素材がそろってから。原則の基準です。</dd>
+          </div>
+        </dl>
+      </div>
     </div>
   </section>
 

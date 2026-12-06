@@ -1862,6 +1862,111 @@ a.work:hover {
     top: 0;
   }
 }
+/* 6段階のときは 3列×2段 */
+@media (min-width: 1024px) {
+  .flow--6 {
+    grid-template-columns: repeat(3, 1fr);
+    row-gap: clamp(40px, 5vw, 64px);
+  }
+  .flow--6 .flow__step {
+    padding-right: clamp(28px, 4vw, 56px);
+  }
+}
+
+/* ---------- OUR SPEED STANDARD ---------- */
+.std {
+  display: grid;
+  gap: clamp(28px, 4vw, 48px);
+  margin-top: clamp(48px, 7vw, 96px);
+  padding: clamp(26px, 4vw, 56px);
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--signal);
+  border-radius: 0 0 var(--radius) var(--radius);
+  background: var(--surface);
+}
+.std > * {
+  min-width: 0;
+}
+@media (min-width: 900px) {
+  .std {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    align-items: center;
+  }
+}
+.std__claim {
+  margin-top: 18px;
+  font-family: var(--font-jp);
+  font-weight: 800;
+  font-feature-settings: 'palt' 1;
+  font-size: clamp(1.5rem, 3.2vw, 2.25rem);
+  line-height: 1.45;
+}
+.std__sub {
+  margin-top: 14px;
+  color: var(--muted);
+  font-size: 0.9375rem;
+  line-height: 1.9;
+  word-break: auto-phrase;
+}
+.std__nums {
+  display: grid;
+  border-top: 1px solid var(--line);
+}
+.std__num {
+  padding: 22px 0;
+  border-bottom: 1px solid var(--line);
+}
+@media (min-width: 640px) {
+  .std__nums {
+    grid-template-columns: repeat(2, 1fr);
+    border-top: 0;
+  }
+  .std__num {
+    padding: 4px 0 4px clamp(20px, 3vw, 40px);
+    border-bottom: 0;
+    border-left: 1px solid var(--line);
+  }
+}
+.std__num dt {
+  font-family: var(--font-jp);
+  font-weight: 700;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+}
+.std__num dt small {
+  margin-left: 8px;
+  font-family: var(--font-mono);
+  font-weight: 400;
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+}
+.std__num dd {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-top: 8px;
+}
+.std__num dd b {
+  font-family: var(--font-sans);
+  font-weight: 800;
+  font-size: clamp(3.5rem, 7vw, 5.5rem);
+  line-height: 1;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+}
+.std__num dd span {
+  font-family: var(--font-jp);
+  font-weight: 700;
+  font-size: clamp(1rem, 1.8vw, 1.25rem);
+}
+.std__num .std__cond {
+  display: block;
+  margin-top: 10px;
+  font-size: 0.8125rem;
+  line-height: 1.7;
+  color: var(--muted);
+}
 .flow + .note {
   margin-top: clamp(28px, 4vw, 44px);
   padding-top: 20px;

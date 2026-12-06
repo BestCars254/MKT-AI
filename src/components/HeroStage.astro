@@ -1,8 +1,10 @@
 ---
 /* トップのファーストビュー右側（スマホでは上側）の演出。
    右に立体のiPhone、左に最小限の説明を置く。
-   iPhoneの画面では「制作動画の例」を流し、あいだに「分析結果」（Instagramの分析画面）をはさむ。
-   左には、いま何を見せているか（何本目の動画か／分析の数字3つ）だけを表示する。
+   iPhoneの画面は「制作動画の例 → 分析結果（Instagramの分析画面）→ 制作動画の例 → 締めの画面（ロゴとコピー）」を繰り返す。
+   左には、いま何を見せているか（何本目の動画か／分析の数字3つ／MKT & AI）だけを表示する。
+   ・分析画面と締めの画面は動画の下に敷いたままにし、動画を上で出したり消したりして切り替える
+     （切り替えの瞬間に新しく描くものが無いので、引っかからない）
    ・切り替えは src/scripts/main.js が行う（data-scene・data-view・is-on を書き換える）
    ・data-scene が無いとき（動きを減らす設定、スクリプトが動かない環境）は、
      分析結果の画面と数字を並べた静止画として表示される
@@ -121,6 +123,11 @@ const label = `制作動画の例（${total}本）と、Instagram運用の分析
                 <p class="ui__foot">増加率は前の期間との比較</p>
               </div>
               )}
+              <div class="iph__slide iph__brand" data-slide="brand">
+                <img src={media.logo} alt="" width="1443" height="293" decoding="async" />
+                <i></i>
+                <p>本物の価値を、<br />世の中へ<span>。</span></p>
+              </div>
               <span class="iph__island"></span>
               <span class="iph__glare"></span>
             </div>
@@ -145,6 +152,9 @@ const label = `制作動画の例（${total}本）と、Instagram運用の分析
               <span class="pn__v">{m.prefix}<b data-n={m.value}>{num(m.value)}</b>{m.unit}</span>
             </div>
           ))}
+        </div>
+        <div class="pn__view pn__view--brand">
+          <p class="pn__label" style="--i:0">MKT &amp; AI</p>
         </div>
       </div>
     </div>

@@ -23,6 +23,7 @@ export const pending = {
   supportStart: '9月21日', // 事例の支援開始（2026年◯月◯日 の 月日）
   customerComment: null, // 事例のお客様からもらった言葉（作文しない）
   privacyDate: null,    // プライバシーポリシーの制定日
+  insightsPeriod: null, // トップの実績ダッシュボードの計測期間  例: '2026年9月〜11月の90日間'
 };
 
 const labels = {
@@ -38,6 +39,7 @@ const labels = {
   supportStart: '◯月◯日',
   customerComment: 'お客様に一言もらって載せる',
   privacyDate: '制定日',
+  insightsPeriod: '計測期間',
 };
 
 /** 値があれば値を、なければ【ラベル】を返す */
@@ -49,7 +51,8 @@ export const media = {
   logo: '/media/logo.svg', // ロゴ（暗い背景用）。明るい背景用は /media/logo-on-light.svg
   heroVideo: null,       // No.1 トップのヒーロー動画 16:9   例: '/media/hero.mp4'
   heroPoster: null,      // No.2 ヒーロー動画の静止画 16:9
-  heroReel: '/media/reels/hero-loop.mp4', // ヒーローのスマホ枠の中で流す短い動画（音なし・8秒）
+  heroReel: '/media/reels/hero-screen.mp4',        // トップのiPhone画面で流す短い動画（音なし・約6秒）
+  heroReelPoster: '/media/reels/hero-screen.webp', // その1コマ目（動画が再生できないときに表示）
   ceoPortrait: '/media/ceo.webp',              // No.3 代表写真 4:5
   pageHero: {            // No.8 下層ページのヒーロー画像 16:9
     services: null,
@@ -206,6 +209,15 @@ export const services = [
     note: '※広告予算・運用費用については、目的に応じて個別にご提案します。',
   },
 ];
+
+/* ---------- トップのiPhone演出に出す数字（Instagramインサイトの実数） ---------- */
+/* delta は「前の期間と比べた増加率（%）」。グラフの棒は、この比率から計算する */
+export const insights = [
+  { id: 'follows', label: '新規フォロー数', prefix: '約', value: 5900, unit: '人', delta: 574 },
+  { id: 'reach', label: 'リーチ数', prefix: '約', value: 300000, unit: '', delta: 382 },
+  { id: 'followers', label: '累計フォロワー数', prefix: '約', value: 9000, unit: '人' },
+];
+export const insightsNote = 'お客様1件のInstagram運用の実数値です（Instagramインサイト）。増加率は前の期間との比較。';
 
 /* ---------- 実績の数字（事例1件の実数のみ） ---------- */
 /** 事例の数字。代表メッセージ（創業ストーリー）と同じ数字にそろえる */

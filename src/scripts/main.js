@@ -7,11 +7,21 @@ const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 /* ---- ヘッダー：スクロールしたら背景を付ける ---- */
 const hdr = $('[data-hdr]');
 const bar = $('[data-bar]');
+/* トップページでは、ファーストビューのボタンが画面に見えていない間だけ下部の固定バーを出す。
+   ほかのページでは、少しスクロールしたら出す。 */
+const heroBtns = $('.hero .btns');
+let heroBtnsSeen = true;
 const onScroll = () => {
   const y = window.scrollY;
   hdr?.classList.toggle('is-solid', y > 12);
-  bar?.classList.toggle('is-on', y > 360);
+  bar?.classList.toggle('is-on', heroBtns ? !heroBtnsSeen : y > 360);
 };
+if (heroBtns && bar && 'IntersectionObserver' in window) {
+  new IntersectionObserver(([e]) => {
+    heroBtnsSeen = e.isIntersecting;
+    onScroll();
+  }, { threshold: 0.6 }).observe(heroBtns);
+}
 onScroll();
 window.addEventListener('scroll', onScroll, { passive: true });
 
@@ -185,4 +195,74 @@ if (window.matchMedia('(max-width: 899px)').matches) {
     const art = d.closest('.svc');
     if (!art || '#' + art.id !== location.hash) d.open = false;
   });
+}
+
+/* ---- ファーストビューの演出：5つの場面を順に繰り返す ----
+   1 ロゴ → 2 iPhoneの登場 → 3 制作動画 → 4 実績の画面とデータカード → 5 ロゴへ戻る
+   data-scene は HeroStage.astro の中の小さなスクリプトが最初に付ける。
+   付いていないとき（動きを減らす設定など）は、静止画のまま何もしない。 */
+const stage = $('[data-stage]');
+if (stage && stage.dataset.scene) {
+  const video = $('video', stage);
+  const nums = $$('[data-n]', stage);
+  const hold = { 1: 2400, 2: 1700, 3: 4800, 4: 7000, 5: 1300 };
+  let scene = 1;
+  let timer = 0;
+  let onScreen = true;
+  const active = () => onScreen && !document.hidden;
+
+  nums.forEach((el) => {
+    el.style.display = 'inline-block';
+    el.style.minWidth = `${el.textContent.length - 0.4}ch`;
+    el.style.textAlign = 'right';
+  });
+  const count = () => {
+    const start = performance.now() + 450;
+    const tick = (now) => {
+      const t = Math.min(1, Math.max(0, (now - start) / 1500));
+      const eased = 1 - Math.pow(1 - t, 3);
+      nums.forEach((el) => {
+        el.textContent = Math.round(Number(el.dataset.n) * eased).toLocaleString('en-US');
+      });
+      if (t < 1 && scene === 4) requestAnimationFrame(tick);
+      else nums.forEach((el) => (el.textContent = Number(el.dataset.n).toLocaleString('en-US')));
+    };
+    requestAnimationFrame(tick);
+  };
+  const play = () => video?.play().catch(() => {});
+  const next = () => {
+    clearTimeout(timer);
+    if (active()) timer = setTimeout(() => go((scene % 5) + 1), hold[scene]);
+  };
+  const go = (n) => {
+    scene = n;
+    stage.dataset.scene = String(n);
+    if (n === 2 && video) {
+      try {
+        video.currentTime = 0;
+      } catch {}
+      play();
+    }
+    if (n === 4) {
+      count();
+      setTimeout(() => scene === 4 && video?.pause(), 900);
+    }
+    next();
+  };
+  const sync = () => {
+    stage.classList.toggle('is-paused', !active());
+    if (active()) {
+      if (scene === 2 || scene === 3) play();
+      next();
+    } else {
+      clearTimeout(timer);
+      video?.pause();
+    }
+  };
+  new IntersectionObserver(([e]) => {
+    onScreen = e.isIntersecting;
+    sync();
+  }).observe(stage);
+  document.addEventListener('visibilitychange', sync);
+  next();
 }

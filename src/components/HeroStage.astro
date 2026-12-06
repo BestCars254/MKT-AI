@@ -1,0 +1,152 @@
+---
+/* トップのファーストビュー右側（スマホでは上側）の演出。
+   立体のiPhone、シンボルロゴ、実績のデータカードを、5つの場面で繰り返し見せる。
+   ・場面の切り替えは src/scripts/main.js が data-scene を書き換えて行う
+   ・data-scene が無いとき（動きを減らす設定、スクリプトが動かない環境）は、
+     実績の画面とデータカードを並べた静止画として表示される
+   ・数字は src/data/site.js の insights（Instagramインサイトの実数）だけを使う */
+import { media, insights, insightsNote, pending, has, v } from '../data/site.js';
+
+const num = (n) => n.toLocaleString('en-US');
+/* 前の期間を1としたときの今回の大きさ。+574% なら 6.74倍なので、前の期間の棒は 1/6.74 */
+const prev = (delta) => Math.round((100 / (1 + delta / 100)) * 10) / 10;
+const byId = Object.fromEntries(insights.map((i) => [i.id, i]));
+const { follows, reach, followers } = byId;
+
+/* 光の粒。毎回同じ並びになるように、決まった数列からつくる */
+const seed = (i, k) => {
+  const x = Math.sin(i * 127.1 + k * 311.7) * 43758.5453;
+  return x - Math.floor(x);
+};
+const particles = Array.from({ length: 18 }, (_, i) => ({
+  x: Math.round(seed(i, 1) * 100),
+  y: Math.round(10 + seed(i, 2) * 84),
+  s: (2 + seed(i, 3) * 3).toFixed(1),
+  t: (7 + seed(i, 4) * 8).toFixed(1),
+  dl: (-seed(i, 5) * 14).toFixed(1),
+  dx: Math.round((seed(i, 6) - 0.5) * 60),
+  o: (0.35 + seed(i, 7) * 0.5).toFixed(2),
+  c: i % 3 === 0 ? '#ac75ff' : i % 3 === 1 ? '#4776f5' : '#7657f6',
+}));
+
+const label = `Instagram運用の実績。${insights
+  .map((i) => `${i.label} ${i.prefix}${num(i.value)}${i.unit}${i.delta ? `、前の期間と比べて${i.delta}%増` : ''}`)
+  .join('。')}。`;
+---
+<div class="stage" data-stage role="img" aria-label={label}>
+    <svg class="vh" aria-hidden="true" focusable="false">
+      <defs>
+        <linearGradient id="hs-g" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0" stop-color="#4776F5" /><stop offset=".5" stop-color="#7657F6" /><stop offset="1" stop-color="#AC75FF" />
+        </linearGradient>
+        <linearGradient id="hs-l" x1="90%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0" stop-color="#182F8B" /><stop offset="1" stop-color="#527AF7" />
+        </linearGradient>
+        <linearGradient id="hs-r" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0" stop-color="#3D227B" /><stop offset="1" stop-color="#995DFA" />
+        </linearGradient>
+        <symbol id="hs-mark" viewBox="20 20 404 386">
+          <rect x="38" y="38" width="368" height="350" rx="84" fill="none" stroke="url(#hs-g)" stroke-width="30" />
+          <path fill="url(#hs-l)" d="M88 151 C88 133 104 118 123 118 C142 118 159 134 159 153 L159 280 C159 297 143 310 123 310 C104 310 88 297 88 280 Z" />
+          <path fill="url(#hs-r)" d="M286 151 C286 133 302 118 321 118 C340 118 356 133 356 151 L356 280 C356 297 340 310 321 310 C302 310 286 297 286 280 Z" />
+          <path fill="url(#hs-g)" d="M88 151 C89 132 104 118 123 118 C137 118 148 124 159 135 L222 197 L287 134 C298 123 307 118 321 118 C340 118 356 133 356 151 L234 261 Q222 273 210 261 Z" />
+        </symbol>
+        <symbol id="hs-side" viewBox="20 20 404 386">
+          <rect x="38" y="38" width="368" height="350" rx="84" fill="none" stroke="currentColor" stroke-width="30" />
+          <path fill="currentColor" d="M88 151 C88 133 104 118 123 118 C142 118 159 134 159 153 L159 280 C159 297 143 310 123 310 C104 310 88 297 88 280 Z M286 151 C286 133 302 118 321 118 C340 118 356 133 356 151 L356 280 C356 297 340 310 321 310 C302 310 286 297 286 280 Z M88 151 C89 132 104 118 123 118 C137 118 148 124 159 135 L222 197 L287 134 C298 123 307 118 321 118 C340 118 356 133 356 151 L234 261 Q222 273 210 261 Z" />
+        </symbol>
+      </defs>
+    </svg>
+
+    <!-- 光の粒と軌道 -->
+    <div class="stage__fx" aria-hidden="true">
+      {particles.map((p) => (
+        <i class="spark" style={`--x:${p.x}%;--y:${p.y}%;--s:${p.s}px;--t:${p.t}s;--dl:${p.dl}s;--dx:${p.dx}px;--o:${p.o};--c:${p.c}`}></i>
+      ))}
+      <span class="orb"><i></i></span>
+      <span class="orb orb--b"><i></i></span>
+    </div>
+
+    <div class="stage__3d" aria-hidden="true">
+
+      <!-- シンボルロゴ（重ねて厚みを出す） -->
+      <div class="mk">
+        <div class="mk__f">
+          {[5, 4, 3, 2, 1].map((k) => (
+            <svg class="mk__l mk__l--side" style={`--k:${k}`}><use href="#hs-side" /></svg>
+          ))}
+          <svg class="mk__l"><use href="#hs-mark" /></svg>
+        </div>
+      </div>
+
+      <!-- iPhone -->
+      <div class="iph">
+        <div class="iph__f">
+          {[7, 6, 5, 4, 3, 2, 1].map((k) => <i class="iph__edge" style={`--k:${k}`}></i>)}
+          <div class="iph__face">
+            <div class="iph__screen">
+              {media.heroReel && (
+                <video class="iph__video" src={media.heroReel} poster={media.heroReelPoster ?? undefined} muted loop playsinline preload="none" tabindex="-1"></video>
+              )}
+              <div class="iph__ui">
+                <p class="ui__bar"><span>インサイト</span></p>
+                <p class="ui__acct"><svg><use href="#hs-mark" /></svg><span>お客様のアカウント<small>Instagram</small></span></p>
+                <div class="ui__hero">
+                  <span class="ui__k">{followers.label}</span>
+                  <span class="ui__v">{followers.prefix}<b>{num(followers.value)}</b>{followers.unit}</span>
+                </div>
+                {[follows, reach].map((i) => (
+                  <div class="ui__row">
+                    <div>
+                      <span class="ui__k">{i.label}</span>
+                      <span class="ui__v ui__v--s">{i.prefix}<b>{num(i.value)}</b>{i.unit}</span>
+                      <span class="ui__d">+{i.delta}%</span>
+                    </div>
+                    <span class="bars" style={`--p:${prev(i.delta) / 100}`}><i></i><i></i></span>
+                  </div>
+                ))}
+                <p class="ui__foot">増加率は前の期間との比較</p>
+              </div>
+              <span class="iph__island"></span>
+              <span class="iph__glare"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- データカード -->
+      <div class="dc dc--a" style="--i:0">
+        <div class="dc__f">
+          <span class="dc__k">{follows.label}</span>
+          <span class="dc__v">{follows.prefix}<b data-n={follows.value}>{num(follows.value)}</b>{follows.unit}</span>
+          <span class="dc__d"><b>+{follows.delta}%</b>前の期間比</span>
+        </div>
+      </div>
+      <div class="dc dc--b" style="--i:1">
+        <div class="dc__f">
+          <span class="dc__k">{reach.label}</span>
+          <span class="dc__v">{reach.prefix}<b data-n={reach.value}>{num(reach.value)}</b>{reach.unit}</span>
+          <span class="dc__d"><b>+{reach.delta}%</b>前の期間比</span>
+          <span class="dc__g" style={`--p:${prev(reach.delta) / 100}`}>
+            <span class="bars"><i></i><i></i></span>
+            <span class="dc__gl"><span>前の期間</span><span>今回</span></span>
+          </span>
+        </div>
+      </div>
+      <div class="dc dc--c" style="--i:2">
+        <div class="dc__f">
+          <span class="dc__k">{followers.label}</span>
+          <span class="dc__v">{followers.prefix}<b data-n={followers.value}>{num(followers.value)}</b>{followers.unit}</span>
+        </div>
+      </div>
+    </div>
+</div>
+<script is:inline>
+    (function () {
+      var s = document.currentScript.previousElementSibling;
+      if (s && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) s.setAttribute('data-scene', '1');
+    })();
+  </script>
+<p class="stage__note">
+  {insightsNote}{has('insightsPeriod') ? `計測期間：${pending.insightsPeriod}。` : <span class="todo">{v('insightsPeriod')}</span>}
+</p>

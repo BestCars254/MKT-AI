@@ -5,6 +5,7 @@ import Reel from '../components/Reel.astro';
 import Media from '../components/Media.astro';
 import Stats from '../components/Stats.astro';
 import Faq from '../components/Faq.astro';
+import HeroStage from '../components/HeroStage.astro';
 import Val from '../components/Val.astro';
 import WorkCard from '../components/WorkCard.astro';
 import Approach from '../components/Approach.astro';
@@ -113,20 +114,12 @@ const hasHeroMedia = Boolean(media.heroVideo || media.heroPoster);
         <div class="backdrop">
           <span class="backdrop__glow"></span>
           <span class="backdrop__glow backdrop__glow--b"></span>
-          <div class="frames">
-            <i style="--i:0" class:list={[media.heroReel && 'has-video']}>
-              {media.heroReel && <video src={media.heroReel} autoplay muted loop playsinline preload="metadata"></video>}
-              <b></b>
-            </i>
-            <i style="--i:1"></i>
-            <i style="--i:2"></i>
-            <i style="--i:3"></i>
-          </div>
         </div>
       )}
     </div>
 
     <div class="wrap hero__in">
+      <div class="hero__copy">
       <p class="eyebrow reveal">SNS MARKETING × AI</p>
       <h1 class="h-hero reveal" id="hero-h" style="--d:.08s">
         本物の価値を、<br />世の中へ<span class="dot">。</span>
@@ -138,6 +131,8 @@ const hasHeroMedia = Boolean(media.heroVideo || media.heroPoster);
         <a class="btn btn--primary btn--lg" href="/diagnosis/">{cta.main}<Arrow /></a>
         <a class="btn btn--ghost btn--lg" href="/works/">{cta.works}</a>
       </div>
+      </div>
+      <HeroStage />
     </div>
 
     <span class="hero__scroll" aria-hidden="true">Scroll</span>

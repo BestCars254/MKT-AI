@@ -1,6 +1,6 @@
 ---
 /* トップのファーストビュー右側（スマホでは上側）の演出。
-   立体のiPhone、シンボルロゴ、実績のデータカードを、5つの場面で繰り返し見せる。
+   立体のiPhoneの画面で「制作動画」と「実績の画面」を交互に見せ、まわりに実績のデータカードを出す。
    ・場面の切り替えは src/scripts/main.js が data-scene を書き換えて行う
    ・data-scene が無いとき（動きを減らす設定、スクリプトが動かない環境）は、
      実績の画面とデータカードを並べた静止画として表示される
@@ -51,10 +51,6 @@ const label = `Instagram運用の実績。${insights
           <path fill="url(#hs-r)" d="M286 151 C286 133 302 118 321 118 C340 118 356 133 356 151 L356 280 C356 297 340 310 321 310 C302 310 286 297 286 280 Z" />
           <path fill="url(#hs-g)" d="M88 151 C89 132 104 118 123 118 C137 118 148 124 159 135 L222 197 L287 134 C298 123 307 118 321 118 C340 118 356 133 356 151 L234 261 Q222 273 210 261 Z" />
         </symbol>
-        <symbol id="hs-side" viewBox="20 20 404 386">
-          <rect x="38" y="38" width="368" height="350" rx="84" fill="none" stroke="currentColor" stroke-width="30" />
-          <path fill="currentColor" d="M88 151 C88 133 104 118 123 118 C142 118 159 134 159 153 L159 280 C159 297 143 310 123 310 C104 310 88 297 88 280 Z M286 151 C286 133 302 118 321 118 C340 118 356 133 356 151 L356 280 C356 297 340 310 321 310 C302 310 286 297 286 280 Z M88 151 C89 132 104 118 123 118 C137 118 148 124 159 135 L222 197 L287 134 C298 123 307 118 321 118 C340 118 356 133 356 151 L234 261 Q222 273 210 261 Z" />
-        </symbol>
       </defs>
     </svg>
 
@@ -69,16 +65,6 @@ const label = `Instagram運用の実績。${insights
 
     <div class="stage__3d" aria-hidden="true">
 
-      <!-- シンボルロゴ（重ねて厚みを出す） -->
-      <div class="mk">
-        <div class="mk__f">
-          {[5, 4, 3, 2, 1].map((k) => (
-            <svg class="mk__l mk__l--side" style={`--k:${k}`}><use href="#hs-side" /></svg>
-          ))}
-          <svg class="mk__l"><use href="#hs-mark" /></svg>
-        </div>
-      </div>
-
       <!-- iPhone -->
       <div class="iph">
         <div class="iph__f">
@@ -86,7 +72,7 @@ const label = `Instagram運用の実績。${insights
           <div class="iph__face">
             <div class="iph__screen">
               {media.heroReel && (
-                <video class="iph__video" src={media.heroReel} poster={media.heroReelPoster ?? undefined} muted loop playsinline preload="none" tabindex="-1"></video>
+                <video class="iph__video" src={media.heroReel} poster={media.heroReelPoster ?? undefined} data-fallback={media.heroReelAnim ?? undefined} muted loop playsinline preload="none" tabindex="-1"></video>
               )}
               {media.insightsShot ? (
               <div class="iph__ui iph__ui--shot">

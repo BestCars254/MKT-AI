@@ -52,7 +52,8 @@ export const media = {
   heroVideo: null,       // No.1 トップのヒーロー動画 16:9   例: '/media/hero.mp4'
   heroPoster: null,      // No.2 ヒーロー動画の静止画 16:9
   heroReel: '/media/reels/hero-screen.mp4',        // トップのiPhone画面で流す短い動画（音なし・約6秒）
-  heroReelPoster: '/media/reels/hero-screen.webp', // その1コマ目（動画が再生できないときに表示）
+  heroReelPoster: '/media/reels/hero-screen.webp', // その1コマ目
+  heroReelAnim: '/media/reels/hero-screen-anim.webp', // 同じ内容の動く画像。動画の自動再生が止められる端末（低電力モードなど）で使う
   insightsShot: '/media/insights.webp',            // iPhone画面に出すInstagramの分析画面（実物）。null にすると数字からつくった画面になる
   ceoPortrait: '/media/ceo.webp',              // No.3 代表写真 4:5
   pageHero: {            // No.8 下層ページのヒーロー画像 16:9

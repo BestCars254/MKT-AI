@@ -197,19 +197,20 @@ if (window.matchMedia('(max-width: 899px)').matches) {
   });
 }
 
-/* ---- ファーストビューの演出：5つの場面を順に繰り返す ----
-   1 ロゴ → 2 iPhoneの登場 → 3 制作動画 → 4 実績の画面とデータカード → 5 ロゴへ戻る
+/* ---- ファーストビューの演出 ----
+   1 登場前 → 2 iPhoneの登場 → 3 制作動画 → 4 実績の画面とデータカード → 3 → 4 …と繰り返す。
    data-scene は HeroStage.astro の中の小さなスクリプトが最初に付ける。
    付いていないとき（動きを減らす設定など）は、静止画のまま何もしない。 */
 const stage = $('[data-stage]');
 if (stage && stage.dataset.scene) {
-  const video = $('video', stage);
+  let video = $('video', stage);
   const nums = $$('[data-n]', stage);
-  const hold = { 1: 2400, 2: 1700, 3: 4800, 4: 7000, 5: 1300 };
   let scene = 1;
+  let cycles = 0;
   let timer = 0;
   let onScreen = true;
   const active = () => onScreen && !document.hidden;
+  const hold = () => ({ 1: 150, 2: 1600, 3: cycles ? 5600 : 3400, 4: 6800 })[scene];
 
   nums.forEach((el) => {
     el.style.display = 'inline-block';
@@ -229,21 +230,52 @@ if (stage && stage.dataset.scene) {
     };
     requestAnimationFrame(tick);
   };
-  const play = () => video?.play().catch(() => {});
+
+  /* 動画の自動再生が止められる端末（iPhoneの低電力モードなど）では、同じ内容の動く画像に差し替える */
+  const useImage = () => {
+    if (!video || !video.dataset.fallback) return;
+    const img = new Image();
+    img.className = video.className;
+    img.alt = '';
+    img.decoding = 'async';
+    img.src = video.dataset.fallback;
+    video.replaceWith(img);
+    video = null;
+  };
+  let checked = false;
+  const play = () => {
+    if (!video) return;
+    const v = video;
+    v.play()?.catch((err) => err?.name === 'NotAllowedError' && useImage());
+    if (checked) return;
+    checked = true;
+    /* 再生を頼んで2.5秒たっても1コマも進んでいなければ、再生できない端末とみなす */
+    setTimeout(() => {
+      if (video !== v) return;
+      if (active() && scene !== 4 && v.readyState >= 2 && v.currentTime === 0) useImage();
+      else if (v.currentTime === 0) checked = false;
+    }, 2500);
+  };
+  const restart = () => {
+    if (!video) return;
+    try {
+      video.currentTime = 0;
+    } catch {}
+    play();
+  };
+
   const next = () => {
     clearTimeout(timer);
-    if (active()) timer = setTimeout(() => go((scene % 5) + 1), hold[scene]);
+    if (active()) timer = setTimeout(() => go(scene === 4 ? 3 : scene + 1), hold());
   };
   const go = (n) => {
+    const from = scene;
     scene = n;
     stage.dataset.scene = String(n);
-    if (n === 2 && video) {
-      try {
-        video.currentTime = 0;
-      } catch {}
-      play();
-    }
+    if (n === 2 || (n === 3 && from === 4)) restart();
     if (n === 4) {
+      cycles += 1;
+      stage.classList.add('has-cards');
       count();
       setTimeout(() => scene === 4 && video?.pause(), 900);
     }

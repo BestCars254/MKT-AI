@@ -177,3 +177,12 @@ $$('form[data-form]').forEach((form) => {
     }
   });
 });
+
+
+/* ---- サービス詳細：スマホでは折りたたむ（PCは開いたまま） ---- */
+if (window.matchMedia('(max-width: 899px)').matches) {
+  $$('details.svc__d').forEach((d) => {
+    const art = d.closest('.svc');
+    if (!art || '#' + art.id !== location.hash) d.open = false;
+  });
+}

@@ -3,13 +3,14 @@ import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
 import Arrow from '../../components/Arrow.astro';
 import Val from '../../components/Val.astro';
-import { services, media } from '../../data/site.js';
+import Approach from '../../components/Approach.astro';
+import { services, servicesLead, servicesNote, media, cta } from '../../data/site.js';
 ---
-<Base title="サービス" description="企画・台本、撮影、編集、投稿・運用代行、分析・改善、広告運用。SNSに必要な作業を、ひとつのチームでまとめて引き受けます。">
+<Base title="サービス" description="戦略設計・コンテンツ企画、撮影、動画編集、SNS運用、データ分析、デジタル広告運用。戦略から実行、改善までを、ひとつのチームで一貫して支援します。">
   <PageHero
     label="SERVICES"
-    title={'企画から分析まで、\nひとつのチームで。'}
-    lead="SNSに必要な作業を、まとめて任せられます。必要なところだけを選ぶこともできます。"
+    title={'戦略から実行、改善まで。\nひとつのチームで。'}
+    lead={servicesLead[0]}
     image={media.pageHero.services}
     note="PHOTO No.8 ／ 16:9 ／ 素材待ち"
   />
@@ -38,32 +39,42 @@ import { services, media } from '../../data/site.js';
     <div class="wrap">
       <div class="sh reveal">
         <p class="eyebrow">DETAIL</p>
-        <h2 class="h-xl" id="detail-h">それぞれの作業内容<span class="dot">。</span></h2>
-        <p class="lead">軸になるのは、01〜03のコンテンツ制作です。04〜06は、プランやオプションで足していけます。</p>
+        <h2 class="h-xl" id="detail-h">何を考え、何のために行うか<span class="dot">。</span></h2>
+        <p class="lead">{servicesLead[1]}</p>
       </div>
       <div>
         {services.map((s) => (
           <article class="svc reveal" id={s.id}>
             <span class="svc__no" aria-hidden="true">{s.no}</span>
             <div>
+              <p class="svc__en">{s.en}</p>
               <h3 class="h-lg svc__name">
                 {s.name}
                 {s.option && <span class="tag tag--accent">オプション</span>}
               </h3>
               <p>{s.desc}</p>
             </div>
-            <div>
-              <p class="tasks__h">作業内容</p>
+            <details class="svc__d" open>
+              <summary><span>具体的な支援内容</span><span class="cell__plus" aria-hidden="true"></span></summary>
               <ul class="tasks">
                 {s.tasks.map((t) => <li>{t}</li>)}
               </ul>
-            </div>
+              {s.note && <p class="note" style="margin-top:14px">{s.note}</p>}
+            </details>
           </article>
         ))}
       </div>
-      <p class="reveal" style="margin-top:36px"><a class="link" href="/plans/">プランの内容を見る<Arrow /></a></p>
+      <div class="svc-foot reveal">
+        <p class="note">{servicesNote}</p>
+        <div class="btns">
+          <a class="btn btn--primary" href="/diagnosis/">{cta.main}<Arrow /></a>
+          <a class="btn btn--ghost" href="/plans/">プランを見る</a>
+        </div>
+      </div>
     </div>
   </section>
+
+  <Approach />
 
   <!-- スピード -->
   <section class="sec sec--dark" aria-labelledby="speed-h">

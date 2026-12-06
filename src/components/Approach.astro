@@ -1,0 +1,29 @@
+---
+/* OUR APPROACH：認知から事業成長までの5段階 */
+const steps = [
+  { en: 'AWARENESS', name: '認知', text: 'まず、企業の存在を知ってもらう。' },
+  { en: 'INTEREST', name: '興味', text: '商品やサービスに関心を持ってもらう。' },
+  { en: 'TRUST', name: '信頼', text: '継続的な発信で信頼関係を築く。' },
+  { en: 'CONVERSION', name: '行動', text: 'お問い合わせ・来店・購入につなげる。' },
+  { en: 'GROWTH', name: '事業成長', text: '継続的に選ばれるブランドを目指す。' },
+];
+---
+<section class="sec sec--dark sec--deep" aria-labelledby="approach-h">
+  <div class="wrap">
+    <div class="sh reveal">
+      <p class="eyebrow">OUR APPROACH</p>
+      <h2 class="h-xl" id="approach-h">投稿することが、<br />ゴールではない<span class="dot">。</span></h2>
+    </div>
+    <ol class="funnel">
+      {steps.map((s, i) => (
+        <li class="funnel__step reveal" style={`--d:${i * 0.08}s`}>
+          <span class="funnel__no" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+          <span class="funnel__en">{s.en}</span>
+          <h3 class="funnel__name">{s.name}</h3>
+          <p>{s.text}</p>
+        </li>
+      ))}
+    </ol>
+    <p class="funnel__foot reveal">私たちは、再生数やフォロワー数の先にある、お客様の事業成長を見据えてマーケティングを設計します。</p>
+  </div>
+</section>

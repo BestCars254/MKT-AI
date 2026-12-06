@@ -7,7 +7,8 @@ import Stats from '../components/Stats.astro';
 import Faq from '../components/Faq.astro';
 import Val from '../components/Val.astro';
 import WorkCard from '../components/WorkCard.astro';
-import { services, faqs, media, cta, caseReels, otherReels } from '../data/site.js';
+import Approach from '../components/Approach.astro';
+import { services, servicesLead, servicesNote, faqs, media, cta, caseReels, otherReels } from '../data/site.js';
 
 const why = [
   {
@@ -143,35 +144,49 @@ const hasHeroMedia = Boolean(media.heroVideo || media.heroPoster);
   <!-- 4. SERVICES -->
   <section class="sec sec--dark" aria-labelledby="services-h">
     <div class="wrap">
-      <div class="sh sh--row">
-        <div class="reveal">
-          <p class="eyebrow">SERVICES</p>
-          <h2 class="h-xl" id="services-h" style="margin-top:20px">企画から分析まで、<br />ひとつのチームで<span class="dot">。</span></h2>
+      <div class="sh reveal">
+        <p class="eyebrow">SERVICES</p>
+        <h2 class="h-xl" id="services-h">戦略から実行、改善まで<span class="dot">。</span><br />ひとつのチームで<span class="dot">。</span></h2>
+        <div class="sh__lead">
+          {servicesLead.map((t) => <p class="lead">{t}</p>)}
         </div>
-        <a class="link reveal" href="/services/">サービスの詳細を見る<Arrow /></a>
       </div>
       <div class="cells cells--3">
         {services.map((s, i) => (
           <details class="cell cell--exp reveal" style={`--d:${(i % 3) * 0.08}s`}>
             <summary>
               <span class="cell__head">
-                <span class="num">{s.no}</span>
+                <span class="cell__label"><span class="num">{s.no}</span><span class="cell__en">{s.en}</span></span>
                 <span class="cell__plus" aria-hidden="true"></span>
               </span>
-              <h3 class="h-md cell__title">{s.name}</h3>
-              <span class="cell__desc">{s.desc}{s.option && '（オプション）'}</span>
+              <h3 class="h-md cell__title">
+                {s.name}
+                {s.option && <span class="tag tag--accent">オプション</span>}
+              </h3>
+              <span class="cell__desc">{s.desc}</span>
             </summary>
             <div class="cell__more">
-              <p class="tasks__h">やること</p>
+              <p class="tasks__h">具体的な支援内容</p>
               <ul class="tasks">
                 {s.tasks.map((t) => <li>{t}</li>)}
               </ul>
+              {s.note && <p class="note" style="margin-top:14px">{s.note}</p>}
             </div>
           </details>
         ))}
       </div>
+      <div class="svc-foot reveal">
+        <p class="note">{servicesNote}</p>
+        <div class="btns">
+          <a class="btn btn--primary" href="/diagnosis/">{cta.main}<Arrow /></a>
+          <a class="btn btn--ghost" href="/plans/">プランを見る</a>
+          <a class="link" href="/services/">サービスの詳細を見る<Arrow /></a>
+        </div>
+      </div>
     </div>
   </section>
+
+  <Approach />
 
   <!-- 5. WHY -->
   <section class="sec sec--light" aria-labelledby="why-h">

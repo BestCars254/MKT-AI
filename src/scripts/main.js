@@ -127,7 +127,20 @@ const validate = (field) => {
 
 $$('form[data-form]').forEach((form) => {
   form.noValidate = true;
-  const fields = $$('input:not([type=hidden]):not([name=bot-field]), select, textarea', form);
+  const fields = $$('input:not([type=hidden]):not([name=bot-field]), select, textarea', form).filter((f) => !f.closest('[data-group]'));
+  /* 選択肢のまとまり（チェック・ラジオ）。必須のものは、1つ以上選ばれているかを確かめる */
+  const groups = $$('[data-group]', form);
+  const validateGroup = (g) => {
+    const ok = !g.hasAttribute('data-required') || $$('input', g).some((i) => i.checked);
+    const err = $(`[data-err="${g.dataset.group}-group"]`, form);
+    g.classList.toggle('is-invalid', !ok);
+    if (err) {
+      err.textContent = ok ? '' : `${g.dataset.label}を選択してください`;
+      err.classList.toggle('is-on', !ok);
+    }
+    return ok;
+  };
+  groups.forEach((g) => g.addEventListener('change', () => validateGroup(g)));
   const fail = $('[data-fail]', form);
   const done = $(`[data-done="${form.getAttribute('name')}"]`);
   const submit = $('button[type=submit]', form);
@@ -158,8 +171,13 @@ $$('form[data-form]').forEach((form) => {
     e.preventDefault();
     fail?.classList.remove('is-on');
     const bad = fields.filter((f) => !validate(f));
-    if (bad.length) {
-      bad[0].focus();
+    const badGroups = groups.filter((g) => !validateGroup(g));
+    /* 入力し直すところのうち、いちばん上にあるものへ移動する */
+    const first = [...bad, ...badGroups.map((g) => $('input', g))].sort((x, y) =>
+      x.compareDocumentPosition(y) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1
+    )[0];
+    if (first) {
+      first.focus();
       return;
     }
     const label = submit.innerHTML;

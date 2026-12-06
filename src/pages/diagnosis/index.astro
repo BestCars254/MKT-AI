@@ -1,37 +1,117 @@
 ---
 import Base from '../../layouts/Base.astro';
-import PageHero from '../../components/PageHero.astro';
 import Field from '../../components/Field.astro';
+import Choices from '../../components/Choices.astro';
 import Consent from '../../components/Consent.astro';
 import Arrow from '../../components/Arrow.astro';
 import Val from '../../components/Val.astro';
 import { v } from '../../data/site.js';
-const checks = [
-  'いまのアカウントで、反応が取れている投稿とその理由',
-  'すぐに直せる、伸びしろ3つ',
-  '次につくるべき動画の企画案',
+
+const button = '無料SNS診断を申し込む';
+
+/* 無料診断でわかること */
+const gets = [
+  { title: '現在のSNSの強みと課題', text: '発信内容やアカウントの状況を分析します。' },
+  { title: '競合との差別化ポイント', text: 'お客様ならではの魅力と、発信の可能性を整理します。' },
+  { title: '優先すべき3つの改善策', text: '何から改善すべきか、具体的にご提案します。' },
+  { title: '今後のコンテンツ企画案', text: 'ターゲットや事業目的に合わせた発信テーマをご提案します。' },
+  { title: '事業に合わせたSNS戦略', text: '目標や課題に応じた発信方針と、必要な支援内容をご提案します。' },
+];
+/* 診断結果のお伝え方法 */
+const steps = [
+  { title: 'ご連絡', text: `お申し込みから${v('replyDays')}にご連絡いたします。` },
+  { title: '診断結果のご説明', text: '診断結果はメール、またはご希望に応じてオンラインでご説明します。' },
+  { title: '支援プランのご提案', text: 'ご希望の方には、診断結果をもとに最適な支援プラン・契約形態・料金をご提案いたします。' },
+];
+const facts = ['診断無料', '入力約3分', `${v('replyDays')}にご連絡`];
+const promises = ['完全無料', '契約義務なし', `${v('replyDays')}に返信`];
+const purposes = [
+  '認知度の向上',
+  '新規顧客・問い合わせの獲得',
+  '売上の向上',
+  'フォロワー数の増加',
+  'ブランディング',
+  '採用・人材確保',
+  'SNSの新規立ち上げ',
+  'まだ明確に決まっていない',
 ];
 ---
-<Base title="無料SNS診断" description="いまのSNSアカウントを拝見して、伸びしろと最初の一手を無料でお伝えします。入力は3分ほど。診断のあとに契約を急かすことはありません。" closing={false} bar={false}>
-  <PageHero
-    label="FREE DIAGNOSIS"
-    title="無料SNS診断"
-    lead={`いまのアカウントを拝見して、伸びしろと最初の一手を${v('replyDays')}にお送りします。入力は3分ほどです。`}
-  />
+<Base title="無料SNS診断" description="現在の発信内容や事業課題を分析し、認知拡大・集客・ブランド価値の向上に向けた改善策を無料でご提案します。入力は約3分。2営業日以内にご連絡します。診断後のご契約は必須ではありません。" closing={false} bar={false}>
+  <!-- ファーストビュー -->
+  <section class="dhero">
+    <div class="wrap dhero__in">
+      <div class="dhero__txt">
+        <p class="eyebrow reveal">FREE SNS DIAGNOSIS</p>
+        <h1 class="h-xl reveal" style="--d:.06s">あなたのSNSには、<br />まだ伸びる可能性がある<span class="dot">。</span></h1>
+        <p class="lead reveal" style="--d:.14s">現在の発信内容や事業課題を分析し、認知拡大・集客・ブランド価値の向上に向けた改善策をご提案します。</p>
+        <p class="lead dhero__sub reveal" style="--d:.18s">SNSをまだ始めていない方も、お気軽にご相談ください。</p>
+        <ul class="dhero__facts reveal" style="--d:.22s">
+          {facts.map((f) => <li>{f}</li>)}
+        </ul>
+        <p class="dhero__cta reveal" style="--d:.26s">
+          <a class="btn btn--primary btn--lg" href="#apply">{button}<Arrow /></a>
+        </p>
+      </div>
+    </div>
+    <div class="dhero__img" aria-hidden="true">
+      <img src="/media/diagnosis-hero.webp" alt="" width="1199" height="1312" decoding="async" />
+    </div>
+  </section>
 
-  <section class="sec sec--light">
+  <!-- 診断でわかること -->
+  <section class="sec sec--light" aria-labelledby="gets-h">
+    <div class="wrap split split--narrow">
+      <div class="split__sticky reveal">
+        <p class="eyebrow">WHAT YOU GET</p>
+        <h2 class="h-xl" id="gets-h">無料診断でわかる、<br />5つのこと<span class="dot">。</span></h2>
+      </div>
+      <ol class="gets">
+        {gets.map((g, i) => (
+          <li class="reveal" style={`--d:${i * 0.05}s`}>
+            <span class="num">{String(i + 1).padStart(2, '0')}</span>
+            <div>
+              <h3>{g.title}</h3>
+              <p>{g.text}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- 診断結果のお伝え方法 -->
+  <section class="sec sec--dark" aria-labelledby="how-h">
+    <div class="wrap">
+      <div class="sh reveal">
+        <p class="eyebrow">HOW IT WORKS</p>
+        <h2 class="h-xl" id="how-h">診断結果のお伝え方法<span class="dot">。</span></h2>
+      </div>
+      <ol class="cells cells--3 dsteps">
+        {steps.map((s, i) => (
+          <li class="cell reveal" style={`--d:${i * 0.08}s`}>
+            <span class="num">{String(i + 1).padStart(2, '0')}</span>
+            <h3 class="h-md">{s.title}</h3>
+            <p>{s.text}</p>
+          </li>
+        ))}
+      </ol>
+      <p class="dsteps__free reveal">診断後のご契約は必須ではありません。</p>
+      <p class="note reveal" style="margin-top:14px">診断は、公開されている情報から確認できる範囲で行います。視聴維持率などの非公開データが必要な場合は、別途共有をお願いすることがあります。</p>
+    </div>
+  </section>
+
+  <!-- お申し込み -->
+  <section class="sec sec--light" id="apply" aria-labelledby="apply-h">
     <div class="wrap formgrid">
       <div class="split__sticky reveal">
-        <p class="eyebrow" style="margin-bottom:20px">WHAT YOU GET</p>
-        <h2 class="h-lg">診断でわかること</h2>
-        <ol class="checks" style="margin-top:26px">
-          {checks.map((c, i) => (
-            <li><span class="num">{String(i + 1).padStart(2, '0')}</span>{c}</li>
-          ))}
-        </ol>
+        <p class="eyebrow" style="margin-bottom:20px">APPLY</p>
+        <h2 class="h-lg" id="apply-h">あなたの事業の可能性を、<br />一緒に見つけませんか<span class="dot">。</span></h2>
+        <ul class="promises" style="margin-top:28px">
+          {promises.map((p) => <li>{p}</li>)}
+        </ul>
         <div class="aside-box">
-          <h3>結果のお伝え方</h3>
-          <p>お申し込みから<Val k="replyDays" />にお伝えします。<Val k="resultMethod" /></p>
+          <h3>ご予算について</h3>
+          <p>この段階でご予算をうかがうことはありません。契約形態や料金は、診断のあとに事業内容を理解した上でご提案します。</p>
         </div>
       </div>
 
@@ -46,19 +126,22 @@ const checks = [
           <Field name="industry" label="業種" required type="select" options={['アスリート・格闘家', 'トレーナー・コーチ', 'ジム・スタジオ', '飲食店', '小売・サービス業', 'その他']} />
           <Field name="email" label="メールアドレス" required type="email" placeholder="例：mail@example.jp" autocomplete="email" inputmode="email" />
           <Field name="tel" label="電話番号" type="tel" placeholder="例：090-1234-5678" autocomplete="tel" inputmode="tel" />
-          <Field name="sns_account" label="SNSアカウント" required placeholder="InstagramのIDまたはURL">
+          <Field name="sns_account" label="SNSアカウント" required placeholder="InstagramのIDまたはURL" hint="アカウントがある場合はご入力ください。">
             <label class="check check--sub">
               <input type="checkbox" name="no_account" value="まだアカウントがない" data-noaccount />
               <span>まだアカウントがない</span>
             </label>
           </Field>
-          <Field name="goal" label="いちばん増やしたいもの" required type="select" options={['フォロワー', '問い合わせ・来店', '売上', '採用の応募', 'まだ決まっていない']} />
-          <Field name="trouble" label="いま困っていること" type="textarea" placeholder="例：投稿が続かない。何を撮ればいいかわからない。" />
+          <Choices name="purpose" label="SNSを活用する目的" required multiple options={purposes} />
+          <Field name="trouble" label="現在抱えている課題" type="textarea" placeholder="例：投稿が続かない。何を撮ればいいかわからない。" />
+          <Choices name="method" label="希望する診断方法" required options={['メール', 'オンライン相談', 'どちらでも可']} />
           <Consent />
 
           <div class="form__submit">
-            <button class="btn btn--primary btn--lg btn--block" type="submit">無料SNS診断を申し込む<Arrow /></button>
-            <p class="note">診断のあとに契約を急かすことはありません。</p>
+            <button class="btn btn--primary btn--lg btn--block" type="submit">{button}<Arrow /></button>
+            <ul class="promises promises--center">
+              {promises.map((p) => <li>{p}</li>)}
+            </ul>
           </div>
         </form>
 

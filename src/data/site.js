@@ -19,7 +19,7 @@ export const pending = {
   founded: '2025年3月',
   leadTime: '約2週間',  // 申し込みから最初の投稿まで
   replyDays: '2営業日以内', // 無料SNS診断の結果を返すまで
-  resultMethod: null,   // 例: 'メールでお送りします。'
+  resultMethod: 'メール、またはご希望に応じてオンラインでご説明します。',
   supportStart: '9月21日', // 事例の支援開始（2026年◯月◯日 の 月日）
   customerComment: null, // 事例のお客様からもらった言葉（作文しない）
   caseInstagram: 'ffpro_classic_9', // 事例のお客様のInstagram（@なし）。入れると、事例カードと事例ページに「現在のアカウントを見る」が出ます

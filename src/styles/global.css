@@ -4396,6 +4396,230 @@ a.row:hover {
   color: var(--muted);
   margin-bottom: 6px;
 }
+/* 無料SNS診断：ファーストビュー。左に見出し、右に画像（スマホは見出しの下に画像） */
+.dhero {
+  position: relative;
+  background: var(--ink-900);
+  color: #fff;
+  --line: var(--line-d);
+  --muted: #c5cad6;
+  --accent: var(--signal);
+  overflow: hidden;
+  isolation: isolate;
+  border-bottom: 1px solid var(--line-d);
+}
+.dhero__in {
+  position: relative;
+  z-index: 1;
+  padding-block: calc(var(--hdr-h) + clamp(44px, 7vw, 96px)) clamp(8px, 2vw, 24px);
+}
+.dhero .eyebrow {
+  margin-bottom: 22px;
+}
+.dhero .lead {
+  margin-top: 24px;
+  max-width: 33em;
+}
+.dhero .lead.dhero__sub {
+  margin-top: 10px;
+  font-size: 0.9375rem;
+}
+.dhero__facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 28px;
+}
+.dhero__facts li,
+.promises li {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-jp);
+  font-size: 0.875rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+.dhero__facts li {
+  padding: 8px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.05);
+}
+.dhero__facts li::before,
+.promises li::before {
+  content: '';
+  flex: none;
+  width: 0.5em;
+  height: 0.85em;
+  margin-top: -0.25em;
+  border: solid var(--accent);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+.dhero__cta {
+  margin-top: 30px;
+}
+.dhero__img {
+  position: relative;
+  height: clamp(280px, 78vw, 420px);
+  margin-top: -8px;
+  -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, #000 26%);
+  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, #000 26%);
+}
+.dhero__img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 78% 80%;
+}
+@media (min-width: 1024px) {
+  .dhero__in {
+    padding-block: calc(var(--hdr-h) + clamp(64px, 7vw, 104px)) clamp(72px, 8vw, 112px);
+  }
+  .dhero__txt {
+    max-width: min(56%, 660px);
+  }
+  .dhero__img {
+    position: absolute;
+    inset: 0 0 0 auto;
+    width: min(54%, 900px);
+    height: auto;
+    margin: 0;
+    -webkit-mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0) 0%, #000 42%);
+    mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0) 0%, #000 42%);
+  }
+  .dhero__img img {
+    object-position: 60% 78%;
+  }
+}
+/* 無料診断でわかること */
+.gets {
+  display: grid;
+  border-top: 1px solid var(--line);
+}
+.gets li {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: clamp(16px, 2.6vw, 30px);
+  padding: clamp(20px, 2.8vw, 30px) 0;
+  border-bottom: 1px solid var(--line);
+}
+.gets .num {
+  padding-top: 0.35em;
+}
+.gets h3 {
+  font-family: var(--font-jp);
+  font-size: clamp(1.125rem, 2vw, 1.375rem);
+  font-weight: 800;
+  line-height: 1.5;
+}
+.gets p {
+  margin-top: 6px;
+  font-size: 0.9375rem;
+  line-height: 1.9;
+  color: var(--muted);
+}
+/* 診断結果のお伝え方法 */
+.dsteps {
+  margin-top: clamp(32px, 5vw, 56px);
+}
+.dsteps .cell {
+  gap: 12px;
+}
+.dsteps .cell h3 {
+  margin-top: clamp(8px, 1.6vw, 20px);
+}
+.dsteps .cell p {
+  font-size: 0.9375rem;
+  line-height: 1.9;
+  color: var(--muted);
+}
+.dsteps__free {
+  margin-top: clamp(26px, 4vw, 40px);
+  font-family: var(--font-jp);
+  font-size: clamp(1.0625rem, 2vw, 1.3125rem);
+  font-weight: 800;
+  line-height: 1.6;
+}
+/* 「完全無料・契約義務なし・2営業日以内に返信」 */
+.promises {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 22px;
+}
+.promises--center {
+  justify-content: center;
+  color: var(--txt-l-2);
+}
+.promises--center li {
+  font-size: 0.8125rem;
+}
+/* フォームの選択肢（チェック・ラジオ） */
+.field--group {
+  min-width: 0;
+  margin-inline: 0;
+  padding: 0;
+  border: 0;
+}
+.field--group legend {
+  padding: 0;
+  flex-wrap: wrap;
+}
+.field__multi {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--txt-l-2);
+}
+.choices {
+  display: grid;
+  gap: 8px;
+}
+@media (min-width: 560px) {
+  .choices {
+    grid-template-columns: 1fr 1fr;
+  }
+  .choices--row {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+.choice {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 50px;
+  padding: 10px 14px;
+  border: 1px solid #c2c8d6;
+  border-radius: var(--radius-s);
+  background: #fafbfd;
+  font-family: var(--font-jp);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  cursor: pointer;
+  transition: border-color 0.2s, background-color 0.2s, box-shadow 0.2s;
+}
+.choice:hover {
+  border-color: #8790a6;
+}
+.choice input {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  accent-color: var(--violet);
+  cursor: pointer;
+}
+.choice:has(input:checked) {
+  border-color: var(--violet);
+  background: #f4f1ff;
+}
+.choice:has(input:focus-visible) {
+  box-shadow: 0 0 0 3px rgba(118, 87, 246, 0.28);
+}
+.field--group.is-invalid .choice {
+  border-color: #c4220f;
+  background: #fff6f4;
+}
 .form {
   background: var(--card);
   border: 1px solid var(--line-l);

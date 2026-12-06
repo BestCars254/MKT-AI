@@ -1,0 +1,22 @@
+---
+/* フォームの選択肢（複数選べるチェック、または1つだけ選ぶラジオ）。
+   必須のときは「1つ以上選んでいるか」を main.js がまとめて確かめる（data-group） */
+const { name, label, required = false, multiple = false, options = [] } = Astro.props;
+const id = `f-${name}`;
+---
+<fieldset class="field field--group" data-group={name} data-required={required ? '' : undefined} data-label={label} aria-describedby={`${id}-err`}>
+  <legend class="field__label">
+    {label}
+    <span class={required ? 'req' : 'opt-badge'}>{required ? '必須' : '任意'}</span>
+    {multiple && <span class="field__multi">複数選択可</span>}
+  </legend>
+  <div class:list={['choices', !multiple && 'choices--row']}>
+    {options.map((o) => (
+      <label class="choice">
+        <input type={multiple ? 'checkbox' : 'radio'} name={multiple ? `${name}[]` : name} value={o} />
+        <span>{o}</span>
+      </label>
+    ))}
+  </div>
+  <p class="field__err" id={`${id}-err`} data-err={`${name}-group`} role="alert"></p>
+</fieldset>

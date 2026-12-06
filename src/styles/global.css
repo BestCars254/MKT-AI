@@ -1323,17 +1323,61 @@ details.cell[open] .cell__plus::after {
   font-size: clamp(1.375rem, 2.7vw, 2rem);
   line-height: 1.5;
   letter-spacing: 0.01em;
-  word-break: auto-phrase;
   line-break: strict;
 }
+.why__title span {
+  display: inline-block;
+}
 .why__sum {
-  margin-top: clamp(14px, 1.8vw, 20px);
-  padding-top: clamp(14px, 1.8vw, 20px);
-  border-top: 1px solid var(--line);
-  font-size: 0.9375rem;
+  font-size: 1rem;
   line-height: 1.8;
   color: var(--muted);
   word-break: auto-phrase;
+}
+@media (max-width: 899px) {
+  .why__sum {
+    padding-top: clamp(16px, 2vw, 22px);
+    border-top: 1px solid var(--line);
+  }
+}
+/* 本文は「くわしく読む」で開く */
+.why__more {
+  margin-top: clamp(18px, 2.4vw, 26px);
+  border-top: 1px solid var(--line);
+}
+.why__more > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 0 0;
+  cursor: pointer;
+  list-style: none;
+  font-family: var(--font-jp);
+  font-weight: 700;
+  font-size: 0.9375rem;
+}
+.why__more > summary::-webkit-details-marker {
+  display: none;
+}
+.why__more > summary .cell__plus {
+  color: var(--accent);
+}
+.why__more[open] .cell__plus::after {
+  transform: translate(-50%, -50%) rotate(0deg);
+}
+.why__close,
+.why__more[open] .why__open {
+  display: none;
+}
+.why__more[open] .why__close {
+  display: inline;
+}
+.why__more .why__body {
+  padding-top: clamp(18px, 2.4vw, 26px);
+}
+.why__card--lead .why__more > summary .cell__plus {
+  color: #fff;
 }
 .why__sum b {
   display: block;
@@ -1402,6 +1446,12 @@ details.cell[open] .cell__plus::after {
   line-height: 1.5;
   letter-spacing: 0.01em;
   word-break: auto-phrase;
+}
+.why__claim > span {
+  display: inline-block;
+}
+.why__sum {
+  text-wrap: balance;
 }
 .why__by {
   margin-top: 16px;

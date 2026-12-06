@@ -1015,8 +1015,13 @@ body.is-locked .hdr {
   border-radius: var(--r);
   background: linear-gradient(145deg, #2c3370, #090c22 42%, #0b0f2a);
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.26), inset 0 0 0 2px rgba(6, 8, 22, 0.9);
+  transform-style: preserve-3d;
 }
+/* 画面は、枠の面より少しだけ手前に置く。
+   同じ奥行きのままだと、iPhone の Safari では枠と画面のどちらが手前かが揺れに合わせて入れ替わり、
+   画面の中身が枠の裏に隠れて消える */
 .iph__screen {
+  transform: translateZ(1.5px);
   position: relative;
   width: 100%;
   height: 100%;

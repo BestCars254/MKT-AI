@@ -2093,12 +2093,54 @@ a.work:hover {
   font-weight: 700;
   color: inherit;
 }
+.close__note {
+  font-size: 0.875rem;
+  line-height: 1.7;
+  text-align: center;
+  color: var(--muted);
+}
 .close--signal .eyebrow {
   color: rgba(255, 255, 255, 0.9);
 }
 .close--dark {
   border-top: 1px solid var(--line-d);
   background: radial-gradient(70% 120% at 100% 0%, rgba(118, 87, 246, 0.26), transparent 60%), var(--ink-800);
+}
+
+/* ---------- よくある質問（専用ページの分類） ---------- */
+.faq-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: clamp(32px, 5vw, 56px);
+}
+.faq-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 16px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.faq-nav a:hover {
+  border-color: var(--signal-deep);
+  color: var(--signal-deep);
+}
+.faq-group {
+  scroll-margin-top: 96px;
+}
+.faq-group + .faq-group {
+  margin-top: clamp(48px, 7vw, 80px);
+}
+.faq-group__h {
+  font-family: var(--font-jp);
+  font-weight: 800;
+  font-size: clamp(1.25rem, 2.4vw, 1.625rem);
+  line-height: 1.5;
+  margin-bottom: 8px;
 }
 
 /* ---------- footer ---------- */

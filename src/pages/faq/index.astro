@@ -2,7 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
 import Faq from '../../components/Faq.astro';
-import { faqs, media } from '../../data/site.js';
+import { faqs, faqGroups, closingPlan, media } from '../../data/site.js';
 const jsonld = {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
@@ -13,13 +13,19 @@ const jsonld = {
   })),
 };
 ---
-<Base title="よくある質問" description="料金、撮影、契約期間、対応エリアなど、お申し込み前によくいただく質問にお答えします。" jsonld={jsonld}>
+<Base title="よくある質問" description="料金と契約形態、撮影とコンテンツ制作、SNS運用について、お申し込み前によくいただく質問にお答えします。" jsonld={jsonld} closing={closingPlan}>
   <PageHero label="FAQ" title="よくある質問" image={media.pageHero.faq} note="PHOTO No.8 ／ 16:9 ／ 素材待ち" />
   <section class="sec sec--light" aria-label="質問と回答">
     <div class="wrap" style="max-width:calc(920px + var(--gutter) * 2)">
-      <div class="reveal">
-        <Faq items={faqs} />
-      </div>
+      <nav class="faq-nav reveal" aria-label="質問の分類">
+        {faqGroups.map((g) => <a href={`#${g.id}`}>{g.name}</a>)}
+      </nav>
+      {faqGroups.map((g) => (
+        <section class="faq-group reveal" id={g.id} aria-labelledby={`${g.id}-h`}>
+          <h2 class="faq-group__h" id={`${g.id}-h`}>{g.name}</h2>
+          <Faq items={faqs.filter((f) => f.group === g.id)} />
+        </section>
+      ))}
     </div>
   </section>
 </Base>

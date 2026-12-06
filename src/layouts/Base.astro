@@ -8,7 +8,7 @@ import Closing from '../components/Closing.astro';
 import MobileBar from '../components/MobileBar.astro';
 import { brand, DRAFT } from '../data/site.js';
 
-/* title: ページ名（トップは省略） / closing: 'dark' | 'signal' | false / bar: スマホ下部の固定バー */
+/* title: ページ名（トップは省略） / closing: 'dark' | 'signal' | false | 文面を差し替えるオブジェクト / bar: スマホ下部の固定バー */
 const { title, description = brand.description, closing = 'dark', bar = true, jsonld } = Astro.props;
 const fullTitle = title ? `${title}｜${brand.name}` : `${brand.name}｜${brand.tagline}`;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
@@ -60,7 +60,7 @@ const org = {
     <Header />
     <main id="main">
       <slot />
-      {closing && <Closing variant={closing} />}
+      {closing && (typeof closing === 'string' ? <Closing variant={closing} /> : <Closing {...closing} />)}
     </main>
     <Footer />
     {bar && <MobileBar />}

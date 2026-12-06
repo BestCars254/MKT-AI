@@ -21,7 +21,7 @@ Node.js は 22 以上が必要です。
 | サービス | `/services/` | `src/pages/services/index.astro` |
 | 事例一覧 | `/works/` | `src/pages/works/index.astro` |
 | 事例詳細 | `/works/instagram/` | `src/pages/works/instagram.astro` |
-| プラン | `/plans/` | `src/pages/plans/index.astro` |
+| ご支援プラン | `/plans/` | `src/pages/plans/index.astro` |
 | 会社概要 | `/company/` | `src/pages/company/index.astro` |
 | よくある質問 | `/faq/` | `src/pages/faq/index.astro` |
 | 無料SNS診断 | `/diagnosis/` | `src/pages/diagnosis/index.astro` |

@@ -2,33 +2,34 @@
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
 import Arrow from '../../components/Arrow.astro';
-import { plans, planRows, media } from '../../data/site.js';
+import { plans, planRows, contracts, policy, closingPlan, media } from '../../data/site.js';
 const num = (s) => s.replace(/(\d+)/, '<b>$1</b>');
 ---
-<Base title="プラン" description="LIGHT・STANDARD・PREMIUMの3つのプラン。動画制作だけ、投稿まで、売上づくりまで。目的に合わせて選べます。料金は無料SNS診断のあとにお見積りします。">
+<Base title="ご支援プラン" description="決められたプランにお客様を合わせるのではなく、事業課題や目標に合わせて、支援内容と契約形態を個別に設計します。月額固定型のほか、成果報酬型もご相談いただけます。" closing={closingPlan}>
   <PageHero
-    label="PLANS"
-    title={'目的に合わせて、\n選べる3つのプラン。'}
-    lead="まずは動画をつくる。投稿まで任せる。売上づくりまで一緒に走る。いま必要なところから始められます。"
+    label="SUPPORT PLANS"
+    title={'お客様の事業に合わせて、\nプランを設計します。'}
+    lead={`${policy}事業課題や目標を伺ったうえで、支援内容と契約形態を個別にご提案します。`}
     image={media.pageHero.plans}
     note="PHOTO No.8 ／ 16:9 ／ 素材待ち"
   />
 
-  <section class="sec sec--light" aria-label="プランの比較">
+  <section class="sec sec--light" aria-labelledby="scope-h">
     <div class="wrap">
+      <div class="sh reveal">
+        <p class="eyebrow">SUPPORT SCOPE</p>
+        <h2 class="h-lg" id="scope-h">支援範囲の目安</h2>
+        <p class="sh__lead">下の3つは、設計の出発点です。必要な支援を組み合わせて、お客様ごとに内容を調整します。</p>
+      </div>
       <div class="plans">
         {plans.map((p, i) => (
           <article class:list={['plan', 'reveal', p.recommended && 'plan--rec']} style={`--d:${i * 0.08}s`} aria-labelledby={`plan-${p.id}`}>
-            {p.recommended && <span class="plan__badge">おすすめ</span>}
             <p class="plan__pos">{p.position}</p>
-            <h2 class="plan__name" id={`plan-${p.id}`}>{p.name}</h2>
+            <h3 class="plan__name" id={`plan-${p.id}`}>{p.name}</h3>
             <p class="plan__target">{p.target}</p>
-            <dl>
-              <div class="plan__price"><dt>月額</dt><dd>お見積り</dd></div>
-            </dl>
             <dl class="plan__vol">
-              <div><dt>リール動画</dt><dd set:html={num(p.reels)} /></div>
-              <div><dt>撮影</dt><dd set:html={num(p.shoot)} /></div>
+              <div><dt>リール動画（目安）</dt><dd set:html={num(p.reels)} /></div>
+              <div><dt>撮影（目安）</dt><dd set:html={num(p.shoot)} /></div>
             </dl>
             <ul class="plan__list">
               {planRows.map((r) => (
@@ -42,11 +43,29 @@ const num = (s) => s.replace(/(\d+)/, '<b>$1</b>');
           </article>
         ))}
       </div>
+    </div>
+  </section>
 
+  <section class="sec sec--dark sec--deep" aria-labelledby="contract-h">
+    <div class="wrap">
+      <div class="sh reveal">
+        <p class="eyebrow">CONTRACT</p>
+        <h2 class="h-lg chunks" id="contract-h"><span>契約形態も、</span><span>事業に合わせて<span class="dot">。</span></span></h2>
+        <p class="sh__lead">月額固定型だけでなく、成果報酬型にも対応しています。どの形が合うかは、無料SNS診断でお話を伺ってからご提案します。</p>
+      </div>
+      <div class="cells cells--2 reveal">
+        {contracts.map((c) => (
+          <div class="cell">
+            <p class="cell__label"><span class="cell__en">{c.en}</span></p>
+            <h3 class="cell__title">{c.name}</h3>
+            <p class="cell__desc">{c.text}</p>
+          </div>
+        ))}
+      </div>
       <ul class="notes reveal">
-        <li>料金は、無料SNS診断のあとにお見積りでご案内します。</li>
-        <li>最低契約期間は3ヶ月です。SNSは続けて初めて数字が動くためです。</li>
-        <li>撮影は訪問を基本とし、全国に対応しています。</li>
+        <li>具体的な料金は、無料SNS診断の際にお伝えします。</li>
+        <li>契約期間は、支援内容や契約形態によって異なります。ご契約前に詳しくご説明します。</li>
+        <li>撮影は訪問が基本です。遠方の場合は、場所とスケジュールに応じて対応可否をご案内します。</li>
       </ul>
     </div>
   </section>
@@ -60,7 +79,7 @@ const num = (s) => s.replace(/(\d+)/, '<b>$1</b>');
       <div class="opt reveal">
         <h3 class="h-md" style="display:flex;gap:14px;align-items:baseline"><span class="num">06</span>デジタル広告運用</h3>
         <p>自然投稿だけでは届きにくい潜在顧客に対し、目的に合わせた広告配信を実施します。</p>
-        <span class="opt__price">お見積り</span>
+        <span class="opt__price">個別にご提案</span>
       </div>
       <p class="reveal" style="margin-top:32px"><a class="link" href="/services/">サービスの詳細を見る<Arrow /></a></p>
     </div>

@@ -17,6 +17,13 @@
     Referrer-Policy = "strict-origin-when-cross-origin"
     X-Frame-Options = "SAMEORIGIN"
 
+# 以前のアドレス（Netlify のサブドメイン）で来た人を、独自ドメインへ
+[[redirects]]
+  from = "https://mkt-and-ai.netlify.app/*"
+  to = "https://markato-ai.com/:splat"
+  status = 301
+  force = true
+
 [[redirects]]
   from = "/works/pro-bodybuilder/*"
   to = "/works/instagram/"

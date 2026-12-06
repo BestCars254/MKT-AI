@@ -57,7 +57,7 @@ import { brand, pending, has, v } from '../../data/site.js';
           メール：{has('email') ? <a href={`mailto:${pending.email}`}>{pending.email}</a> : <span class="todo">{v('email')}</span>}
         </p>
 
-        <p style="margin-top:2.4em" class="muted">制定日：<Val k="privacyDate" /><br />{brand.operator}　代表取締役　{brand.ceo}</p>
+        <p style="margin-top:2.4em" class="muted">{has('privacyDate') && <>制定日：<Val k="privacyDate" /><br /></>}{brand.operator}　代表取締役　{brand.ceo}</p>
       </div>
     </div>
   </section>

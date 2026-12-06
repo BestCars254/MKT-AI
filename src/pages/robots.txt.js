@@ -3,6 +3,6 @@ import { DRAFT } from '../data/site.js';
 export function GET({ site }) {
   const body = DRAFT
     ? 'User-agent: *\nDisallow: /\n'
-    : `User-agent: *\nAllow: /\n`;
+    : `User-agent: *\nAllow: /\n\nSitemap: ${new URL('/sitemap.xml', site).href}\n`;
   return new Response(body, { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
 }

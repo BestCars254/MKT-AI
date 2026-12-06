@@ -6,8 +6,9 @@
      ファイルは public/media/ に置き、"/media/xxx.jpg" の形で指定します。
    ========================================================================== */
 
-/** 公開前は true。検索エンジンに登録されない設定（noindex）になります。公開時に false へ。 */
-export const DRAFT = true;
+/** 公開前は true。検索エンジンに登録されない設定（noindex）になります。
+    2026年12月、独自ドメイン（markato-ai.com）につないで公開（false）にしました。 */
+export const DRAFT = false;
 
 /* ---------- 連絡先と未確定の情報（null のものは【…】で表示されます） ---------- */
 export const pending = {

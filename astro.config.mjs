@@ -1,8 +1,7 @@
 import { defineConfig } from 'astro/config';
 
-// 公開URL。Netlify ではビルド時に URL が自動で入ります。
-// 独自ドメインが決まったら、下の予備値を書き換えてください。
-const site = process.env.URL || 'https://mkt-ai.example';
+// 公開URL（独自ドメイン）。ページの正式なURL・サイトマップ・SNSで共有したときの表示に使う
+const site = 'https://markato-ai.com';
 
 export default defineConfig({
   site,

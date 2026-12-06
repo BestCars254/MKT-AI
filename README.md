@@ -71,5 +71,10 @@ Node.js は 22 以上が必要です。
 - [ ] 代表メッセージとプライバシーポリシーを、ご本人・会社として確認する
 - [ ] 事例のお客様のコメントを入れる
 - [ ] フォームのテスト送信をして、通知が届くか確認する
-- [ ] 独自ドメインを設定する（`astro.config.mjs` の予備URLも書き換える）
-- [ ] `src/data/site.js` の `DRAFT` を `false` にする（検索エンジンへの登録が始まります）
+- [x] 独自ドメインを設定する（markato-ai.com。`astro.config.mjs` の `site`）
+- [x] `src/data/site.js` の `DRAFT` を `false` にする（検索エンジンへの登録が始まります）
+
+## 検索エンジン
+
+- サイトマップ：`https://markato-ai.com/sitemap.xml`（`src/pages` のページから自動でつくる。Search Console に登録する）
+- 以前のアドレス `mkt-and-ai.netlify.app` は、独自ドメインへ転送している（`netlify.toml`）

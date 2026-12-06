@@ -43,9 +43,9 @@ Node.js は 22 以上が必要です。
 - 代表写真：`public/media/ceo.webp`
 - 事例はお客様の名前や写真を出さず、数字で見せています（`src/data/site.js` の `caseResult`）。創業ストーリーの数字と同じにそろえてください
 - 動画：`public/media/reels/`（縦 720×1280 に軽量化した mp4 と、表紙の webp）。事例ページに出す動画は `caseReels`、そのほかの動画は `otherReels`
-- トップのiPhone画面で流れる短い動画：`public/media/reels/hero-screen.mp4`（音なし・約6秒）、その1コマ目 `hero-screen.webp`、動画が自動再生できない端末用の動く画像 `hero-screen-anim.webp`
+- トップのiPhone画面で順に流れる短い動画（制作動画の例）：`public/media/reels/hero-clip-01.mp4`〜`04`（音なし・各 約3.6秒）、その1コマ目 `hero-clip-0X.webp`、動画が自動再生できない端末用の動く画像 `hero-clip-0X-anim.webp`。一覧と表示名は `src/data/site.js` の `heroClips`
 - トップのiPhone画面に出すInstagramの分析画面（実物）：`public/media/insights.webp`
-- トップのiPhoneまわりに出る数字：`src/data/site.js` の `insights`（Instagramインサイトの実数）。計測期間は `pending.insightsPeriod`
+- トップのiPhoneの左のパネル（分析結果）に出る数字：`src/data/site.js` の `insights`（Instagramインサイトの実数）。計測期間は `pending.insightsPeriod`
 
 まだ届いていない素材：No.1・No.2（トップのヒーロー動画 16:9）、No.8（下層ページのヒーロー画像）、No.9（撮影風景）
 

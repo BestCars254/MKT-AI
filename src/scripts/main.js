@@ -198,19 +198,31 @@ if (window.matchMedia('(max-width: 899px)').matches) {
 }
 
 /* ---- ファーストビューの演出 ----
-   1 登場前 → 2 iPhoneの登場 → 3 制作動画 → 4 実績の画面とデータカード → 3 → 4 …と繰り返す。
+   1 登場前 → 2 iPhoneの登場 → 3 再生中。
+   再生中は、制作動画を2本流すごとに分析結果をはさみ、これを繰り返す。
    data-scene は HeroStage.astro の中の小さなスクリプトが最初に付ける。
    付いていないとき（動きを減らす設定など）は、静止画のまま何もしない。 */
 const stage = $('[data-stage]');
 if (stage && stage.dataset.scene) {
-  let video = $('video', stage);
+  const slides = $$('[data-slide]', stage);
+  const clips = slides.filter((el) => el.dataset.slide !== 'data');
+  const rows = $$('[data-clip]', stage);
   const nums = $$('[data-n]', stage);
-  let scene = 1;
-  let cycles = 0;
+  const CLIP = 3600;
+  const DATA = 7200;
+  /* 再生の順番。例：0, 1, data, 2, 3, data */
+  const order = [];
+  clips.forEach((_, i) => {
+    order.push(i);
+    if (i % 2 === 1 || i === clips.length - 1) order.push('data');
+  });
+  let pos = -1;
   let timer = 0;
   let onScreen = true;
+  let blocked = false;
+  let checked = false;
   const active = () => onScreen && !document.hidden;
-  const hold = () => ({ 1: 150, 2: 1600, 3: cycles ? 5600 : 3400, 4: 6800 })[scene];
+  stage.style.setProperty('--dur', `${CLIP}ms`);
 
   nums.forEach((el) => {
     el.style.display = 'inline-block';
@@ -218,83 +230,152 @@ if (stage && stage.dataset.scene) {
     el.style.textAlign = 'right';
   });
   const count = () => {
-    const start = performance.now() + 450;
+    const start = performance.now() + 500;
     const tick = (now) => {
       const t = Math.min(1, Math.max(0, (now - start) / 1500));
       const eased = 1 - Math.pow(1 - t, 3);
       nums.forEach((el) => {
         el.textContent = Math.round(Number(el.dataset.n) * eased).toLocaleString('en-US');
       });
-      if (t < 1 && scene === 4) requestAnimationFrame(tick);
+      if (t < 1 && stage.dataset.view === 'data') requestAnimationFrame(tick);
       else nums.forEach((el) => (el.textContent = Number(el.dataset.n).toLocaleString('en-US')));
     };
     requestAnimationFrame(tick);
   };
 
   /* 動画の自動再生が止められる端末（iPhoneの低電力モードなど）では、同じ内容の動く画像に差し替える */
-  const useImage = () => {
-    if (!video || !video.dataset.fallback) return;
+  const toImage = (i) => {
+    const el = clips[i];
+    if (!el || el.tagName !== 'VIDEO' || !el.dataset.fallback) return;
     const img = new Image();
-    img.className = video.className;
+    img.className = el.className;
     img.alt = '';
     img.decoding = 'async';
-    img.src = video.dataset.fallback;
-    video.replaceWith(img);
-    video = null;
+    img.dataset.slide = el.dataset.slide;
+    img.src = el.dataset.fallback;
+    el.replaceWith(img);
+    clips[i] = img;
+    slides[slides.indexOf(el)] = img;
   };
-  let checked = false;
-  const play = () => {
-    if (!video) return;
-    const v = video;
-    v.play()?.catch((err) => err?.name === 'NotAllowedError' && useImage());
+  /* 次に流す動画は、出番の少し前に読み込みを始める（最初から全部は読み込まない） */
+  const prepare = (i) => {
+    const el = clips[i];
+    if (!el || el.tagName !== 'VIDEO') return;
+    if (blocked) return toImage(i);
+    if (el.getAttribute('src')) return;
+    el.poster = el.dataset.poster;
+    el.preload = 'auto';
+    el.src = el.dataset.src;
+  };
+  const play = (i) => {
+    prepare(i);
+    const el = clips[i];
+    if (!el || el.tagName !== 'VIDEO') return;
+    try {
+      el.currentTime = 0;
+    } catch {}
+    el.play()?.catch((err) => {
+      if (err?.name !== 'NotAllowedError') return;
+      blocked = true;
+      toImage(i);
+    });
     if (checked) return;
     checked = true;
     /* 再生を頼んで2.5秒たっても1コマも進んでいなければ、再生できない端末とみなす */
     setTimeout(() => {
-      if (video !== v) return;
-      if (active() && scene !== 4 && v.readyState >= 2 && v.currentTime === 0) useImage();
-      else if (v.currentTime === 0) checked = false;
+      if (clips[i] !== el) return;
+      if (active() && order[pos] === i && el.readyState >= 2 && el.currentTime === 0) {
+        blocked = true;
+        toImage(i);
+      } else if (el.currentTime === 0) checked = false;
     }, 2500);
   };
-  const restart = () => {
-    if (!video) return;
-    try {
-      video.currentTime = 0;
-    } catch {}
-    play();
-  };
 
-  const next = () => {
-    clearTimeout(timer);
-    if (active()) timer = setTimeout(() => go(scene === 4 ? 3 : scene + 1), hold());
-  };
-  const go = (n) => {
-    const from = scene;
-    scene = n;
-    stage.dataset.scene = String(n);
-    if (n === 2 || (n === 3 && from === 4)) restart();
-    if (n === 4) {
-      cycles += 1;
-      stage.classList.add('has-cards');
-      count();
-      setTimeout(() => scene === 4 && video?.pause(), 900);
+  /* 画面の切り替え方。動画から動画へは、リールをめくるように下から上へ送る（swipe）。
+     動画と分析結果のあいだは、重ねてゆっくり入れ替える（fade） */
+  const show = (id) => {
+    const from = slides.find((el) => el.classList.contains('is-on'));
+    const to = slides.find((el) => el.dataset.slide === String(id));
+    stage.dataset.view = id === 'data' ? 'data' : 'video';
+    rows.forEach((el) => el.classList.remove('is-on'));
+    if (from !== to) {
+      stage.dataset.fx = from && from.dataset.slide !== 'data' && id !== 'data' ? 'swipe' : 'fade';
+      slides.forEach((el) => el.classList.remove('is-out', 'is-pre'));
+      to.classList.add('is-pre');
     }
-    next();
+    void stage.offsetWidth; // 入ってくる画面の出発点と、進み具合の線の出発点を確定させる
+    if (from !== to) {
+      from?.classList.replace('is-on', 'is-out');
+      to.classList.replace('is-pre', 'is-on');
+    }
+    rows.forEach((el) => el.classList.toggle('is-on', el.dataset.clip === String(id)));
+    if (id === 'data') count();
+    else play(id);
+    /* 前の動画は、切り替えが終わってから止める */
+    setTimeout(() => {
+      clips.forEach((el, i) => order[pos] !== i && el.pause?.());
+    }, 1500);
+    /* 次の動画の準備 */
+    const upcoming = order.slice(pos + 1).concat(order).find((n) => n !== 'data' && n !== id);
+    if (upcoming != null) setTimeout(() => prepare(upcoming), 700);
+  };
+  const run = (p) => {
+    clearTimeout(timer);
+    const first = pos < 0;
+    pos = p % order.length;
+    if (first) {
+      stage.dataset.scene = '2';
+      setTimeout(() => (stage.dataset.scene = '3'), 1700);
+    }
+    const id = order[pos];
+    show(id);
+    timer = setTimeout(() => run(pos + 1), (id === 'data' ? DATA : CLIP) + (first ? 900 : 0));
   };
   const sync = () => {
     stage.classList.toggle('is-paused', !active());
-    if (active()) {
-      if (scene === 2 || scene === 3) play();
-      next();
-    } else {
-      clearTimeout(timer);
-      video?.pause();
-    }
+    clearTimeout(timer);
+    if (!active()) return clips.forEach((el) => el.pause?.());
+    if (pos < 0) timer = setTimeout(() => run(0), 150);
+    else run(pos);
   };
+
+  /* 見出しや動画の名前を押すとその画面に、iPhoneを押すと次の画面に切り替える */
+  stage.addEventListener('click', (e) => {
+    if (pos < 0) return;
+    const row = e.target.closest('[data-clip]');
+    const tab = e.target.closest('[data-go]');
+    const cur = order[pos];
+    if (row) return run(order.indexOf(Number(row.dataset.clip)));
+    if (e.target.closest('.iph')) return run(pos + 1);
+    if (!tab) return;
+    if (tab.dataset.go === 'data' && cur !== 'data') run(order.indexOf('data', pos));
+    if (tab.dataset.go === 'video' && cur === 'data') run(pos + 1);
+  });
+
+  /* マウスで見ているときは、ポインターの位置に合わせてiPhoneを少しだけ傾ける */
+  const hero = stage.closest('.hero');
+  if (hero && matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    let raf = 0;
+    hero.addEventListener('pointermove', (e) => {
+      if (raf) return;
+      raf = requestAnimationFrame(() => {
+        raf = 0;
+        const r = stage.getBoundingClientRect();
+        const clamp = (n) => Math.max(-1, Math.min(1, n));
+        stage.style.setProperty('--mx', clamp((e.clientX - (r.left + r.width * 0.7)) / (innerWidth * 0.5)).toFixed(3));
+        stage.style.setProperty('--my', clamp((e.clientY - (r.top + r.height / 2)) / (innerHeight * 0.5)).toFixed(3));
+      });
+    });
+    hero.addEventListener('pointerleave', () => {
+      stage.style.setProperty('--mx', 0);
+      stage.style.setProperty('--my', 0);
+    });
+  }
+
   new IntersectionObserver(([e]) => {
     onScreen = e.isIntersecting;
     sync();
   }).observe(stage);
   document.addEventListener('visibilitychange', sync);
-  next();
+  sync();
 }

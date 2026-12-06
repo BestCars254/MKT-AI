@@ -1,13 +1,16 @@
 ---
 /* トップのファーストビュー右側（スマホでは上側）の演出。
-   立体のiPhoneの画面で「制作動画」と「実績の画面」を交互に見せ、まわりに実績のデータカードを出す。
-   ・場面の切り替えは src/scripts/main.js が data-scene を書き換えて行う
+   右に立体のiPhone、左に説明のパネルを置く。
+   iPhoneの画面では「制作動画の例」を順に流し、あいだに「分析結果」（Instagramの分析画面）をはさむ。
+   パネルは、いま何を見せているか（動画の名前／分析の数字）を表示する。
+   ・切り替えは src/scripts/main.js が行う（data-scene・data-view・is-on を書き換える）
    ・data-scene が無いとき（動きを減らす設定、スクリプトが動かない環境）は、
-     実績の画面とデータカードを並べた静止画として表示される
-   ・数字は src/data/site.js の insights（Instagramインサイトの実数）だけを使う */
-import { media, insights, insightsNote, pending, has, v } from '../data/site.js';
+     分析結果の画面と数字を並べた静止画として表示される
+   ・動画は src/data/site.js の heroClips、数字は insights（Instagramインサイトの実数）だけを使う */
+import { media, heroClips, insights, insightsNote, pending, has, v } from '../data/site.js';
 
 const num = (n) => n.toLocaleString('en-US');
+const no = (i) => String(i + 1).padStart(2, '0');
 /* 前の期間を1としたときの今回の大きさ。+574% なら 6.74倍なので、前の期間の棒は 1/6.74 */
 const prev = (delta) => Math.round((100 / (1 + delta / 100)) * 10) / 10;
 const byId = Object.fromEntries(insights.map((i) => [i.id, i]));
@@ -18,22 +21,23 @@ const seed = (i, k) => {
   const x = Math.sin(i * 127.1 + k * 311.7) * 43758.5453;
   return x - Math.floor(x);
 };
-const particles = Array.from({ length: 18 }, (_, i) => ({
+const particles = Array.from({ length: 16 }, (_, i) => ({
   x: Math.round(seed(i, 1) * 100),
   y: Math.round(10 + seed(i, 2) * 84),
   s: (2 + seed(i, 3) * 3).toFixed(1),
   t: (7 + seed(i, 4) * 8).toFixed(1),
   dl: (-seed(i, 5) * 14).toFixed(1),
   dx: Math.round((seed(i, 6) - 0.5) * 60),
-  o: (0.35 + seed(i, 7) * 0.5).toFixed(2),
+  o: (0.3 + seed(i, 7) * 0.45).toFixed(2),
   c: i % 3 === 0 ? '#ac75ff' : i % 3 === 1 ? '#4776f5' : '#7657f6',
 }));
 
-const label = `Instagram運用の実績。${insights
+const label = `制作動画の例（${heroClips.length}本）と、Instagram運用の分析結果。${insights
   .map((i) => `${i.label} ${i.prefix}${num(i.value)}${i.unit}${i.delta ? `、直前の同じ長さの期間と比べて約${num(i.delta)}%増` : ''}`)
   .join('。')}。${has('insightsPeriod') ? `計測期間は${pending.insightsPeriod}。` : ''}`;
 ---
 <div class="stage" data-stage role="img" aria-label={label}>
+    {!media.insightsShot && (
     <svg class="vh" aria-hidden="true" focusable="false">
       <defs>
         <linearGradient id="hs-g" x1="0%" y1="0%" x2="100%" y2="0%">
@@ -53,33 +57,50 @@ const label = `Instagram運用の実績。${insights
         </symbol>
       </defs>
     </svg>
+    )}
 
-    <!-- 光の粒と軌道 -->
+    <!-- 光の粒・軌道・足もとの光 -->
     <div class="stage__fx" aria-hidden="true">
       {particles.map((p) => (
         <i class="spark" style={`--x:${p.x}%;--y:${p.y}%;--s:${p.s}px;--t:${p.t}s;--dl:${p.dl}s;--dx:${p.dx}px;--o:${p.o};--c:${p.c}`}></i>
       ))}
       <span class="orb"><i></i></span>
       <span class="orb orb--b"><i></i></span>
+      <span class="stage__floor"></span>
     </div>
 
+    <!-- iPhone -->
     <div class="stage__3d" aria-hidden="true">
-
-      <!-- iPhone -->
       <div class="iph">
         <div class="iph__f">
           {[7, 6, 5, 4, 3, 2, 1].map((k) => <i class="iph__edge" style={`--k:${k}`}></i>)}
+          <i class="iph__btn iph__btn--a"></i>
+          <i class="iph__btn iph__btn--u"></i>
+          <i class="iph__btn iph__btn--d"></i>
+          <i class="iph__btn iph__btn--p"></i>
           <div class="iph__face">
             <div class="iph__screen">
-              {media.heroReel && (
-                <video class="iph__video" src={media.heroReel} poster={media.heroReelPoster ?? undefined} data-fallback={media.heroReelAnim ?? undefined} muted loop playsinline preload="none" tabindex="-1"></video>
-              )}
+              {heroClips.map((c, i) => (
+                <video
+                  class="iph__slide"
+                  data-slide={i}
+                  src={i === 0 ? c.src : undefined}
+                  poster={i === 0 ? c.poster : undefined}
+                  data-src={c.src}
+                  data-poster={c.poster}
+                  data-fallback={c.anim}
+                  muted
+                  playsinline
+                  preload="none"
+                  tabindex="-1"
+                ></video>
+              ))}
               {media.insightsShot ? (
-              <div class="iph__ui iph__ui--shot">
-                <img src={media.insightsShot} alt="" width="640" height="1390" decoding="async" />
+              <div class="iph__slide iph__ui iph__ui--shot" data-slide="data">
+                <img src={media.insightsShot} alt="" width="750" height="1629" decoding="async" />
               </div>
               ) : (
-              <div class="iph__ui">
+              <div class="iph__slide iph__ui" data-slide="data">
                 <p class="ui__bar"><span>インサイト</span></p>
                 <p class="ui__acct"><svg><use href="#hs-mark" /></svg><span>お客様のアカウント<small>Instagram</small></span></p>
                 <div class="ui__hero">
@@ -105,38 +126,56 @@ const label = `Instagram運用の実績。${insights
           </div>
         </div>
       </div>
+    </div>
 
-      <!-- データカード -->
-      <div class="dc dc--a" style="--i:0">
-        <div class="dc__f">
-          <span class="dc__k">{follows.label}</span>
-          <span class="dc__v">{follows.prefix}<b data-n={follows.value}>{num(follows.value)}</b>{follows.unit}</span>
-          <span class="dc__d"><b>+{num(follows.delta)}%</b>前の期間比</span>
-        </div>
-      </div>
-      <div class="dc dc--b" style="--i:1">
-        <div class="dc__f">
-          <span class="dc__k">{reach.label}</span>
-          <span class="dc__v">{reach.prefix}<b data-n={reach.value}>{num(reach.value)}</b>{reach.unit}</span>
-          <span class="dc__d"><b>+{num(reach.delta)}%</b>前の期間比</span>
-          <span class="dc__g" style={`--p:${prev(reach.delta) / 100}`}>
-            <span class="bars"><i></i><i></i></span>
-            <span class="dc__gl"><span>前の期間</span><span>今回</span></span>
-          </span>
-        </div>
-      </div>
-      <div class="dc dc--c" style="--i:2">
-        <div class="dc__f">
-          <span class="dc__k">{followers.label}</span>
-          <span class="dc__v">{followers.prefix}<b data-n={followers.value}>{num(followers.value)}</b>{followers.unit}</span>
+    <!-- 説明のパネル：制作動画の例／分析結果 -->
+    <div class="pn" aria-hidden="true">
+      <div class="pn__box">
+        <p class="pn__tabs">
+          <span class="pn__tab pn__tab--video" data-go="video">制作動画の例</span>
+          <span class="pn__tab pn__tab--data" data-go="data">分析結果</span>
+        </p>
+        <div class="pn__body">
+          <ol class="pn__view pn__view--video">
+            {heroClips.map((c, i) => (
+              <li class="pn__clip" data-clip={i} style={`--i:${i}`}>
+                <span class="pn__no">{no(i)}</span>
+                <span class="pn__t">{c.title}</span>
+                <span class="pn__m">{c.meta}</span>
+                <span class="pn__bar"><i></i></span>
+              </li>
+            ))}
+          </ol>
+          <div class="pn__view pn__view--data">
+            {insights.map((m, i) => (
+              <div class="pn__kpi" style={`--i:${i}`}>
+                <span class="pn__k">{m.label}</span>
+                <span class="pn__v">{m.prefix}<b data-n={m.value}>{num(m.value)}</b>{m.unit}</span>
+                {m.delta && <span class="pn__d"><b>+{num(m.delta)}%</b>前の期間比</span>}
+              </div>
+            ))}
+            <p class="pn__foot" style={`--i:${insights.length}`}>
+              <span>Instagramインサイト</span>
+              {has('insightsPeriod') && <span>{pending.insightsPeriod}</span>}
+            </p>
+          </div>
         </div>
       </div>
     </div>
 </div>
 <script is:inline>
+    /* 動きを出せる環境だけ、演出の最初の状態にしておく。
+       本体のスクリプトが4秒たっても動き出さないときは、静止画の表示に戻す */
     (function () {
       var s = document.currentScript.previousElementSibling;
-      if (s && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) s.setAttribute('data-scene', '1');
+      if (!s || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      s.setAttribute('data-scene', '1');
+      s.setAttribute('data-view', 'video');
+      setTimeout(function () {
+        if (s.getAttribute('data-scene') !== '1') return;
+        s.removeAttribute('data-scene');
+        s.removeAttribute('data-view');
+      }, 4000);
     })();
   </script>
 <p class="stage__note">

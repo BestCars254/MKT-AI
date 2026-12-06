@@ -51,9 +51,6 @@ export const media = {
   logo: '/media/logo.svg', // ロゴ（暗い背景用）。明るい背景用は /media/logo-on-light.svg
   heroVideo: null,       // No.1 トップのヒーロー動画 16:9   例: '/media/hero.mp4'
   heroPoster: null,      // No.2 ヒーロー動画の静止画 16:9
-  heroReel: '/media/reels/hero-screen.mp4',        // トップのiPhone画面で流す短い動画（音なし・約6秒）
-  heroReelPoster: '/media/reels/hero-screen.webp', // その1コマ目
-  heroReelAnim: '/media/reels/hero-screen-anim.webp', // 同じ内容の動く画像。動画の自動再生が止められる端末（低電力モードなど）で使う
   insightsShot: '/media/insights.webp',            // iPhone画面に出すInstagramの分析画面（実物）。null にすると数字からつくった画面になる
   ceoPortrait: '/media/ceo.webp',              // No.3 代表写真 4:5
   pageHero: {            // No.8 下層ページのヒーロー画像 16:9
@@ -240,6 +237,23 @@ export const stats = [
 ];
 export const statsNote =
   `お客様1件のInstagram運用の実績です。計測期間は${caseResult.period}。売上はお客様への聞き取りによります。`;
+
+/** トップのiPhone画面で順に流す、制作動画の例（各 約3.6秒・音なし・9:16）。
+    poster は1コマ目、anim は動画の自動再生が止められる端末（低電力モードなど）で使う「動く画像」。
+    title と meta は左のパネルに出る。狭い画面でも1行に収まる長さにする */
+const clip = (n, title, meta) => ({
+  src: `/media/reels/hero-clip-${n}.mp4`,
+  poster: `/media/reels/hero-clip-${n}.webp`,
+  anim: `/media/reels/hero-clip-${n}-anim.webp`,
+  title,
+  meta,
+});
+export const heroClips = [
+  clip('01', '解説シリーズ', 'お客様のInstagram'),
+  clip('02', '切り抜き動画', 'フィットネス'),
+  clip('03', '解説リール', '健康情報'),
+  clip('04', 'パーソナルジム', 'ポルトガル語'),
+];
 
 /** 事例のお客様のアカウントで、実際に投稿したリール動画（9:16） */
 export const caseReels = [

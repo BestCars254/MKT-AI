@@ -797,29 +797,36 @@ body.is-locked .hdr {
     transform: translate3d(-6%, 8%, 0) scale(1.12);
   }
 }
-/* ---------- ファーストビューの演出（立体のiPhone・ロゴ・データカード） ---------- */
+/* ---------- ファーストビューの演出（立体のiPhone・制作動画の例・分析結果） ---------- */
 .stage {
   position: relative;
   min-width: 0;
-  --pw: clamp(124px, 38.5vw, 156px);
+  --pw: clamp(124px, 40vw, 166px);
   --ph: calc(var(--pw) * 2.06);
   --r: calc(var(--pw) * 0.155);
   --bz: calc(var(--pw) * 0.034);
-  --zs: 0.5;
-  height: calc(var(--ph) - 18px);
+  --pr: 2px; /* iPhoneの右の余白 */
+  --pt: 4px; /* iPhoneの上の位置 */
+  --gap: 14px; /* パネルとiPhoneのあいだ */
+  --cx: calc(100% - var(--pr) - var(--pw) / 2); /* iPhoneの中心 */
+  --cy: calc(var(--pt) + var(--ph) / 2);
+  min-height: calc(var(--ph) - 18px);
   perspective: 1100px;
-  perspective-origin: 50% 46%;
+  perspective-origin: 62% 46%;
 }
 @media (min-width: 640px) {
   .stage {
     --pw: clamp(156px, 23vw, 190px);
-    --zs: 0.7;
+    --gap: 24px;
   }
 }
 @media (min-width: 1024px) {
   .stage {
-    --pw: clamp(206px, 19vw, 268px);
-    --zs: 1;
+    --pw: clamp(206px, 19.5vw, 276px);
+    --pr: max(7%, 46px);
+    --pt: calc(50% - var(--ph) / 2);
+    --gap: clamp(14px, 1.6vw, 28px);
+    --cy: 50%;
     height: calc(var(--ph) + 92px);
     perspective: 1500px;
   }
@@ -831,6 +838,9 @@ body.is-locked .hdr {
 }
 .stage__3d {
   transform-style: preserve-3d;
+  transform-origin: var(--cx) var(--cy);
+  transform: rotateY(calc(var(--mx, 0) * 7deg)) rotateX(calc(var(--my, 0) * -5deg));
+  transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 .stage.is-paused * {
   animation-play-state: paused !important;
@@ -864,23 +874,23 @@ body.is-locked .hdr {
   }
 }
 
-/* 軌道 */
+/* 軌道（iPhoneを中心に回る） */
 .orb {
   position: absolute;
-  left: 50%;
-  top: 52%;
+  left: var(--cx);
+  top: var(--cy);
   width: calc(var(--pw) * 2.5);
   aspect-ratio: 1;
   margin: calc(var(--pw) * -1.25) 0 0 calc(var(--pw) * -1.25);
   border-radius: 50%;
-  border: 1px solid rgba(118, 135, 255, 0.28);
+  border: 1px solid rgba(118, 135, 255, 0.24);
   transform: perspective(1200px) rotateX(72deg) rotateZ(-18deg);
 }
 .orb i {
   position: absolute;
   inset: -1px;
   border-radius: 50%;
-  animation: orb 24s linear infinite;
+  animation: orb 26s linear infinite;
 }
 .orb i::before {
   content: '';
@@ -897,11 +907,11 @@ body.is-locked .hdr {
 .orb--b {
   width: calc(var(--pw) * 1.84);
   margin: calc(var(--pw) * -0.92) 0 0 calc(var(--pw) * -0.92);
-  border-color: rgba(71, 118, 245, 0.24);
+  border-color: rgba(71, 118, 245, 0.2);
   transform: perspective(1200px) rotateX(70deg) rotateY(14deg) rotateZ(30deg);
 }
 .orb--b i {
-  animation-duration: 16s;
+  animation-duration: 18s;
   animation-direction: reverse;
 }
 .orb--b i::before {
@@ -913,32 +923,53 @@ body.is-locked .hdr {
     transform: rotate(360deg);
   }
 }
+/* 足もとの光（PCだけ） */
+.stage__floor {
+  display: none;
+}
+@media (min-width: 1024px) {
+  .stage__floor {
+    display: block;
+    position: absolute;
+    left: var(--cx);
+    top: calc(50% + var(--ph) / 2 + 6px);
+    width: calc(var(--pw) * 1.5);
+    height: 36px;
+    margin-left: calc(var(--pw) * -0.75);
+    border-radius: 50%;
+    background: radial-gradient(closest-side, rgba(110, 80, 246, 0.5), rgba(110, 80, 246, 0));
+    filter: blur(10px);
+    transition: opacity 1.2s ease 0.6s;
+  }
+  .stage[data-scene='1'] .stage__floor {
+    opacity: 0;
+  }
+}
 
 /* iPhone */
 .iph {
   position: absolute;
-  left: 50%;
-  top: 50%;
+  right: var(--pr);
+  top: var(--pt);
   width: var(--pw);
   height: var(--ph);
-  margin: calc(var(--ph) / -2) 0 0 calc(var(--pw) / -2);
   transform-style: preserve-3d;
-  transform: rotateY(-22deg) rotateX(8deg) rotateZ(1.5deg);
-  transition: transform 1.5s var(--ease), opacity 0.9s ease;
+  transform: rotateY(-16deg) rotateX(6deg) rotateZ(1deg);
+  transition: transform 1.8s cubic-bezier(0.45, 0, 0.15, 1), opacity 0.9s ease;
 }
 .iph__f {
   position: absolute;
   inset: 0;
   transform-style: preserve-3d;
-  animation: iph-float 7s ease-in-out infinite;
+  animation: iph-float 8s ease-in-out infinite;
 }
 @keyframes iph-float {
   0%,
   100% {
-    transform: translate3d(0, -6px, 0) rotateY(-3deg);
+    transform: translate3d(0, -5px, 0) rotateY(-2.5deg);
   }
   50% {
-    transform: translate3d(0, 8px, 0) rotateY(4deg) rotateX(1.5deg);
+    transform: translate3d(0, 7px, 0) rotateY(3deg) rotateX(1.2deg);
   }
 }
 .iph__edge {
@@ -949,7 +980,34 @@ body.is-locked .hdr {
   transform: translateZ(calc(var(--k) * -1.7px));
 }
 .iph__edge:first-child {
-  box-shadow: 0 44px 70px -14px rgba(2, 4, 18, 0.85), 0 0 90px rgba(98, 4, 241, 0.28);
+  box-shadow: 0 44px 70px -14px rgba(2, 4, 18, 0.85), 0 0 90px rgba(98, 4, 241, 0.26);
+}
+/* 側面のボタン */
+.iph__btn {
+  position: absolute;
+  left: -2.5px;
+  width: 4px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, #7e88cf, #2a3170);
+  transform: translateZ(-6px);
+}
+.iph__btn--a {
+  top: 17.5%;
+  height: 4.2%;
+}
+.iph__btn--u {
+  top: 25%;
+  height: 8%;
+}
+.iph__btn--d {
+  top: 35%;
+  height: 8%;
+}
+.iph__btn--p {
+  left: auto;
+  right: -2.5px;
+  top: 28%;
+  height: 12.5%;
 }
 .iph__face {
   position: absolute;
@@ -957,7 +1015,7 @@ body.is-locked .hdr {
   padding: var(--bz);
   border-radius: var(--r);
   background: linear-gradient(145deg, #2c3370, #090c22 42%, #0b0f2a);
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.24);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.26), inset 0 0 0 2px rgba(6, 8, 22, 0.9);
 }
 .iph__screen {
   position: relative;
@@ -969,17 +1027,50 @@ body.is-locked .hdr {
   background: #05071a;
   font-size: calc(var(--pw) * 0.043);
 }
-.iph__video {
+/* 画面の中身（動画・分析画面）。切り替え方は2通り（main.js が data-fx で指定する）
+   swipe 動画→動画：リールをめくるように、下から上へ送る
+   fade  動画⇄分析結果：入ってくる画面を上に重ねてゆっくり出し、前の画面はその下で遅れて消す
+         （こうすると切り替えの途中で暗くならない） */
+.iph__slide {
   position: absolute;
   inset: 0;
+  z-index: 1;
   width: 100%;
   height: 100%;
   object-fit: cover;
+}
+.stage[data-scene] .iph__slide {
   opacity: 0;
-  transition: opacity 0.8s ease;
+}
+.stage[data-scene] .iph__slide.is-on {
+  z-index: 2;
+  opacity: 1;
+  transform: none;
+}
+.stage[data-fx='swipe'] .iph__slide.is-pre {
+  opacity: 1;
+  transform: translate3d(0, 100%, 0);
+}
+.stage[data-fx='swipe'] .iph__slide.is-on,
+.stage[data-fx='swipe'] .iph__slide.is-out {
+  transition: transform 0.95s cubic-bezier(0.66, 0, 0.18, 1);
+}
+.stage[data-fx='swipe'] .iph__slide.is-out {
+  opacity: 1;
+  transform: translate3d(0, -100%, 0);
+}
+.stage[data-fx='fade'] .iph__slide.is-pre {
+  transform: scale(1.06);
+}
+.stage[data-fx='fade'] .iph__slide.is-on {
+  transition: opacity 1s cubic-bezier(0.4, 0, 0.2, 1), transform 1.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.stage[data-fx='fade'] .iph__slide.is-out {
+  transition: opacity 0.4s ease 1s;
 }
 .iph__island {
   position: absolute;
+  z-index: 4;
   top: 2.1%;
   left: 50%;
   width: 30%;
@@ -990,15 +1081,14 @@ body.is-locked .hdr {
 }
 .iph__glare {
   position: absolute;
+  z-index: 4;
   inset: 0;
-  background: linear-gradient(115deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0) 26%, rgba(255, 255, 255, 0) 72%, rgba(172, 117, 255, 0.1) 100%);
+  background: linear-gradient(115deg, rgba(255, 255, 255, 0.15) 0%, rgba(255, 255, 255, 0) 26%, rgba(255, 255, 255, 0) 72%, rgba(172, 117, 255, 0.1) 100%);
   pointer-events: none;
 }
 
-/* iPhoneの中の実績画面（大きさは iPhone の幅に比例する） */
+/* iPhoneの中の分析画面（大きさは iPhone の幅に比例する） */
 .iph__ui {
-  position: absolute;
-  inset: 0;
   display: flex;
   flex-direction: column;
   gap: 0.85em;
@@ -1007,7 +1097,6 @@ body.is-locked .hdr {
   color: #fff;
   font-family: var(--font-jp);
   line-height: 1.3;
-  transition: opacity 0.8s ease;
 }
 /* 実物の分析画面を入れるとき */
 .iph__ui--shot {
@@ -1101,7 +1190,6 @@ body.is-locked .hdr {
   text-align: center;
   color: var(--txt-d-2);
 }
-
 /* 前の期間と今回を比べる2本の棒（高さは実数の比率） */
 .bars {
   flex: none;
@@ -1114,8 +1202,6 @@ body.is-locked .hdr {
 .bars i {
   flex: 1;
   border-radius: 0.25em 0.25em 0 0;
-  transform-origin: bottom;
-  transition: transform 1.1s var(--ease) 0.55s;
 }
 .bars i:first-child {
   height: max(2px, calc(var(--p) * 100%));
@@ -1124,238 +1210,276 @@ body.is-locked .hdr {
 .bars i:last-child {
   height: 100%;
   background: linear-gradient(0deg, var(--bright-blue), var(--bright-violet));
-  transition-delay: 0.8s;
 }
 
-/* データカード */
-.dc {
+/* 説明のパネル（左側）。大きさは font-size に比例する */
+.pn {
+  position: relative;
+  width: calc(100% - var(--pw) - var(--pr) - var(--gap));
+  max-width: 310px;
+  padding-top: 6px;
+  font-size: clamp(0.625rem, 2.8vw, 0.6875rem);
+  line-height: 1.4;
+}
+@media (min-width: 640px) {
+  .stage {
+    width: 100%;
+    max-width: 500px;
+    margin-inline: auto;
+  }
+  .pn {
+    font-size: 0.75rem;
+  }
+}
+@media (min-width: 1024px) {
+  .stage {
+    max-width: none;
+  }
+  .pn {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    display: flex;
+    align-items: center;
+    padding: 0;
+    font-size: 0.6875rem;
+  }
+  .pn__box {
+    flex: 1;
+  }
+}
+@media (min-width: 1280px) {
+  .pn {
+    font-size: 0.875rem;
+  }
+}
+.pn__box {
+  position: relative;
+  border-radius: 1.25em;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: linear-gradient(155deg, rgba(31, 41, 96, 0.92), rgba(11, 15, 38, 0.94) 58%);
+  box-shadow: 0 24px 50px -22px rgba(2, 4, 18, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+  transition: opacity 0.9s ease 0.55s, transform 1.2s var(--ease) 0.55s;
+}
+.pn__box::before {
+  content: '';
   position: absolute;
-  transform-style: preserve-3d;
-  transform: translateZ(calc(var(--z) * var(--zs)));
-  transition: transform 0.9s var(--ease), opacity 0.7s ease;
-  transition-delay: calc(var(--i) * 0.16s + 0.3s);
+  inset: 0 0 auto;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(71, 118, 245, 0), rgba(118, 87, 246, 0.9) 30%, rgba(172, 117, 255, 0.9) 60%, rgba(172, 117, 255, 0));
 }
-.dc--a {
-  left: 0;
-  top: 7%;
-  --z: 90px;
+.stage[data-scene='1'] .pn__box {
+  opacity: 0;
+  transform: translate3d(0, 18px, 0);
+  transition-duration: 0.01s;
+  transition-delay: 0s;
 }
-.dc--b {
-  right: 0;
-  top: 36%;
-  --z: 140px;
+/* 見出し（いま何を見せているか） */
+.pn__tabs {
+  display: flex;
+  gap: 1.3em;
+  padding: 0.95em 1.1em 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
 }
-.dc--c {
-  left: 3%;
-  bottom: 9%;
-  --z: 64px;
+@media (max-width: 359px) {
+  .pn__tabs {
+    gap: 0.9em;
+    padding-inline: 0.9em;
+  }
+  .pn__body {
+    padding-inline: 0.9em;
+  }
 }
-.dc__f {
-  display: grid;
-  gap: 3px;
-  padding: 9px 11px 10px;
-  border-radius: 12px;
-  border: 1px solid rgba(255, 255, 255, 0.17);
-  background: linear-gradient(140deg, rgba(30, 40, 92, 0.95), rgba(11, 16, 38, 0.95));
-  box-shadow: 0 18px 40px -14px rgba(2, 4, 18, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.09);
+.pn__tab {
+  position: relative;
+  padding-bottom: 0.8em;
+  font-weight: 700;
+  letter-spacing: 0.02em;
   white-space: nowrap;
-  animation: dc-float 6s ease-in-out infinite;
-  animation-delay: calc(var(--i) * -1.7s);
+  color: #8990ad;
+  transition: color 0.6s ease;
 }
-@keyframes dc-float {
-  0%,
-  100% {
-    transform: translate3d(0, -4px, 0);
-  }
-  50% {
-    transform: translate3d(0, 6px, 0);
-  }
+.pn__tab::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 -1px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--grad);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform 0.7s var(--ease);
 }
-.dc__k {
-  font-size: 0.625rem;
-  font-weight: 600;
-  line-height: 1.5;
+.stage:not([data-view='video']) .pn__tab--data,
+.stage[data-view='video'] .pn__tab--video {
+  color: #fff;
+}
+.stage:not([data-view='video']) .pn__tab--data::after,
+.stage[data-view='video'] .pn__tab--video::after {
+  transform: scaleX(1);
+}
+.stage[data-scene] [data-go],
+.stage[data-scene] [data-clip],
+.stage[data-scene] .iph {
+  cursor: pointer;
+}
+/* 中身は同じ場所に重ねておき、表示する方だけを出す */
+.pn__body {
+  display: grid;
+  padding: 0.25em 1.1em 0.9em;
+}
+.pn__view {
+  grid-area: 1 / 1;
+  min-width: 0;
+  transition: visibility 0s;
+}
+.pn__view > * {
+  transition: opacity 0.7s ease, transform 0.9s var(--ease);
+  transition-delay: calc(var(--i) * 0.08s + 0.32s);
+}
+.stage:not([data-view='video']) .pn__view--video,
+.stage[data-view='video'] .pn__view--data {
+  visibility: hidden;
+  transition-delay: 0.4s;
+}
+.stage:not([data-view='video']) .pn__view--video > *,
+.stage[data-view='video'] .pn__view--data > * {
+  opacity: 0;
+  transform: translate3d(0, 0.9em, 0);
+  transition: opacity 0.35s ease, transform 0s linear 0.4s;
+}
+/* 制作動画の一覧（パネルの高さいっぱいに等間隔で並べる） */
+.pn__view--video {
+  display: grid;
+  align-content: space-between;
+}
+.pn__clip {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: 0.8em;
+  align-items: baseline;
+  padding-top: 0.8em;
+}
+.pn__no {
+  grid-row: 1 / 3;
+  font-family: var(--font-sans);
+  font-size: 0.92em;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+  color: #6f7696;
+  transition: color 0.6s ease;
+}
+.pn__t {
+  font-size: 1.16em;
+  font-weight: 700;
+  line-height: 1.35;
+  color: #9aa1bd;
+  transition: color 0.6s ease;
+}
+.pn__m {
+  grid-column: 2;
+  font-size: 0.9em;
+  color: #767d9b;
+  transition: color 0.6s ease;
+}
+.pn__bar {
+  grid-column: 1 / 3;
+  height: 2px;
+  margin-top: 0.75em;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.09);
+  overflow: hidden;
+}
+.pn__bar i {
+  display: block;
+  height: 100%;
+  background: var(--grad);
+  opacity: 0;
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: opacity 0.6s ease, transform 0s linear 0.6s;
+}
+.pn__clip.is-on .pn__no {
+  color: #b79cff;
+}
+.pn__clip.is-on .pn__t {
+  color: #fff;
+}
+.pn__clip.is-on .pn__m {
   color: var(--txt-d-2);
 }
-.dc__v {
-  font-family: var(--font-jp);
-  font-size: 0.6875rem;
-  font-weight: 700;
-  line-height: 1.2;
+.pn__clip.is-on .pn__bar i {
+  opacity: 1;
+  transform: scaleX(1);
+  transition: opacity 0.3s ease, transform var(--dur, 3.6s) linear;
 }
-.dc__v b {
-  margin-inline: 2px;
+/* 分析結果の数字 */
+.pn__kpi {
+  display: grid;
+  gap: 0.1em;
+  padding: 0.75em 0 0.7em;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+}
+.pn__k {
+  font-size: 0.95em;
+  font-weight: 600;
+  color: var(--txt-d-2);
+}
+.pn__v {
+  font-family: var(--font-jp);
+  font-size: 1.05em;
+  font-weight: 700;
+  line-height: 1.15;
+  white-space: nowrap;
+}
+.pn__v b {
+  margin-inline: 0.1em;
   font-family: var(--font-sans);
-  font-size: 1.1875rem;
+  font-size: 2.1em;
   font-weight: 800;
   letter-spacing: -0.02em;
   font-variant-numeric: tabular-nums;
 }
-.dc__d {
+.pn__d {
   display: flex;
   align-items: baseline;
-  gap: 5px;
-  font-size: 0.625rem;
-  line-height: 1.5;
+  gap: 0.5em;
+  font-size: 0.9em;
   color: var(--txt-d-2);
+  white-space: nowrap;
 }
-.dc__d b {
+.pn__d b {
   font-family: var(--font-sans);
-  font-size: 0.8125rem;
+  font-size: 1.25em;
   font-weight: 700;
   color: #cdb6ff;
 }
-.dc__g {
-  display: none;
-}
-@media (min-width: 1024px) {
-  .dc__f {
-    gap: 5px;
-    padding: 15px 18px 16px;
-    border-radius: 14px;
-  }
-  .dc__k {
-    font-size: 0.75rem;
-  }
-  .dc__v {
-    font-size: 0.875rem;
-  }
-  .dc__v b {
-    font-size: 1.75rem;
-  }
-  .dc__d {
-    font-size: 0.6875rem;
-  }
-  .dc__d b {
-    font-size: 0.9375rem;
-  }
-  .dc__g {
-    display: grid;
-    grid-template-columns: auto 1fr;
-    align-items: end;
-    gap: 10px;
-    margin-top: 8px;
-    padding-top: 10px;
-    border-top: 1px solid rgba(255, 255, 255, 0.12);
-    font-size: 0.875rem;
-  }
-  .dc__gl {
-    display: grid;
-    gap: 2px;
-    font-size: 0.625rem;
-    line-height: 1.5;
-    color: var(--txt-d-2);
-  }
-  .dc__gl span::before {
-    content: '';
-    display: inline-block;
-    width: 7px;
-    height: 7px;
-    margin-right: 6px;
-    border-radius: 2px;
-    background: rgba(255, 255, 255, 0.34);
-  }
-  .dc__gl span:last-child::before {
-    background: linear-gradient(0deg, var(--bright-blue), var(--bright-violet));
-  }
+.pn__foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.8em;
+  padding-top: 0.75em;
+  font-size: 0.86em;
+  line-height: 1.55;
+  color: #8990ad;
 }
 
-/* スマホ・タブレット：iPhoneを右に大きく、カードは左に縦に並べる。
-   iPhoneの下の端は、すぐ下の英字ラベルの行（右側は空いている）まで少しはみ出す */
-@media (max-width: 1023px) {
-  .stage {
-    width: 100%;
-    max-width: 560px;
-    margin-inline: auto;
-  }
-  .iph {
-    left: auto;
-    right: 2px;
-    top: 4px;
-    margin: 0;
-  }
-  .dc--a {
-    left: 0;
-    top: 5%;
-  }
-  .dc--c {
-    left: 16px;
-    top: 40%;
-    bottom: auto;
-  }
-  .dc--b {
-    left: 4px;
-    right: auto;
-    top: 69%;
-  }
-  .dc__v b {
-    font-size: 1.3125rem;
-  }
+/* 場面ごとの状態。data-scene が無いときは、分析結果を並べた静止画になる
+   1 登場前 → 2 iPhoneの登場 → 3 再生中。
+   再生中は data-view が video（制作動画の例）と data（分析結果）のあいだで切り替わる */
+.stage[data-view='video'] .iph {
+  transform: rotateY(-24deg) rotateX(8deg) rotateZ(1.5deg);
 }
-@media (min-width: 1024px) and (max-width: 1279px) {
-  .dc__f {
-    padding: 11px 13px 12px;
-  }
-  .dc__v b {
-    font-size: 1.375rem;
-  }
-  .dc--a {
-    left: -3%;
-  }
-  .dc--b {
-    right: -4%;
-  }
-  .dc--c {
-    left: -1%;
-  }
+.stage[data-scene='2'] .iph {
+  transition: transform 1.6s var(--ease), opacity 0.9s ease;
 }
-
-/* 場面ごとの状態。data-scene が無いときは、実績の画面とカードを並べた静止画になる
-   1 登場前 → 2 iPhoneの登場 → 3 制作動画 → 4 実績の画面（以後 3 と 4 を繰り返す） */
 .stage[data-scene='1'] .iph {
   opacity: 0;
   transform: translate3d(26%, 14%, -340px) rotateY(-64deg) rotateX(14deg);
   transition-duration: 0.01s;
-}
-.stage[data-scene='1'] .iph__video,
-.stage[data-scene='2'] .iph__video,
-.stage[data-scene='3'] .iph__video {
-  opacity: 1;
-}
-.stage[data-scene='1'] .iph__ui,
-.stage[data-scene='2'] .iph__ui,
-.stage[data-scene='3'] .iph__ui {
-  opacity: 0;
-}
-/* カードは最初の「実績の画面」で現れ、その後は出たまま。動画の間は少し暗くする */
-.stage[data-scene]:not(.has-cards) .dc {
-  opacity: 0;
-  transform: translate3d(0, 22px, calc(var(--z) * var(--zs) - 140px));
-  transition-delay: 0s;
-}
-.dc__f {
-  transition: opacity 0.9s ease;
-}
-.stage.has-cards[data-scene='3'] .dc__f {
-  opacity: 0.5;
-}
-/* PCではカードがiPhoneに重なるので、動画の間は隠す */
-@media (min-width: 1024px) {
-  .stage.has-cards[data-scene='3'] .dc {
-    opacity: 0;
-    transform: translate3d(0, 22px, calc(var(--z) * var(--zs) - 140px));
-    transition-delay: 0s;
-  }
-  .stage.has-cards[data-scene='3'] .dc__f {
-    opacity: 1;
-  }
-}
-.stage[data-scene='1'] .bars i,
-.stage[data-scene='2'] .bars i,
-.stage[data-scene='3'] .bars i {
-  transform: scaleY(0);
-  transition-duration: 0.01s;
-  transition-delay: 0s;
 }
 
 .stage__note {
@@ -1421,6 +1545,11 @@ body.is-locked .hdr {
   }
   .hero .h-hero {
     font-size: clamp(3rem, 5.5vw, 5rem);
+  }
+}
+@media (min-width: 1280px) {
+  .hero__in {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   }
 }
 .hero .eyebrow {
